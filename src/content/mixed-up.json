@@ -1,0 +1,82 @@
+[
+ {
+  "q": "Poisson distribution or Poisson-disk?",
+  "a": "The distribution tells you how many events happen, such as spawns per minute. Disk sampling tells you where points go, such as trees that never touch."
+ },
+ {
+  "q": "Normal map or displacement?",
+  "a": "A normal map changes only how light hits the surface. Displacement moves the geometry, so the outline changes too."
+ },
+ {
+  "q": "Volumetric fog or god rays?",
+  "a": "Volumetric fog works in 3D and is blocked by objects. Screen-space god rays are a 2D blur that vanishes when the sun leaves the view."
+ },
+ {
+  "q": "Retopology or decimation?",
+  "a": "Retopology rebuilds clean loops for animation. Decimation removes triangles automatically and suits props that never bend."
+ },
+ {
+  "q": "Partitioning or sharding?",
+  "a": "Partitions split a table inside one database. Shards split it across several servers, which makes joins and transactions much harder."
+ },
+ {
+  "q": "Authentication or authorisation?",
+  "a": "Authentication asks who you are. Authorisation asks what you are allowed to do."
+ },
+ {
+  "q": "Lerp or smoothing?",
+  "a": "A lerp goes from A to B in a set time and arrives. Smoothing moves part of the way each frame, so it follows a moving target and never quite arrives."
+ },
+ {
+  "q": "Interpolation or extrapolation?",
+  "a": "Interpolation fills in between two known values, so it is safe but late. Extrapolation guesses past the last one, so it is early but sometimes wrong."
+ },
+ {
+  "q": "Slerp or nlerp?",
+  "a": "Both take the same shortest path between two rotations. Slerp keeps an even speed. Nlerp is cheaper, blends many rotations well, and usually looks identical."
+ },
+ {
+  "q": "Easing or a spring?",
+  "a": "Easing plays a fixed curve in a fixed time. A spring reacts, so it can change target halfway without a jump."
+ },
+ {
+  "q": "Frustum or occlusion culling?",
+  "a": "Frustum culling skips what is outside the view. Occlusion culling skips what is inside the view but hidden behind something."
+ },
+ {
+  "q": "Instancing or batching?",
+  "a": "Instancing draws many copies of one mesh in one command. Batching groups different meshes that share a material or state."
+ },
+ {
+  "q": "Upscaling or frame generation?",
+  "a": "Upscaling makes each real frame cheaper, so the game responds faster. Frame generation adds in-between frames, so it looks smoother but doesn't respond faster."
+ },
+ {
+  "q": "Average fps or 1% low?",
+  "a": "The average tells you how fast it usually is. The 1% low tells you how bad the hitches are, and that is what players feel."
+ },
+ {
+  "q": "Procedural or random?",
+  "a": "Random picks values. Procedural follows rules, and may use random values inside them. The rules are what make the result worth playing."
+ },
+ {
+  "q": "Wave function collapse or a dungeon generator?",
+  "a": "Wave function collapse makes neighbours match, so it is good at surface detail. A dungeon generator plans rooms, keys and routes. Many games use both."
+ },
+ {
+  "q": "Perlin noise or fBm?",
+  "a": "Perlin is one layer of smooth noise. fBm is several layers of noise added together at finer and finer scales."
+ },
+ {
+  "q": "Rollback or client prediction?",
+  "a": "Both guess ahead. Rollback replays the whole game on every machine and suits small matches. Prediction guesses only your own player while a server decides the rest."
+ },
+ {
+  "q": "Cache or index?",
+  "a": "An index helps the database find fresh rows faster. A cache skips the database and may give you an older answer."
+ },
+ {
+  "q": "Vertex shader or compute shader?",
+  "a": "A vertex shader moves points while drawing. A compute shader runs on its own and can write any data for later use."
+ }
+]

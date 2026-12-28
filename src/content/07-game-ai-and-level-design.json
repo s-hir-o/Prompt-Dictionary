@@ -1,0 +1,228 @@
+{
+ "name": "Game AI and level design",
+ "color": "#ffd37a",
+ "note": "Opponents that feel clever, and spaces and rules that keep people playing.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Utility AI",
+   "meaning": "Scoring every possible action and picking the best.",
+   "words": [
+    "score",
+    "response curve",
+    "consideration",
+    "inertia",
+    "weighting"
+   ],
+   "prompt": "Design utility AI in {G} for [a village shopkeeper]. List the actions, what each one considers, a curve for each and how scores combine. Stop it flicking between two actions, and add a debug view that shows the scores live.",
+   "shortcut": "Give the current action a small bonus. The dithering stops at once.",
+   "studio": "Let designers edit the curves live, and record scores so a strange choice can be explained.",
+   "pitfall": "Multiplying many scores drags everything toward zero. Correct for the count."
+  },
+  {
+   "term": "Goal-oriented action planning",
+   "meaning": "Letting characters work out their own steps to a goal.",
+   "words": [
+    "GOAP",
+    "precondition",
+    "effect",
+    "world state",
+    "A*"
+   ],
+   "prompt": "Write a small GOAP planner in {G} for [a survivor who needs food, warmth and safety]. Define actions with needs, results and costs, search for the cheapest plan, replan when the world changes, and show one full example.",
+   "shortcut": "Ten good actions already give surprising behaviour. Don't write fifty.",
+   "studio": "Limit planning time, cache common plans, and log why each plan was chosen.",
+   "pitfall": "It is hard to direct. Use something simpler for scripted moments."
+  },
+  {
+   "term": "Flow field",
+   "meaning": "One map of directions shared by a whole crowd.",
+   "words": [
+    "cost field",
+    "integration field",
+    "vector",
+    "crowd",
+    "recalculation"
+   ],
+   "prompt": "Write flow field pathfinding in {G} for [500 zombies chasing one player]. Build the cost, distance and direction grids, update as the player moves without a hitch, and mix in separation so they don't overlap.",
+   "shortcut": "One field for a thousand units costs the same as for ten.",
+   "studio": "Update it in pieces, use sectors for large maps, and share fields between groups with one goal.",
+   "pitfall": "It wastes work when every unit has its own destination."
+  },
+  {
+   "term": "Boids and steering",
+   "meaning": "Simple rules that make groups move like living things.",
+   "words": [
+    "separation",
+    "alignment",
+    "cohesion",
+    "seek",
+    "avoidance"
+   ],
+   "prompt": "Write flocking in {G} for [a shoal of fish that avoids the player] in {E}. Include separation, alignment, cohesion, obstacle avoidance and a limit on turning. Give starting weights and explain what each does when raised.",
+   "shortcut": "Make separation strongest at close range. Most ugly clumping disappears.",
+   "studio": "Use a grid for neighbours and cap how many each one looks at.",
+   "pitfall": "Adding forces blindly can cancel them out in front of a wall. Give avoidance priority."
+  },
+  {
+   "term": "Perception",
+   "meaning": "What a character can see, hear and remember.",
+   "words": [
+    "vision cone",
+    "line of sight",
+    "hearing",
+    "last known position",
+    "suspicion"
+   ],
+   "prompt": "Build perception for [a museum guard] in {E}. Cover a view cone, line of sight, sounds with loudness, a suspicion meter that fills and drains, and memory of the last known place. Show it on screen for debugging.",
+   "shortcut": "Give players half a second of grace before being spotted. It feels fair.",
+   "studio": "Check cheap things first: distance, then angle, then the ray. Spread checks over frames.",
+   "pitfall": "Guards that know where you are through walls feel like cheating, even when it is just a bug.",
+   "native": {
+    "U": "AI Perception component",
+    "Y": "your own component with overlap and raycast checks",
+    "G": "Area3D and RayCast3D nodes",
+    "T": "your own checks"
+   }
+  },
+  {
+   "term": "Influence map",
+   "meaning": "A grid that shows who controls or threatens each area.",
+   "words": [
+    "threat",
+    "propagation",
+    "decay",
+    "tactical position",
+    "heat map"
+   ],
+   "prompt": "Create an influence map in {G} for [a squad tactics game]. Add friendly and enemy strength, spread and fade it over distance, and use it to choose cover, find weak spots and avoid ambushes. Include a coloured overlay.",
+   "shortcut": "Subtract enemy strength from yours and you have a front line to draw.",
+   "studio": "Keep several maps such as threat, cover and noise, and combine them per decision.",
+   "pitfall": "Updating every cell every frame is wasteful. A few times a second is enough."
+  },
+  {
+   "term": "AI director",
+   "meaning": "A hidden manager that controls tension.",
+   "words": [
+    "intensity",
+    "pacing curve",
+    "spawn",
+    "relax phase",
+    "director"
+   ],
+   "prompt": "Design an AI director for [a four-player horror game]. Measure how stressed players are, plan build-up, peak and rest, decide spawns and item drops from that, and set limits so it never feels unfair. Write the main loop in {G}.",
+   "shortcut": "Rest is what makes the next scare work. Schedule quiet time on purpose.",
+   "studio": "Log the tension graph from every session, and compare it with where players quit.",
+   "pitfall": "If players notice that playing well is punished, they stop trying.",
+   "see": [
+    "Encounter budget"
+   ]
+  },
+  {
+   "term": "Combat telegraphing",
+   "meaning": "Showing an attack before it lands.",
+   "words": [
+    "wind-up",
+    "tell",
+    "recovery",
+    "token system",
+    "readability"
+   ],
+   "prompt": "Design tells for [three attacks of a giant crab boss]. Give wind-up, strike and recovery in frames at 60 fps, what the player sees and hears, and the safe response. Then add a rule that stops more than [two] enemies attacking at once.",
+   "shortcut": "Hold the wind-up pose a little longer than feels natural. Players read the pose, not the movement.",
+   "studio": "Hand out attack tokens, so groups take turns and look fierce without being unfair.",
+   "pitfall": "Attacks from off screen need a sound or marker, or they feel random."
+  },
+  {
+   "term": "Core loop",
+   "meaning": "The actions a player repeats every minute.",
+   "words": [
+    "action",
+    "reward",
+    "upgrade",
+    "motivation",
+    "session length"
+   ],
+   "prompt": "Describe the core loop for [a game about running a night market] at three scales: [ten seconds, five minutes and one hour]. Say what the player does, what they get and why they go again. Point out the weakest link and suggest two fixes.",
+   "shortcut": "Build only the ten-second loop first. If that isn't fun grey and silent, stop there.",
+   "studio": "Write each loop as a question the player asks, and check that the game answers it.",
+   "pitfall": "Rewards can hide a dull action for a week, not longer."
+  },
+  {
+   "term": "Economy balance",
+   "meaning": "Keeping money and resources worth something.",
+   "words": [
+    "source",
+    "sink",
+    "inflation",
+    "curve",
+    "time to earn"
+   ],
+   "prompt": "Balance the economy for [a farming game]. List every source and sink of money, simulate [30 days] for a casual and a keen player, plot savings over time, and suggest changes so upgrades arrive at a steady pace.",
+   "shortcut": "Set prices in minutes of play, then convert to coins.",
+   "studio": "Simulate several types of player on every change, and watch the richest ones.",
+   "pitfall": "One small endless source will break everything else sooner or later."
+  },
+  {
+   "term": "Difficulty curve",
+   "meaning": "How challenge rises and falls over the game.",
+   "words": [
+    "flow",
+    "spike",
+    "teach-test-twist",
+    "assist",
+    "plateau"
+   ],
+   "prompt": "Plan difficulty for the first [ten] levels of [a puzzle platformer]. For each give the new idea, where it is taught safely, how it is tested and what is combined with it. Mark rests and spikes, and add assist options that don't shame anyone.",
+   "shortcut": "You are the worst judge, because you are the best player. Make it easier than you think.",
+   "studio": "Track deaths and quits per room, and look for places where people stop, not only where they die.",
+   "pitfall": "Raising enemy health makes fights longer, not harder."
+  },
+  {
+   "term": "Onboarding",
+   "meaning": "Teaching the game without a wall of text.",
+   "words": [
+    "first session",
+    "safe space",
+    "prompt timing",
+    "discovery",
+    "skippable"
+   ],
+   "prompt": "Design the first [five minutes] of [a grappling-hook game]. Teach each move by needing it, in a place where failing is harmless, and show text only when someone is stuck. Give the sequence and how to tell whether it worked.",
+   "shortcut": "Let the player do something cool in the first thirty seconds.",
+   "studio": "Test it on people who have never seen the game, and stay silent. A person can only be new once.",
+   "pitfall": "Teaching everything at once means nothing is remembered."
+  },
+  {
+   "term": "Level pacing and guidance",
+   "meaning": "Leading players without arrows.",
+   "words": [
+    "landmark",
+    "leading lines",
+    "contrast",
+    "gate",
+    "vista",
+    "rhythm"
+   ],
+   "prompt": "Plan [a mountain temple level] in {E}. Give a beat chart of tension and rest, the landmark that is always in view, how light and shape point the way, and where players might get lost. End with five things to watch for in a playtest.",
+   "shortcut": "Put a light, a movement or a splash of colour where you want people to go.",
+   "studio": "Test the grey-box with no markers. If people find the way, art will only help.",
+   "pitfall": "Players trust the pattern you teach. Break it once and they stop following it."
+  },
+  {
+   "term": "Playtesting",
+   "meaning": "Learning from people playing, not from what they say.",
+   "words": [
+    "observation",
+    "think aloud",
+    "hypothesis",
+    "sample size",
+    "metrics"
+   ],
+   "prompt": "Prepare a playtest of [our first level] with [five] people. Write the one question it must answer, a short script that doesn't lead them, a sheet for noting what they do, and how to turn notes into a ranked list of changes.",
+   "shortcut": "Sit on your hands and say nothing. Their confusion is the result.",
+   "studio": "Combine a few watched sessions with recorded numbers from many. One explains the other.",
+   "pitfall": "Believe the problem people report, but not the solution they suggest."
+  }
+ ]
+}

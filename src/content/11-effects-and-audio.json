@@ -1,0 +1,205 @@
+{
+ "name": "Effects and audio",
+ "color": "#ffb3a0",
+ "note": "Particles, impacts, sound and music that make a game feel alive.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Particle system",
+   "meaning": "Many small sprites or meshes that act as one effect.",
+   "words": [
+    "emitter",
+    "lifetime",
+    "curve",
+    "velocity",
+    "burst",
+    "sub-emitter"
+   ],
+   "prompt": "Design [a campfire] effect in {E}. Break it into layers: flame, sparks, smoke, glow and heat haze. For each give spawn rate, lifetime, size and colour over time, and movement, then a cheaper version for {P}.",
+   "shortcut": "Animate size and opacity over life first. It does more than any texture.",
+   "studio": "Build from a small library of shared textures and curves so effects feel related.",
+   "pitfall": "Effects that all start and stop at the same moment look mechanical.",
+   "native": {
+    "U": "Niagara",
+    "Y": "Particle System, or VFX Graph for GPU effects",
+    "G": "GPUParticles3D and CPUParticles3D",
+    "T": "Points, instanced sprites or TSL compute"
+   }
+  },
+  {
+   "term": "Impact effect",
+   "meaning": "The burst that sells a hit.",
+   "words": [
+    "anticipation",
+    "flash",
+    "debris",
+    "lingering smoke",
+    "timing"
+   ],
+   "prompt": "Build [a sword hitting stone] in {E} as a timeline in milliseconds: flash, sparks, debris, dust, decal, sound and camera. Say which layer gives most of the feeling, and make versions for [wood, metal and flesh].",
+   "shortcut": "One frame of white flash makes any hit feel twice as strong.",
+   "studio": "Pick the version from the surface type, and send everything through one impact event.",
+   "pitfall": "Bright effects that stay too long hide the next attack.",
+   "see": [
+    "Game feel"
+   ]
+  },
+  {
+   "term": "Flipbook animation",
+   "meaning": "Playing an effect from a grid of images.",
+   "words": [
+    "atlas",
+    "frame blending",
+    "motion vectors",
+    "loop",
+    "baking"
+   ],
+   "prompt": "Make a flipbook of [a smoke puff] for {E}. Choose the grid, resolution and frame rate, bake it from [Blender], blend between frames in {S}, and explain how motion vectors let fewer frames look smooth.",
+   "shortcut": "Blend neighbouring frames and 16 images look like 60.",
+   "studio": "Pack several grey effects into separate channels of one texture.",
+   "pitfall": "Without random start frames and rotation, repeats are obvious at once."
+  },
+  {
+   "term": "Trails and ribbons",
+   "meaning": "Strips that follow a moving object.",
+   "words": [
+    "ribbon",
+    "width curve",
+    "UV scroll",
+    "sword swipe",
+    "tessellation"
+   ],
+   "prompt": "Create [a sword swing trail] in {E}. Sample both ends of the blade, smooth between frames so quick swings stay round, fade by age, and scroll a noisy texture. Show how to hide sharp corners.",
+   "shortcut": "Add extra points between frames with a spline. Fast swings stop looking like polygons.",
+   "studio": "Read the path from the animation instead of the frame rate, so the shape is always the same.",
+   "pitfall": "Trails stretch across the map when their owner teleports. Clear them first."
+  },
+  {
+   "term": "Decals",
+   "meaning": "Marks projected onto surfaces.",
+   "words": [
+    "projection",
+    "bullet hole",
+    "blood",
+    "atlas",
+    "fade",
+    "normal blend"
+   ],
+   "prompt": "Add decals for [footprints in snow and burn marks] in {E}. Choose the method, stop stretching at sharp angles, limit the number, fade out the oldest, and keep them off moving characters.",
+   "shortcut": "Use them on scenery too. Dirt and cracks hide repeated modular pieces.",
+   "studio": "Put them in one atlas and budget by how much of the screen they cover.",
+   "pitfall": "Large overlapping decals cost as much as transparent particles."
+  },
+  {
+   "term": "Screen distortion",
+   "meaning": "Bending what is behind an effect.",
+   "words": [
+    "refraction",
+    "heat haze",
+    "shockwave",
+    "scene colour",
+    "mask"
+   ],
+   "prompt": "Write a shockwave distortion in {S} for [a magic slam]. Push screen coordinates outward in a ring, fade at the screen edge, avoid bending objects in front, and draw all distortion in one pass.",
+   "shortcut": "Very small amounts look best. If you clearly notice the bend, halve it.",
+   "studio": "Collect every effect's offset in one texture and apply it once after transparent objects.",
+   "pitfall": "It can make people feel ill when large and slow. Offer a way to turn it off."
+  },
+  {
+   "term": "Real-time fluid",
+   "meaning": "Smoke, fire or water that reacts to the player.",
+   "words": [
+    "grid solver",
+    "advection",
+    "pressure",
+    "vorticity",
+    "SPH",
+    "2D slice"
+   ],
+   "prompt": "Add [smoke that swirls when the player runs through] in {E}. Compare a baked flipbook, a 2D grid solver and particles for cost and look on {P}. Then write the 2D solver steps in {S}, with the settings that matter most.",
+   "shortcut": "Solve in 2D and show it on a card. Few people notice it isn't 3D.",
+   "studio": "Simulate only near the player at low resolution, and add fine detail with noise.",
+   "pitfall": "Too few pressure steps make smoke look like it is being squashed or stretched."
+  },
+  {
+   "term": "Sound variation",
+   "meaning": "Stopping repeated sounds from getting annoying.",
+   "words": [
+    "round robin",
+    "pitch shift",
+    "layering",
+    "random",
+    "cooldown"
+   ],
+   "prompt": "Set up [footsteps] in {E} with [five] recordings per surface. Avoid playing one twice in a row, vary pitch and volume slightly, choose by surface and speed, and tie them to the moment the foot lands.",
+   "shortcut": "Four recordings with a little random pitch sound like forty.",
+   "studio": "Split sounds into layers such as heel, cloth and gear, and vary each one separately.",
+   "pitfall": "Too much pitch change makes the same person sound like a mouse, then a giant."
+  },
+  {
+   "term": "Spatial audio",
+   "meaning": "Placing sound in the world.",
+   "words": [
+    "attenuation",
+    "HRTF",
+    "occlusion",
+    "reverb zone",
+    "spread"
+   ],
+   "prompt": "Set up 3D sound for [a haunted house] in {E}. Give distance curves for quiet, normal and loud sounds, muffle sound behind walls, blend room echo through doorways, and list what should stay plain stereo.",
+   "shortcut": "Muffle highs behind walls. One filter does most of the work.",
+   "studio": "Send sound along the navigation path, so it comes through the open door and not the wall.",
+   "pitfall": "Realistic distance curves are often too quiet. Tune by ear."
+  },
+  {
+   "term": "Mixing and ducking",
+   "meaning": "Making sure the important sound is heard.",
+   "words": [
+    "bus",
+    "priority",
+    "side-chain",
+    "voice limit",
+    "loudness",
+    "LUFS"
+   ],
+   "prompt": "Create a mix for [a noisy battle with radio messages] in {E}. Define groups, priorities, a limit on voices, and automatic lowering of music and gunfire under speech. Give loudness targets and a test for laptop speakers.",
+   "shortcut": "Turn things down instead of turning the important one up.",
+   "studio": "Change the mix by game state, such as battle, menu or low health, with short fades.",
+   "pitfall": "A mix made only on studio headphones falls apart on a phone."
+  },
+  {
+   "term": "Adaptive music",
+   "meaning": "Music that follows the action.",
+   "words": [
+    "stems",
+    "horizontal",
+    "vertical layering",
+    "transition",
+    "stinger"
+   ],
+   "prompt": "Design adaptive music for [exploring, being hunted and winning] in {E}. Plan layers, when each comes in, how to change on the beat, a short ending for sudden stops, and what the composer must deliver.",
+   "shortcut": "Write one piece in layers and fade them in. It always stays in time.",
+   "studio": "Drive it from one tension value shared with the AI and lighting.",
+   "pitfall": "Switching the moment something changes makes music flap. Add a delay on the way down."
+  },
+  {
+   "term": "Procedural animation",
+   "meaning": "Movement made by code, not clips.",
+   "words": [
+    "spring bones",
+    "step solver",
+    "look-at",
+    "secondary motion",
+    "wave"
+   ],
+   "prompt": "Make [a robot spider] walk over rough ground in {E} with no clips. Pick foot targets, step only when a foot is too far away, move legs in opposite groups, and tilt the body to fit the feet. Write it in {G}.",
+   "shortcut": "Move a foot only when it is too far from home. The walk appears by itself.",
+   "studio": "Layer it over hand-made poses, and let animators set the limits.",
+   "pitfall": "Perfectly even steps look robotic. Vary the timing a little.",
+   "see": [
+    "Inverse kinematics",
+    "Damped spring"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "name": "Procedural generation",
+ "color": "#a9e06b",
+ "note": "Levels, worlds, items and stories made by rules, with enough control that they are worth playing.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Generation pipeline",
+   "meaning": "Building content in ordered passes from big decisions to small ones.",
+   "words": [
+    "passes",
+    "layout",
+    "detail",
+    "validation",
+    "seed",
+    "constraints"
+   ],
+   "prompt": "Design a generation pipeline for [a survival island] in {E}. List the passes in order, from overall shape to small props. For each give its input, output, random stream and what may fail. Show where designers can step in, and how to rerun one pass without changing the others.",
+   "shortcut": "Make the big shape right with grey boxes first. No amount of scatter saves a bad layout.",
+   "studio": "Save each pass's output so you can inspect it, cache it and restart from the middle.",
+   "pitfall": "One giant function that does everything can't be debugged or art-directed.",
+   "see": [
+    "Seeded random",
+    "Generator validation"
+   ]
+  },
+  {
+   "term": "Critical path first",
+   "meaning": "Laying the guaranteed route before anything random.",
+   "words": [
+    "solution path",
+    "reachability",
+    "side rooms",
+    "guarantee",
+    "grid"
+   ],
+   "prompt": "Write a level generator in {G} for [a 2D platformer] that lays a guaranteed route from entrance to exit on a [4 x 4] grid of rooms, then fills the rest with optional rooms. Tag each room by which sides must be open, and prove that every level can be finished.",
+   "shortcut": "Build the path first and decorate after. Then you never need to check if it is solvable.",
+   "studio": "Give each room on the path a purpose, such as teach, test or rest, before choosing its shape.",
+   "pitfall": "If the path is always the shortest line, players learn to spot it.",
+   "see": [
+    "Room templates",
+    "Dungeon generation"
+   ]
+  },
+  {
+   "term": "Room templates",
+   "meaning": "Hand-made pieces joined by rules.",
+   "words": [
+    "prefab rooms",
+    "sockets",
+    "connectors",
+    "variation slots",
+    "tags"
+   ],
+   "prompt": "Create a room-template system in {E} for [a spooky mansion]. Define connector types, tags and size, place rooms without overlap, and add slots inside each room for random props and enemies. Tell me how many templates I need before repeats feel rare over [10] runs.",
+   "shortcut": "Mirror and rotate each room, and swap its contents. Ten rooms feel like fifty.",
+   "studio": "Give designers a test button that builds a level around the room they are editing.",
+   "pitfall": "Players recognise a landmark at once. Use each memorable room once per run."
+  },
+  {
+   "term": "Wave function collapse",
+   "meaning": "Filling a grid with tiles so all neighbours match.",
+   "words": [
+    "adjacency rules",
+    "entropy",
+    "propagation",
+    "backtracking",
+    "constraints"
+   ],
+   "prompt": "Implement wave function collapse in {G} for [a top-down village]. Define tiles and adjacency, choose the lowest-entropy cell, propagate, handle contradictions with backtracking, and force [one connected road].",
+   "shortcut": "Make a boundary tile and pin the start, exit and road before you run it.",
+   "studio": "Run it inside a larger plan: a graph decides the structure, and this fills in the surface.",
+   "pitfall": "It only understands neighbours. It won't give you a playable layout by itself.",
+   "lab": "proc:wfc"
+  },
+  {
+   "term": "Dungeon generation",
+   "meaning": "Creating playable rooms and corridors by algorithm.",
+   "words": [
+    "BSP",
+    "cellular automata",
+    "minimum spanning tree",
+    "critical path",
+    "pacing"
+   ],
+   "prompt": "Generate a [roguelike] dungeon in {G}. Place rooms, connect them with a minimum spanning tree plus [15%] extra loops, choose start, key, lock and boss positions, and verify that every room can be reached.",
+   "shortcut": "Generate, test, and throw away bad ones. It is quicker than writing a perfect generator.",
+   "studio": "Plan the lock-and-key graph first, then fit rooms to it, then decorate.",
+   "pitfall": "Random corridors alone produce long dead ends and no rhythm.",
+   "lab": "proc:dungeon"
+  },
+  {
+   "term": "Cyclic dungeon",
+   "meaning": "Levels built from loops instead of branches.",
+   "words": [
+    "cycle",
+    "lock and key",
+    "shortcut",
+    "one-way door",
+    "pacing"
+   ],
+   "prompt": "Design a cyclic dungeon generator in {G} for [an exploration game]. Start with a loop of two routes between start and goal, then replace parts with patterns such as lock and key, a dangerous short route, or a one-way shortcut back. Show three example layouts as text diagrams.",
+   "shortcut": "Take a branching dungeon and join two dead ends. It already feels designed.",
+   "studio": "Grow the loops with rewrite rules on a graph, and only then turn the graph into rooms.",
+   "pitfall": "Loops with no difference between the two routes are just longer corridors.",
+   "see": [
+    "Graph grammar"
+   ]
+  },
+  {
+   "term": "Graph grammar",
+   "meaning": "Rules that rewrite a plan of the level, not its shape.",
+   "words": [
+    "nodes and edges",
+    "rewrite rule",
+    "mission graph",
+    "abstraction"
+   ],
+   "prompt": "Create a graph grammar for [a quest with two keys and a boss]. Give the start graph, five rewrite rules and one worked example. Then explain how to turn the finished graph into rooms in {G}, and what to do when it can't fit on the map.",
+   "shortcut": "Do it on paper with sticky notes first. Bad rules show themselves in minutes.",
+   "studio": "Separate the mission (what happens) from the space (where), and generate them in that order.",
+   "pitfall": "Rules that can always apply again never stop. Set a budget."
+  },
+  {
+   "term": "Shape grammar",
+   "meaning": "Rules that split and extrude shapes into buildings.",
+   "words": [
+    "split",
+    "repeat",
+    "facade",
+    "floor",
+    "terminal shape",
+    "CGA"
+   ],
+   "prompt": "Write a shape grammar for [narrow European townhouses] in {E}. Split the building into floors, floors into bays and bays into windows or doors. Include rules for corners and roofs, a way to vary the style by seed, and one example with the steps shown.",
+   "shortcut": "Start from a photo and mark the repeats. Those lines are your rules.",
+   "studio": "Make rules output instanced pieces from a kit, so a whole street stays cheap to draw.",
+   "pitfall": "Random windows look wrong. Keep columns aligned between floors."
+  },
+  {
+   "term": "Binary space partitioning",
+   "meaning": "Cutting an area in two again and again to make rooms.",
+   "words": [
+    "BSP",
+    "split ratio",
+    "leaf",
+    "corridor",
+    "minimum size"
+   ],
+   "prompt": "Write a BSP level generator in {G} for [an office building]. Set minimum room size and split ratio, shrink rooms inside their leaves, connect siblings with corridors, and give settings that make it look less like a grid.",
+   "shortcut": "Limit split ratios to between 0.4 and 0.6, or you get slivers.",
+   "studio": "Good for buildings and ships, where straight walls are right. Use another method for caves.",
+   "pitfall": "Joining only siblings gives a tree. Add a few extra doors for loops."
+  },
+  {
+   "term": "Cellular automata caves",
+   "meaning": "Smoothing random noise into natural cave shapes.",
+   "words": [
+    "neighbour count",
+    "birth and survival",
+    "flood fill",
+    "iterations"
+   ],
+   "prompt": "Write a cave generator in {G} with cellular automata on a [80 x 50] grid. Start at 45% walls, run the 4-5 rule for five steps, find separate areas with flood fill, then join or fill them. Show the settings that give open halls and tight tunnels.",
+   "shortcut": "Keep the biggest cave and fill in the rest. It takes ten lines and always works.",
+   "studio": "Run it twice at different scales: large halls first, then rough edges.",
+   "pitfall": "Without a connection check, some players will spawn in a sealed pocket.",
+   "lab": "proc:cave"
+  },
+  {
+   "term": "Random walk tunnels",
+   "meaning": "Carving space by letting a digger wander.",
+   "words": [
+    "drunkard's walk",
+    "step count",
+    "bias",
+    "coverage"
+   ],
+   "prompt": "Write a random-walk tunnel generator in {G} for [a mine]. Add a bias toward unexplored areas, several diggers, a target percentage of open floor and a width setting. Compare the result with cellular automata.",
+   "shortcut": "The result is always connected, for free, because one digger made it all.",
+   "studio": "Bias the walk toward a goal, and widen it at random spots for fights.",
+   "pitfall": "With no bias it keeps going over the same ground and wastes time."
+  },
+  {
+   "term": "Voronoi regions",
+   "meaning": "Splitting a map into natural-looking areas around points.",
+   "words": [
+    "seed points",
+    "Delaunay",
+    "Lloyd relaxation",
+    "cell edges",
+    "borders"
+   ],
+   "prompt": "Generate [a kingdom map] in {G} with Voronoi regions. Use Poisson-disk points, relax them once or twice, assign land and sea, merge cells into countries, and make borders look hand-drawn. Explain why it is better than a square grid here.",
+   "shortcut": "Offset the lookup position with noise and straight borders turn natural instantly.",
+   "studio": "Store the map as a graph of cells, corners and edges. Rivers, roads and borders all follow from it.",
+   "pitfall": "Too many relaxation steps turn it back into a boring honeycomb.",
+   "see": [
+    "Poisson-disk sampling",
+    "River networks"
+   ]
+  },
+  {
+   "term": "Delaunay and spanning tree links",
+   "meaning": "Joining rooms with sensible corridors.",
+   "words": [
+    "triangulation",
+    "minimum spanning tree",
+    "extra edges",
+    "graph"
+   ],
+   "prompt": "Connect [30 random rooms] in {G}. Triangulate their centres, reduce to a minimum spanning tree, then add back [12%] of the removed links for loops. Explain each step, and carve corridors that don't cut through other rooms.",
+   "shortcut": "Adding back about one link in eight feels right. None is dull, and all is a net.",
+   "studio": "Weight the links by distance and by theme, so rooms that belong together are joined.",
+   "pitfall": "Straight-line links can cross a third room. Route the corridor with pathfinding.",
+   "lab": "proc:dungeon"
+  },
+  {
+   "term": "River networks",
+   "meaning": "Rivers that flow downhill and join up.",
+   "words": [
+    "drainage basin",
+    "flow accumulation",
+    "downhill",
+    "tributary",
+    "lake"
+   ],
+   "prompt": "Generate rivers for [a fantasy continent] in {G}. Fill pits so water always has a way down, add up flow, turn high flow into rivers with width based on flow, and carve the bed. Explain how to handle lakes and river mouths.",
+   "shortcut": "Grow the river inland from the sea. It can never get stuck in a pit.",
+   "studio": "Make rivers first and shape the land around them. The result always drains.",
+   "pitfall": "Rivers join as they go to the sea. If yours split, players notice."
+  },
+  {
+   "term": "Road networks",
+   "meaning": "Roads that follow the land and connect places.",
+   "words": [
+    "cost map",
+    "slope penalty",
+    "tensor field",
+    "junction",
+    "hierarchy"
+   ],
+   "prompt": "Create roads between [eight villages] on hilly terrain in {G}. Use pathfinding with a slope cost, make reusing an existing road cheaper, smooth the result with a spline and flatten the ground under it. Then describe how a city street grid would differ.",
+   "shortcut": "Make old roads cheaper to travel than grass. Junctions then form by themselves.",
+   "studio": "Build main roads, then streets, then plots, each with its own rules.",
+   "pitfall": "Perfectly shortest paths look like laser cuts. Add noise to the cost."
+  },
+  {
+   "term": "Terrain shaping with splines",
+   "meaning": "Turning a few noise maps into land with curves you can edit.",
+   "words": [
+    "continentalness",
+    "erosion",
+    "peaks and valleys",
+    "spline",
+    "height offset"
+   ],
+   "prompt": "Shape terrain in {G} the way large voxel games do: separate low-frequency noise maps for [inland distance, erosion and ridges], each passed through an editable curve, then combined into height. Give starting curves for [coasts, plains and sharp mountains], and debug views for each map.",
+   "shortcut": "Flat spots in the curve become plateaus and beaches. Draw the land you want.",
+   "studio": "Let designers edit curves live and preview thousands of blocks at once from above.",
+   "pitfall": "One noise map for everything puts every mountain in the same kind of place.",
+   "lab": "proc:terrain",
+   "see": [
+    "Heightmap terrain",
+    "Biome map"
+   ]
+  },
+  {
+   "term": "Biome map",
+   "meaning": "Choosing regions from climate values.",
+   "words": [
+    "temperature",
+    "moisture",
+    "Whittaker diagram",
+    "blend",
+    "transition"
+   ],
+   "prompt": "Build a biome system in {E} from temperature, moisture and height. Give a table of [eight] biomes, blend the ground textures and height across borders, and choose plants per biome. Show how to stop [a desert touching snow].",
+   "shortcut": "Wobble the border with noise and scatter a few plants from next door.",
+   "studio": "Pick the nearest biome in climate space instead of using fixed boxes, so there are never gaps.",
+   "pitfall": "Blending the biome's name is impossible. Blend its parameters."
+  },
+  {
+   "term": "Erosion filter without simulation",
+   "meaning": "Adding gullies and ridges with a formula instead of simulated rain.",
+   "words": [
+    "noise derivatives",
+    "slope direction",
+    "gullies",
+    "chunk-friendly",
+    "GPU"
+   ],
+   "prompt": "Explain how to add erosion detail to [endless terrain] with a filter that works on each point alone, using slope direction and noise derivatives. Compare it with droplet simulation for realism, speed and seams between chunks, then sketch the version for {S}.",
+   "shortcut": "Darken creases and lighten ridges from the same maths. The eye reads it as erosion.",
+   "studio": "Use the filter for endless worlds and real simulation for hand-finished maps.",
+   "pitfall": "It doesn't move any soil, so there are no river deltas or real basins.",
+   "see": [
+    "Hydraulic erosion",
+    "Infinite chunked world"
+   ]
+  },
+  {
+   "term": "Infinite chunked world",
+   "meaning": "Making land only where the player is.",
+   "words": [
+    "chunk",
+    "streaming",
+    "coordinate hash",
+    "border",
+    "unload"
+   ],
+   "prompt": "Design an endless world for [a sandbox survival game] in {E} on {P}. Cover chunk size, generation on worker threads, a per-frame time limit, structures that cross chunk borders, saving only what the player changed, and what happens far from the origin.",
+   "shortcut": "Make each chunk depend only on its coordinates and the seed. Then order never matters.",
+   "studio": "Generate in stages, and let a chunk start stage two only when its neighbours finish stage one.",
+   "pitfall": "A tree on the border gets cut in half if each chunk ignores its neighbours.",
+   "see": [
+    "Floating origin",
+    "Level streaming"
+   ]
+  },
+  {
+   "term": "Procedural planets",
+   "meaning": "Terrain wrapped round a sphere.",
+   "words": [
+    "cube sphere",
+    "quadtree LOD",
+    "gravity direction",
+    "seams",
+    "atmosphere"
+   ],
+   "prompt": "Build [a small moon the player can walk around] in {E} from a cube sphere with quadtree detail. Use 3D noise for height, stop cracks between detail levels, keep precision at planet scale and explain how to land on it smoothly.",
+   "shortcut": "Sample 3D noise with the surface direction. No poles, no seams, no UVs.",
+   "studio": "Keep the camera at the origin and move the world, so close-up maths stays precise.",
+   "pitfall": "Spreading a flat map over a sphere pinches at the poles."
+  },
+  {
+   "term": "Space colonisation",
+   "meaning": "Growing branches toward free space.",
+   "words": [
+    "attraction points",
+    "kill distance",
+    "venation",
+    "crown shape"
+   ],
+   "prompt": "Grow [a wide old oak] in {G} with space colonisation. Fill a crown shape with points, grow toward the nearest ones, remove reached points, set thickness from the tips down and export a mesh. Compare it with an L-system for control and cost.",
+   "shortcut": "Change the cloud of points and you change the tree. Any shape works, even a word.",
+   "studio": "Use it offline to make a set of trees, then add wind data and LODs.",
+   "pitfall": "Too few points gives bare sticks, and too many is slow."
+  },
+  {
+   "term": "Autotiling",
+   "meaning": "Picking the right tile from its neighbours.",
+   "words": [
+    "bitmask",
+    "47-tile set",
+    "Wang tiles",
+    "corners",
+    "terrain edges"
+   ],
+   "prompt": "Set up autotiling in {E} for [grass, path and water]. Explain the bitmask idea, the difference between the 16 and 47 tile sets, how to handle three materials meeting, and give the lookup code in {G}.",
+   "shortcut": "Draw a 16-tile set with a half-tile offset grid. Far less art, same result.",
+   "studio": "Generate tile combinations from a few source pieces in a build step.",
+   "pitfall": "Diagonal neighbours cause most wrong tiles. Decide how corners work first.",
+   "native": {
+    "U": "Paper2D or a custom solution",
+    "Y": "Rule Tiles in the 2D Tilemap Extras package",
+    "G": "terrains in the TileSet editor",
+    "T": "your own lookup"
+   }
+  },
+  {
+   "term": "Hex tiling for textures",
+   "meaning": "Hiding texture repeats by blending random patches.",
+   "words": [
+    "stochastic texturing",
+    "three samples",
+    "histogram",
+    "contrast",
+    "repetition"
+   ],
+   "prompt": "Write a hex-tiling texture function in {S} for [grass that repeats visibly across a field]. Take three randomly rotated samples, blend them without losing contrast, do normals correctly and give a cheaper version for distance.",
+   "shortcut": "Blend in the same texture at a much larger scale first. It is nearly free and often enough.",
+   "studio": "Use it on the two or three materials that cover most of the screen, not everywhere.",
+   "pitfall": "It triples texture reads and breaks patterns with structure, such as bricks."
+  },
+  {
+   "term": "Text grammar",
+   "meaning": "Writing varied text from templates and rules.",
+   "words": [
+    "Tracery",
+    "expansion",
+    "variables",
+    "agreement",
+    "tone"
+   ],
+   "prompt": "Create a text grammar for [tavern rumours] in JSON. Include nested rules, a way to remember the names it picks, correct a and an, and links to real game facts so rumours can be true. Show [ten] sample lines and point out the weakest.",
+   "shortcut": "One specific detail beats ten adjectives. \"The baker owes me nine pears\" stays with you.",
+   "studio": "Tag lines with conditions, so text reacts to what the player did.",
+   "pitfall": "Players see the template after a few lines if the sentence shape never changes."
+  },
+  {
+   "term": "Procedural items",
+   "meaning": "Building gear from parts and modifiers.",
+   "words": [
+    "affix",
+    "rarity budget",
+    "item level",
+    "synergy",
+    "roll range"
+   ],
+   "prompt": "Design procedural weapons for [a looter game]. Give each item a power budget, a list of prefixes and suffixes with costs, rules for combinations that aren't allowed, and code in {G}. Then generate [20] examples and point out any that are boring or broken.",
+   "shortcut": "Change how a weapon behaves, not only its numbers. \"Shots split on hit\" beats \"+7%\".",
+   "studio": "Simulate millions of rolls and flag any that beat a set limit.",
+   "pitfall": "Tiny random percentages make sorting loot feel like admin."
+  },
+  {
+   "term": "Encounter budget",
+   "meaning": "Filling fights by spending points.",
+   "words": [
+    "threat cost",
+    "wave",
+    "mix rules",
+    "spawn point",
+    "intensity"
+   ],
+   "prompt": "Build an encounter generator in {G} for [a co-op shooter]. Give each enemy a threat cost, spend a budget that depends on progress and player count, set rules for good mixes, and make sure two fights in a row don't feel the same. Include a table for the first five fights.",
+   "shortcut": "Always include one enemy that makes players move and one that makes them focus.",
+   "studio": "Record how long fights last and how much health is lost, and correct the costs from real data.",
+   "pitfall": "The same budget can be trivial or impossible depending on the room.",
+   "see": [
+    "AI director"
+   ]
+  },
+  {
+   "term": "Generator validation",
+   "meaning": "Checking generated content before a player sees it.",
+   "words": [
+    "reachability",
+    "metrics",
+    "reject and retry",
+    "histogram",
+    "soft lock"
+   ],
+   "prompt": "Write a test tool in {G} that generates [10,000] levels, checks that each can be finished, and measures [length, dead ends and difficulty]. Plot the spread, list the ten strangest seeds and tell me which rules to change.",
+   "shortcut": "Look at the worst fifty, not the best five.",
+   "studio": "Run it in the build, and fail when the spread moves more than expected.",
+   "pitfall": "Retrying forever hangs the game. Keep a safe hand-made level to fall back on."
+  },
+  {
+   "term": "Perceptual variety",
+   "meaning": "Making results feel different, not only be different.",
+   "words": [
+    "oatmeal problem",
+    "landmarks",
+    "contrast",
+    "memorable",
+    "surprise"
+   ],
+   "prompt": "My generator makes [thousands of planets] but players say they all look the same. Help me find which differences people actually notice, group results into clear types, and add rare standout features. Give a test I can run with [five] players.",
+   "shortcut": "Ask someone to describe two results from memory. If they can't tell them apart, neither can players.",
+   "studio": "Set targets for how often each type appears, and tie the differences to gameplay.",
+   "pitfall": "Adding more random numbers makes more oatmeal, not more flavours."
+  },
+  {
+   "term": "Curated seeds",
+   "meaning": "Using a generator to find good results, then keeping them.",
+   "words": [
+    "seed list",
+    "daily challenge",
+    "rating",
+    "hand-finish",
+    "mix"
+   ],
+   "prompt": "Create a seed-picking tool for [my roguelike levels] in {E}. Show thumbnails of many seeds, let me rate them, and save the best ones for [daily challenges and the first hour of play]. Store the generator version, so old seeds still work.",
+   "shortcut": "Hand-pick the first three levels. First impressions shouldn't be a dice roll.",
+   "studio": "Use generation as an artist's assistant: make a hundred, keep one, finish it by hand.",
+   "pitfall": "Changing the generator changes every saved seed. Version it or save the result."
+  },
+  {
+   "term": "Bake or generate at runtime",
+   "meaning": "Deciding when the generator runs.",
+   "words": [
+    "build time",
+    "load time",
+    "memory",
+    "replay value",
+    "console certification"
+   ],
+   "prompt": "Help me decide whether [our forests] should be generated while building the game, while loading or during play on {P}. Compare download size, load time, memory, quality control and variety, then recommend a split.",
+   "shortcut": "If players can't tell it was random, bake it.",
+   "studio": "Bake what is expensive and shared, and generate what is personal and cheap.",
+   "pitfall": "Runtime generation moves your bugs to the player's machine."
+  },
+  {
+   "term": "Node-based generation tools",
+   "meaning": "Building generators as graphs artists can change.",
+   "words": [
+    "PCG graph",
+    "Houdini",
+    "Geometry Nodes",
+    "parameters",
+    "points"
+   ],
+   "prompt": "Build a graph for [fences, rocks and plants along a road] in {E}. List the nodes in order, the settings to expose to artists, how to exclude hand-placed areas, and how to keep it fast in a large level.",
+   "shortcut": "Always include a \"leave this area alone\" volume. Artists will trust the tool sooner.",
+   "studio": "Break graphs into small reusable parts with tests, and review them like code.",
+   "pitfall": "One huge graph nobody understands is worse than a script.",
+   "native": {
+    "U": "PCG framework, production-ready since 5.7",
+    "Y": "no built-in equal. Use Houdini Engine, a package or your own graph",
+    "G": "your own tool scripts, or an add-on",
+    "T": "your own code, or bake in Blender Geometry Nodes"
+   }
+  },
+  {
+   "term": "Constraint solving",
+   "meaning": "Describing what a valid result is and letting a solver find it.",
+   "words": [
+    "constraints",
+    "answer set",
+    "SAT",
+    "backtracking",
+    "declarative"
+   ],
+   "prompt": "Use constraint solving to place [puzzle elements in a small temple]. Write the rules as plain statements first, then show how to solve them in {G} or with a library. Include a limit on time, and what to do when nothing fits.",
+   "shortcut": "Fill in the hardest rule first. Everything else then has fewer choices.",
+   "studio": "Keep hard rules and nice-to-haves apart, and solve for the first, then score the second.",
+   "pitfall": "Solve time can jump from instant to never with one more rule."
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "name": "Databases",
+ "color": "#7fd0b0",
+ "note": "Structure, speed and safety for the data underneath.",
+ "kind": "app",
+ "items": [
+  {
+   "term": "Schema design",
+   "meaning": "Deciding tables, columns, keys and relationships.",
+   "words": [
+    "primary key",
+    "foreign key",
+    "constraints",
+    "cardinality",
+    "naming"
+   ],
+   "prompt": "Design a {D} schema for [a food delivery app]. List entities and relationships first and state your assumptions, then write the create statements with types, keys, constraints and indexes. Finish with the five most common queries and how the schema serves them.",
+   "shortcut": "Write your five main queries before the tables. The schema almost designs itself.",
+   "studio": "Put rules in the database as constraints, and review every schema change like code.",
+   "pitfall": "Nullable columns with no agreed meaning turn into bugs years later.",
+   "alt": {
+    "O": "Design a {D} data model for [a food delivery app]. List entities and relationships first and state your assumptions, then decide what to embed and what to reference, with the reason for each. Give sample documents, schema validation rules and indexes. Finish with the five most common queries and how the model serves them."
+   }
+  },
+  {
+   "term": "Normalisation",
+   "meaning": "Storing each fact once to avoid contradictions.",
+   "words": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "functional dependency",
+    "denormalise"
+   ],
+   "prompt": "Normalise this table to third normal form: [orders(id, customer_name, customer_email, product1, product2, total)]. Show each step and the problem it fixes, then say which part you would denormalise for speed and why.",
+   "shortcut": "Ask \"if this changes, how many rows do I edit?\". Any answer above one is a warning.",
+   "studio": "Normalise first, then copy data for speed only with a measured reason and a way to rebuild it.",
+   "pitfall": "Copying the current price into an order is correct history, not duplication."
+  },
+  {
+   "term": "Index",
+   "meaning": "A sorted structure that finds rows without reading the whole table.",
+   "words": [
+    "B-tree",
+    "composite",
+    "covering",
+    "selectivity",
+    "write cost"
+   ],
+   "prompt": "Recommend indexes in {D} for this query: [SELECT * FROM orders WHERE user_id = ? AND status = 'open' ORDER BY created_at DESC LIMIT 20]. Explain column order, whether it can be a covering index, the write cost and how to confirm it is used.",
+   "shortcut": "Put columns you match exactly first, then the range or sort column.",
+   "studio": "Review unused and duplicate indexes on a schedule, and build new ones without blocking writes.",
+   "pitfall": "Every index slows down writes and takes memory.",
+   "native": {
+    "P": "EXPLAIN (ANALYZE, BUFFERS) and CREATE INDEX CONCURRENTLY",
+    "M": "EXPLAIN ANALYZE and invisible indexes for safe removal",
+    "L": "EXPLAIN QUERY PLAN",
+    "S": "actual execution plans and included columns",
+    "O": "explain with executionStats, using the equality, sort, range rule"
+   },
+   "alt": {
+    "O": "Recommend indexes in {D} for this query: [find orders where userId matches and status is open, newest first, limit 20]. Explain field order using equality, sort, range, whether the index can cover the query, the write cost and how to confirm it is used with explain.",
+    "S": "Recommend indexes in {D} for this query: [SELECT TOP (20) * FROM orders WHERE user_id = @user AND status = 'open' ORDER BY created_at DESC]. Explain column order, which columns to include so it covers the query, whether a filtered index fits, the write cost and how to confirm it is used in the actual execution plan."
+   }
+  },
+  {
+   "term": "Query plan",
+   "meaning": "The database's own explanation of how it will run a query.",
+   "words": [
+    "EXPLAIN",
+    "sequential scan",
+    "row estimate",
+    "join type",
+    "statistics"
+   ],
+   "prompt": "I will paste a {D} query and its plan. The query should finish in [50 ms]. Read the plan from the innermost step outwards, point to where the time goes, compare estimated with actual rows and suggest fixes in order of effort. Ask for table sizes if you need them.",
+   "shortcut": "Find the first step where estimated and real rows differ by ten times. Start there.",
+   "studio": "Log slow plans automatically in production, and compare them after each release.",
+   "pitfall": "A plan from a tiny test database tells you nothing about the real one."
+  },
+  {
+   "term": "Transactions and isolation",
+   "meaning": "Grouping changes so they all happen or none do.",
+   "words": [
+    "ACID",
+    "read committed",
+    "serialisable",
+    "deadlock",
+    "row lock"
+   ],
+   "prompt": "Write a {D} transaction for [booking the last seat on a flight] that is safe when two people try at once. Explain the race it prevents, compare row locking with optimistic versioning, and include retry logic for conflicts.",
+   "shortcut": "Let the database win the race for you: one conditional update beats a read followed by a write.",
+   "studio": "Pick the isolation level per operation, keep transactions short, and always retry conflicts.",
+   "pitfall": "Calling an outside service inside a transaction holds locks while you wait.",
+   "native": {
+    "P": "SELECT ... FOR UPDATE, SKIP LOCKED, and SERIALIZABLE",
+    "M": "InnoDB row locks. The default is REPEATABLE READ",
+    "L": "one writer at a time. Use BEGIN IMMEDIATE and WAL mode",
+    "S": "UPDLOCK hints, or snapshot isolation",
+    "O": "atomic single-document updates first, multi-document transactions only when needed"
+   }
+  },
+  {
+   "term": "N+1 query problem",
+   "meaning": "Running one query per row instead of one for all rows.",
+   "words": [
+    "eager loading",
+    "join",
+    "batching",
+    "dataloader",
+    "ORM"
+   ],
+   "prompt": "Find and fix N+1 queries in the {A} code I paste, which loads [orders with their customers and items]. Show the queries it runs now, rewrite it with a join or a batch load, and add a test that fails if the number of queries grows with the number of rows.",
+   "shortcut": "Print the query count per request in development. Spikes are impossible to miss.",
+   "studio": "Fail the build when an endpoint's query count grows with the number of rows.",
+   "pitfall": "Joining everything at once can return far more rows than batching."
+  },
+  {
+   "term": "Zero-downtime migration",
+   "meaning": "Changing a schema while the app keeps running.",
+   "words": [
+    "expand and contract",
+    "backfill",
+    "lock time",
+    "rollback"
+   ],
+   "prompt": "Plan a zero-downtime migration in {D} to [split full_name into first_name and last_name on a 50-million-row table]. Use expand, backfill and contract steps, give the SQL for each deploy, batch the backfill and include a rollback for every step.",
+   "shortcut": "Never rename a column in one step. Add, copy, switch, and remove a release later.",
+   "studio": "Set a short lock timeout, backfill in small batches, and rehearse on a copy of production.",
+   "pitfall": "Old and new code run at the same time during a deploy, so both must work.",
+   "alt": {
+    "O": "Plan a zero-downtime migration in {D} to [split fullName into firstName and lastName across 50 million documents]. Use a schema version field, make the code read both shapes, migrate on write, then backfill in small batches. Include a rollback for every step."
+   }
+  },
+  {
+   "term": "Keyset pagination",
+   "meaning": "Paging from the last row seen instead of counting past rows.",
+   "words": [
+    "cursor",
+    "seek method",
+    "stable sort",
+    "tie-breaker"
+   ],
+   "prompt": "Replace offset paging with keyset pagination in {D} for [an activity feed]. Sort by created_at with id as a tie-breaker, show first-page and next-page queries, the index it needs and how to encode the cursor in the API.",
+   "shortcut": "Fetch one extra row. If it comes back, there is a next page, and you skip the count.",
+   "studio": "Make the cursor opaque and signed so you can change the sort later.",
+   "pitfall": "Sorting by time alone skips rows that share the same timestamp."
+  },
+  {
+   "term": "Partitioning and sharding",
+   "meaning": "Splitting big tables within one server, or across many.",
+   "words": [
+    "range partition",
+    "shard key",
+    "hot spot",
+    "rebalancing"
+   ],
+   "prompt": "My [events] table in {D} grows by [20 million] rows a day. Tell me whether to partition, shard or do neither yet. Choose the key, show the setup, explain how old data is removed, and list queries that would get slower.",
+   "shortcut": "Dropping an old partition is instant. Deleting its rows takes hours.",
+   "studio": "Exhaust indexes, archiving, replicas and bigger hardware before sharding.",
+   "pitfall": "A shard key that follows time sends all new writes to one server.",
+   "native": {
+    "P": "declarative partitioning. Sharding needs an extension such as Citus",
+    "M": "native partitioning. Sharding needs Vitess or similar",
+    "L": "neither. Use separate database files or move to a server",
+    "S": "partitioned tables with fast partition switching",
+    "O": "built-in sharding. The shard key choice matters most"
+   }
+  },
+  {
+   "term": "Replication",
+   "meaning": "Keeping live copies of a database for reads and recovery.",
+   "words": [
+    "replica lag",
+    "failover",
+    "read-your-writes",
+    "quorum"
+   ],
+   "prompt": "Design a replication setup for {D} serving [80% reads]. Cover sync against async, how to avoid stale reads right after a write, failover steps and what to monitor.",
+   "shortcut": "Send a user's own reads to the primary for a few seconds after they write.",
+   "studio": "Rehearse failover on a calendar and alert on lag, not only on failure.",
+   "pitfall": "A replica copies your mistakes instantly. It is not a backup.",
+   "native": {
+    "P": "streaming or logical replication. Version 19 adds WAIT FOR LSN for read-your-writes",
+    "M": "binary log replication, or Group Replication",
+    "L": "none built in. Tools such as Litestream copy the log",
+    "S": "Always On availability groups",
+    "O": "replica sets, with read and write concern"
+   }
+  },
+  {
+   "term": "Row-level security",
+   "meaning": "Rules inside the database about who can see each row.",
+   "words": [
+    "policy",
+    "tenant ID",
+    "least privilege",
+    "bypass",
+    "session variable"
+   ],
+   "prompt": "Set up multi-tenant isolation in {D} for [a project management app]. Use row-level security if it is supported and explain the alternative if not. Include policies, how the app sets the tenant, and tests that try to read another tenant's data.",
+   "shortcut": "Write the \"other tenant\" test first. It should fail before you add the policy.",
+   "studio": "Connect as a role that can't bypass policies, and index the tenant column.",
+   "pitfall": "Table owners and admin roles can skip policies, so tests run as them prove nothing.",
+   "native": {
+    "P": "built-in row security policies. Add FORCE ROW LEVEL SECURITY for owners",
+    "M": "not built in. Use views or enforce it in one data layer",
+    "L": "not built in. Use one database file per tenant",
+    "S": "security policies with predicate functions",
+    "O": "not built in the same way. Use filtered views or one enforced data layer"
+   }
+  },
+  {
+   "term": "Full-text and vector search",
+   "meaning": "Finding by words, or by meaning.",
+   "words": [
+    "inverted index",
+    "BM25",
+    "embeddings",
+    "HNSW",
+    "hybrid ranking"
+   ],
+   "prompt": "Add search to [a recipe site] using {D}. Compare full-text, vector and hybrid search for this case, write the schema and query for your choice, and describe a small test set to measure whether results are good.",
+   "shortcut": "Collect fifty real searches with the right answers before you tune anything.",
+   "studio": "Combine keyword and vector ranks, then re-rank the top results, and measure each step.",
+   "pitfall": "Vector search always returns something, even when nothing is relevant.",
+   "native": {
+    "P": "tsvector with GIN, and the pgvector extension",
+    "M": "FULLTEXT indexes. Vector support depends on version and edition",
+    "L": "FTS5, and the sqlite-vec extension",
+    "S": "Full-Text Search, and the vector type in recent versions",
+    "O": "Atlas Search and Vector Search"
+   }
+  },
+  {
+   "term": "Audit log",
+   "meaning": "A permanent record of who changed what and when.",
+   "words": [
+    "append-only",
+    "trigger",
+    "before and after",
+    "retention"
+   ],
+   "prompt": "Design an audit log in {D} for [a hospital scheduling system]. Capture who, what, when, before and after values, keep it append-only, compare triggers with application code and plan retention.",
+   "shortcut": "Store the whole row before and after as JSON. Work out the prettier view later.",
+   "studio": "Send a copy to storage that the application can't edit, and test that you can read it back.",
+   "pitfall": "Logging secrets or health details creates a second place to leak them."
+  },
+  {
+   "term": "Backup and recovery",
+   "meaning": "Being able to return to a good state after a mistake.",
+   "words": [
+    "RPO",
+    "RTO",
+    "point-in-time",
+    "restore drill",
+    "off-site"
+   ],
+   "prompt": "Write a backup plan for {D} with at most [15 minutes] of lost data and [1 hour] to recover. Include commands, storage locations, encryption, and a monthly restore drill with pass or fail checks.",
+   "shortcut": "Time a real restore today. That number is your true recovery time.",
+   "studio": "Restore automatically every week into a scratch server and run checks on it.",
+   "pitfall": "A backup in the same account disappears with the account."
+  },
+  {
+   "term": "Connection pooling",
+   "meaning": "Sharing a small set of database connections.",
+   "words": [
+    "pool size",
+    "idle",
+    "transaction mode",
+    "timeout",
+    "serverless"
+   ],
+   "prompt": "Set up connection pooling between {A} and {D} for [an app with 20 servers]. Work out the pool size, set timeouts, explain what happens when it is full, and list features that break when a pooler shares connections between transactions.",
+   "shortcut": "Smaller pools are often faster. Start near twice the database's core count.",
+   "studio": "Count all servers, workers and deploy overlap together, and alert on waiting time.",
+   "pitfall": "Holding a connection while calling another service drains the pool."
+  },
+  {
+   "term": "Materialised view",
+   "meaning": "A saved query result you refresh.",
+   "words": [
+    "refresh",
+    "stale",
+    "precompute",
+    "summary table",
+    "incremental"
+   ],
+   "prompt": "Speed up [a daily sales report over 200 million rows] in {D}. Compare a materialised view, a summary table updated as data arrives, and a cache. Give the setup, how it refreshes, how old it may be, and how to rebuild it safely.",
+   "shortcut": "Show \"updated 5 minutes ago\" on the page. Most people are happy with that.",
+   "studio": "Refresh without blocking readers, and only process rows that changed.",
+   "pitfall": "Refreshing the whole thing every minute can cost more than the slow query did.",
+   "native": {
+    "P": "CREATE MATERIALIZED VIEW with REFRESH CONCURRENTLY (needs a unique index)",
+    "M": "not built in. Use a summary table",
+    "L": "not built in. Use a summary table with triggers",
+    "S": "indexed views, updated automatically",
+    "O": "on-demand materialised views with $merge"
+   }
+  },
+  {
+   "term": "Choosing an ID",
+   "meaning": "Picking primary keys that age well.",
+   "words": [
+    "UUIDv7",
+    "bigint",
+    "sequence",
+    "public ID",
+    "index locality"
+   ],
+   "prompt": "Choose the primary key type in {D} for [orders that are created on many servers and shown in web addresses]. Compare counting numbers, random UUIDs and time-ordered UUIDs for size, speed, guessing and merging, then give the setup.",
+   "shortcut": "Use a number inside and a random public ID outside.",
+   "studio": "Pick time-ordered IDs when several systems create rows, so new ones land together in the index.",
+   "pitfall": "Random UUIDs scatter writes across the index and slow down large tables.",
+   "native": {
+    "P": "bigint identity, or uuidv7() from version 18",
+    "M": "BIGINT AUTO_INCREMENT, or UUIDs stored as BINARY(16)",
+    "L": "INTEGER PRIMARY KEY",
+    "S": "BIGINT IDENTITY, or NEWSEQUENTIALID()",
+    "O": "ObjectId, which already starts with a time"
+   }
+  },
+  {
+   "term": "Soft delete",
+   "meaning": "Marking rows as deleted instead of removing them.",
+   "words": [
+    "deleted_at",
+    "partial index",
+    "restore",
+    "unique constraint",
+    "retention"
+   ],
+   "prompt": "Add soft delete to [customers and their projects] in {D}. Decide what happens to linked rows, keep email addresses unique among active rows only, make sure no query forgets the filter, and plan final removal for privacy requests.",
+   "shortcut": "Often a table of archived rows is simpler than a flag on every query.",
+   "studio": "Hide the flag behind a view or policy so nobody can forget it.",
+   "pitfall": "A privacy request means really deleting. A flag isn't enough."
+  },
+  {
+   "term": "JSON columns",
+   "meaning": "Storing flexible data inside a table.",
+   "words": [
+    "document",
+    "index path",
+    "validation",
+    "promote to column"
+   ],
+   "prompt": "Decide which parts of [a product with different fields per category] belong in normal columns and which in JSON in {D}. Write the table, an index for a common filter, checks on the shape, and how to turn a JSON field into a real column later.",
+   "shortcut": "If you filter, sort or join on it, it deserves its own column.",
+   "studio": "Record a version number inside the document and check the shape on write.",
+   "pitfall": "Putting everything in JSON gives you a slow database with no rules.",
+   "alt": {
+    "O": "Decide which fields of [a product with different attributes per category] in {D} should be fixed and which can vary. Compare free-form fields with a list of name and value pairs, write the validation rules, choose an index for a common filter, and show how to turn a varying field into a fixed one later."
+   }
+  },
+  {
+   "term": "Table bloat and maintenance",
+   "meaning": "Cleaning up after many updates and deletes.",
+   "words": [
+    "vacuum",
+    "dead rows",
+    "statistics",
+    "rebuild",
+    "long transaction"
+   ],
+   "prompt": "My [sessions] table in {D} is far larger than its data and queries keep slowing down. Explain why, how to measure it, what to change in automatic maintenance, and how to rebuild without blocking the app.",
+   "shortcut": "Look for a transaction left open since yesterday. It is the usual culprit.",
+   "studio": "Tune maintenance per busy table, and keep fast-changing columns in a small separate table.",
+   "pitfall": "Turning automatic clean-up off to save time makes the final bill far bigger.",
+   "native": {
+    "P": "autovacuum tuning. Version 19 adds REPACK (CONCURRENTLY) to rebuild online",
+    "M": "OPTIMIZE TABLE, or an online schema change tool",
+    "L": "VACUUM and PRAGMA optimize",
+    "S": "index reorganise or rebuild, and statistics updates",
+    "O": "compact, and check storage statistics"
+   }
+  }
+ ]
+}

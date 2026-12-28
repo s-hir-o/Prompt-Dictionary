@@ -1,0 +1,239 @@
+{
+ "name": "Physics and game maths",
+ "color": "#c4a7ff",
+ "note": "The vectors, rotations and simulation rules under everything that moves.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Dot and cross product",
+   "meaning": "Two vector sums that answer \"how aligned?\" and \"which side?\".",
+   "words": [
+    "projection",
+    "angle",
+    "facing",
+    "perpendicular",
+    "sign"
+   ],
+   "prompt": "Explain dot and cross products through game questions in {G}: [is the enemy in front of me, is it left or right, how fast am I moving along this slope]. Give a one-line answer and code for each, and say when to normalise first.",
+   "shortcut": "Compare the dot product with a stored cosine. No need for slow angle functions.",
+   "studio": "Name helpers after the question, such as isInFront, so nobody has to decode the maths.",
+   "pitfall": "The cross product's direction depends on whether the engine is left or right handed.",
+   "formula": "in view cone:  dot(forward, normalize(target - me)) > cos(halfAngle)\nspeed on slope: dot(velocity, slopeDirection)"
+  },
+  {
+   "term": "Quaternion",
+   "meaning": "Four numbers that store a rotation safely.",
+   "words": [
+    "axis-angle",
+    "gimbal lock",
+    "multiply order",
+    "normalise",
+    "inverse"
+   ],
+   "prompt": "Explain quaternions to [a game programmer who only knows Euler angles], without heavy algebra. Show in {G} how to build one from an axis and angle, combine two, rotate a vector, find the difference between two, and avoid the usual order mistakes in {E}.",
+   "shortcut": "You never need to read the four numbers. Learn the six operations and move on.",
+   "studio": "Store rotations as quaternions, and show angles only in the editor.",
+   "pitfall": "Multiplying in the wrong order rotates around the world axis instead of the object's own.",
+   "see": [
+    "Slerp and nlerp"
+   ]
+  },
+  {
+   "term": "Coordinate spaces",
+   "meaning": "The same point described from different viewpoints.",
+   "words": [
+    "local",
+    "world",
+    "view",
+    "clip",
+    "matrix order",
+    "handedness"
+   ],
+   "prompt": "Walk [one vertex of a sword held in a hand] through every space from the model to the screen in {E}. Give the matrix for each step, the order they multiply, how normals differ, and how to debug it when something ends up in the wrong place.",
+   "shortcut": "Put the space in the variable name: positionWS, normalVS. A whole class of bugs goes away.",
+   "studio": "Agree on units, up axis and handedness for every tool in the pipeline on day one.",
+   "pitfall": "Normals break under uneven scale unless you use the inverse transpose."
+  },
+  {
+   "term": "Semi-implicit Euler",
+   "meaning": "Simple movement steps that stay stable at sensible step sizes.",
+   "words": [
+    "integration",
+    "velocity first",
+    "energy",
+    "timestep",
+    "drift"
+   ],
+   "prompt": "Compare explicit Euler, semi-implicit Euler and Verlet in {G} on [a bouncing spring]. Plot the energy over time, show which one blows up, and recommend one for simple game movement with constant gravity.",
+   "shortcut": "Update velocity first, then position. Swapping two lines makes springs and orbits far more stable.",
+   "studio": "Run it at a fixed step, and raise the rate instead of picking a fancier method.",
+   "pitfall": "Jump height changes with frame rate if you do this with a variable step.",
+   "formula": "v = v + a * dt\nx = x + v * dt     (uses the new v)",
+   "see": [
+    "Game loop and fixed timestep"
+   ]
+  },
+  {
+   "term": "Position-based dynamics",
+   "meaning": "Moving points directly to satisfy rules, for cloth and ropes.",
+   "words": [
+    "Verlet",
+    "XPBD",
+    "constraint",
+    "iterations",
+    "compliance",
+    "substeps"
+   ],
+   "prompt": "Write a rope in {G} for {E} using position-based dynamics: [20 points], fixed length links, collision with the ground and one end attached to the player. Then explain how XPBD makes stiffness independent of step count.",
+   "shortcut": "Many small steps with one pass each beat one big step with many passes.",
+   "studio": "Use compliance for softness, so changing the step count doesn't change the feel.",
+   "pitfall": "Too few iterations make ropes stretch like rubber."
+  },
+  {
+   "term": "Fast objects and tunnelling",
+   "meaning": "Bullets that pass through walls between frames.",
+   "words": [
+    "continuous collision",
+    "sweep test",
+    "raycast",
+    "substep",
+    "thickness"
+   ],
+   "prompt": "My [arrows at 90 m/s] pass through thin walls in {E}. Explain why, compare continuous collision, swept shapes, raycasts between frames and thicker walls, and write the best fix in {G}.",
+   "shortcut": "Cast a ray from last position to this one. That is all most bullets need.",
+   "studio": "Use sweeps for projectiles with size, and turn on continuous collision only for the few that need it.",
+   "pitfall": "Turning it on for everything is slow and can make objects catch on edges."
+  },
+  {
+   "term": "Broad and narrow phase",
+   "meaning": "Finding possible collisions cheaply, then testing exactly.",
+   "words": [
+    "AABB",
+    "sweep and prune",
+    "GJK",
+    "SAT",
+    "manifold"
+   ],
+   "prompt": "Build a small 2D collision system in {G} for [boxes and circles]. Use a grid for likely pairs, exact tests for each shape pair, return the contact point and push-out direction, and count tests so I can see the saving.",
+   "shortcut": "Circles and capsules solve most characters. Save complex shapes for scenery.",
+   "studio": "Keep contacts between frames so stacks settle instead of shaking.",
+   "pitfall": "Fixing overlaps one at a time can push an object into the next one. Repeat a few times."
+  },
+  {
+   "term": "Raycasts and shape casts",
+   "meaning": "Asking the world what is in the way.",
+   "words": [
+    "layer mask",
+    "sphere cast",
+    "hit normal",
+    "batching",
+    "ignore self"
+   ],
+   "prompt": "Write a ground check in {G} for [a character on uneven rocks] in {E}. Compare one ray, several rays and a sphere cast, use the right layers, ignore the character itself, and draw every cast for debugging.",
+   "shortcut": "Use a thin sphere instead of a ray. It stops characters falling through tiny gaps.",
+   "studio": "Batch casts, run them off the main thread, and reuse the results for sound and effects.",
+   "pitfall": "A cast that starts inside a collider may report nothing."
+  },
+  {
+   "term": "Projectile aiming",
+   "meaning": "Hitting a moving target or a set spot.",
+   "words": [
+    "lead time",
+    "quadratic",
+    "launch angle",
+    "gravity",
+    "arc height"
+   ],
+   "prompt": "Write aiming code in {G} for [a catapult hitting a running player]. Solve for the launch angle, choose between the high and low arc, lead the target, and return clearly when it can't reach. Add a setting that makes enemies miss on purpose.",
+   "shortcut": "Choose the arc's top height and work back to the speed. It always lands and looks right.",
+   "studio": "Mix the perfect answer with a skill value, so difficulty is one number.",
+   "pitfall": "Perfect aim isn't fun. Players feel cheated, not challenged."
+  },
+  {
+   "term": "Floating origin",
+   "meaning": "Keeping maths precise far from the centre of the world.",
+   "words": [
+    "float precision",
+    "origin shift",
+    "large world",
+    "jitter",
+    "double"
+   ],
+   "prompt": "My world in {E} is [40 km] across, and things shake far from the centre. Explain float precision with numbers at 1, 10 and 40 km, then compare moving the origin with double precision, and list what breaks when everything shifts.",
+   "shortcut": "Keep the camera near zero and move the world. Shaking disappears.",
+   "studio": "Store positions as a sector plus a local offset, and convert at the edges of each system.",
+   "pitfall": "Trails, particles and network messages keep old positions and jump when the world moves.",
+   "formula": "smallest step of a 32-bit float:\nat 1 km = 0.06 mm   at 10 km = 1 mm   at 40 km = 4 mm",
+   "native": {
+    "U": "Large World Coordinates (double precision) by default",
+    "Y": "shift the origin yourself. Transforms are 32-bit",
+    "G": "large world coordinates need a double-precision engine build",
+    "T": "camera-relative drawing with your own offset"
+   }
+  },
+  {
+   "term": "Vehicle physics",
+   "meaning": "Cars that are fun rather than exact.",
+   "words": [
+    "raycast suspension",
+    "slip angle",
+    "tyre curve",
+    "centre of mass",
+    "assist"
+   ],
+   "prompt": "Create arcade car handling in {E} for [a cheerful kart racer]. Use a ray per wheel for suspension, simple tyre grip with a drift state, and steering that changes with speed. List each setting with a start value and what it does to the feel.",
+   "shortcut": "Lower the centre of mass below the car. It stops most rollovers.",
+   "studio": "Separate the physics body from the visible car, so you can add lean and squash freely.",
+   "pitfall": "Real tyre models take weeks to tune and often feel worse in a game."
+  },
+  {
+   "term": "Buoyancy",
+   "meaning": "Making things float and bob.",
+   "words": [
+    "displaced volume",
+    "sample points",
+    "drag",
+    "wave height",
+    "damping"
+   ],
+   "prompt": "Add floating to [a rowing boat] in {E}. Sample water height at several hull points, push up by depth, add water drag, and match the waves in the shader. Show how to stop endless bobbing.",
+   "shortcut": "Four points, one at each corner, give tilt for free.",
+   "studio": "Read wave height from the same function the shader uses, with the same clock.",
+   "pitfall": "Pushing without drag makes the boat jump out of the water like a cork."
+  },
+  {
+   "term": "Ragdoll",
+   "meaning": "Letting physics take over a character.",
+   "words": [
+    "joint limits",
+    "blend",
+    "active ragdoll",
+    "mass ratio",
+    "settle"
+   ],
+   "prompt": "Set up a ragdoll for [a large troll] in {E}. Give bone shapes, masses, joint limits, how to pass on the speed from the animation, blend back to standing, and when to freeze it to save time.",
+   "shortcut": "Copy the animation's speed to the bones at the switch, or the body drops like a sack.",
+   "studio": "Blend physics with animation on hit parts only, for reactions without falling over.",
+   "pitfall": "A heavy body hanging from a light bone shakes. Keep neighbouring masses close."
+  },
+  {
+   "term": "Determinism",
+   "meaning": "The same input always gives the same result.",
+   "words": [
+    "fixed point",
+    "replay",
+    "lockstep",
+    "float order",
+    "seed"
+   ],
+   "prompt": "Tell me what breaks determinism in [a lockstep strategy game] written in {G}: floats, thread order, hash map order, random calls, time. Give a fix for each, and a per-frame checksum that finds the first moment two machines disagree.",
+   "shortcut": "Compare a hash of the state each tick. The first difference points at the bug.",
+   "studio": "Keep simulation apart from visuals, and allow only fixed-step, seeded code inside it.",
+   "pitfall": "The same float code can give different results on another compiler or processor.",
+   "see": [
+    "Seeded random",
+    "Rollback netcode"
+   ]
+  }
+ ]
+}

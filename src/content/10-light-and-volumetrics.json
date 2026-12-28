@@ -1,0 +1,278 @@
+{
+ "name": "Light and volumetrics",
+ "color": "#4fc1c6",
+ "note": "Fog, beams, clouds, shadows and the renderers that hold them together.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Volumetric lighting",
+   "meaning": "Light made visible as it scatters through fog, dust or smoke.",
+   "words": [
+    "in-scattering",
+    "extinction",
+    "phase function",
+    "shadowed fog",
+    "light shafts"
+   ],
+   "prompt": "Add volumetric lighting to [a dusty cathedral] in {E}. Sunbeams should come through the windows and be blocked by pillars. Give settings for density, scattering, extinction and anisotropy, then a performance budget and how to remove banding.",
+   "shortcut": "Fake most shafts with a soft additive cone and drifting dust. Save the real thing for hero rooms.",
+   "studio": "Tune density in physical units, budget it at reduced resolution and let temporal filtering clean it.",
+   "pitfall": "Dense fog everywhere flattens depth and hides gameplay.",
+   "native": {
+    "U": "Exponential Height Fog with Volumetric Fog on, plus local fog volumes",
+    "Y": "built into HDRP. URP needs a custom pass or a package",
+    "G": "volumetric fog in Environment, and FogVolume nodes (Forward+ only)",
+    "T": "a custom post-processing pass or a TSL volume"
+   }
+  },
+  {
+   "term": "Ray marching",
+   "meaning": "Stepping along a ray and sampling a volume or distance field.",
+   "words": [
+    "step size",
+    "early exit",
+    "jitter",
+    "sphere tracing",
+    "density"
+   ],
+   "prompt": "Write a ray marcher in {S} for [a bounded fog volume]. Intersect the box first, take [48] steps, jitter the start with blue noise, accumulate transmittance front to back and exit early. Comment on what each step costs.",
+   "shortcut": "Jitter the ray start with noise. You can often halve the step count and see no banding.",
+   "studio": "March at low resolution, reproject over time, and upsample using depth.",
+   "pitfall": "Fixed steps through empty space waste most of the budget."
+  },
+  {
+   "term": "Beer-Lambert law",
+   "meaning": "Light fades exponentially as it passes through a medium.",
+   "words": [
+    "transmittance",
+    "optical depth",
+    "extinction",
+    "exp(-σd)"
+   ],
+   "prompt": "Explain Beer-Lambert absorption for game fog with one worked example using [0.05 per metre] over 10, 50 and 100 m. Then write a {S} function for coloured absorption and show how to use it for [murky water].",
+   "shortcut": "Give each colour channel its own absorption. Water turns blue-green by itself.",
+   "studio": "Author density per metre so fog looks the same after someone rescales the level.",
+   "pitfall": "Adding fog linearly instead of multiplying transmittance over-darkens thick areas."
+  },
+  {
+   "term": "Phase function (Henyey-Greenstein)",
+   "meaning": "How strongly fog scatters light forwards or backwards.",
+   "words": [
+    "anisotropy g",
+    "forward scattering",
+    "silver lining",
+    "dual lobe"
+   ],
+   "prompt": "Implement the Henyey-Greenstein phase function in {S}. Show how g from -0.9 to 0.9 changes the look, build a dual-lobe version for [clouds with a bright edge], and suggest g values for haze, fog and smoke.",
+   "shortcut": "Blend one strong forward lobe with one weak backward lobe. It looks better than any single value.",
+   "studio": "Use the same phase values for fog, clouds and particles so they react to the sun together.",
+   "pitfall": "A value close to 1 gives a tiny blinding spot around the sun."
+  },
+  {
+   "term": "Froxel fog",
+   "meaning": "Volumetric fog stored in a 3D grid that matches the camera view.",
+   "words": [
+    "frustum voxels",
+    "3D texture",
+    "temporal reprojection",
+    "depth slices"
+   ],
+   "prompt": "Design a froxel volumetric fog system for a custom renderer. Specify grid size, depth distribution, the injection, integration and apply passes, and temporal reprojection. Note memory use at [160 x 90 x 64] and the typical artefacts.",
+   "shortcut": "Hide low grid resolution with blue-noise jitter and a little temporal blending.",
+   "studio": "Use exponential depth slices so detail sits near the camera, where people look.",
+   "pitfall": "Fast lights leave trails when the history weight is too high."
+  },
+  {
+   "term": "Screen-space god rays",
+   "meaning": "A cheap light-shaft effect that blurs bright pixels away from the sun.",
+   "words": [
+    "radial blur",
+    "occlusion mask",
+    "decay",
+    "additive"
+   ],
+   "prompt": "Write a screen-space god ray post effect in {S} for [a low sun behind trees]: occlusion mask, radial blur from the sun's screen position and additive blend. Expose samples, decay and weight, fade it when the sun is off screen, and list what it cannot do.",
+   "shortcut": "Fade the effect by how close the sun is to the edge of the screen, so it never pops.",
+   "studio": "Run it at half resolution or lower, with one or two blur passes instead of many samples.",
+   "pitfall": "It can't work when the light is off screen."
+  },
+  {
+   "term": "Volumetric clouds",
+   "meaning": "Clouds ray marched from layered 3D noise.",
+   "words": [
+    "Perlin-Worley",
+    "coverage map",
+    "height gradient",
+    "powder effect",
+    "half resolution"
+   ],
+   "prompt": "Plan volumetric clouds for {E} in the style of [a stormy sunset]. Describe the noise textures, coverage and height shaping, lighting model, and reconstruction from a quarter-resolution pass. Start with a minimal version I can see working in one shader.",
+   "shortcut": "Paint a coverage map. Hand-placed weather beats random noise for mood.",
+   "studio": "Render at quarter resolution, reproject over several frames, and cap steps by distance.",
+   "pitfall": "Flying through clouds breaks tricks that assume you look up from the ground."
+  },
+  {
+   "term": "Global illumination",
+   "meaning": "Light bouncing off surfaces onto others.",
+   "words": [
+    "Lumen",
+    "lightmaps",
+    "irradiance probes",
+    "DDGI",
+    "colour bleeding"
+   ],
+   "prompt": "Compare global illumination options in {E} for [an interior horror game] at {F} on {P}. Cover baked, probe-based and real-time methods with memory, iteration time and quality, recommend one, and give starting settings.",
+   "shortcut": "A few hand-placed fill lights with no shadows still beat a badly tuned real-time system.",
+   "studio": "Pick the method from the target hardware first, then set one lighting budget per area.",
+   "pitfall": "Light leaks come from thin walls. Make them thicker than your probe or voxel spacing.",
+   "native": {
+    "U": "Lumen, the lighter Lumen Lite mode in 5.8, or baked lightmaps",
+    "Y": "Adaptive Probe Volumes, baked lightmaps, or HDRP ray tracing",
+    "G": "LightmapGI, VoxelGI or SDFGI",
+    "T": "baked lightmaps from Blender, or light probes"
+   }
+  },
+  {
+   "term": "Ray and path tracing",
+   "meaning": "Following light paths for accurate reflections, shadows and bounces.",
+   "words": [
+    "BVH",
+    "importance sampling",
+    "Russian roulette",
+    "denoiser",
+    "samples per pixel"
+   ],
+   "prompt": "Write a minimal path tracer in [C++] with spheres, a diffuse and a metal material, cosine-weighted sampling and Russian roulette. Keep it in one file, output an image and explain where noise comes from and how to cut it.",
+   "shortcut": "Use a path tracer as your ground truth, then make the cheap method match it.",
+   "studio": "Sample lights cleverly before adding rays: reuse samples across pixels and frames, then denoise.",
+   "pitfall": "Denoisers smear when motion vectors are wrong or missing."
+  },
+  {
+   "term": "Shadow mapping",
+   "meaning": "Rendering depth from the light to decide what is in shadow.",
+   "words": [
+    "cascades",
+    "bias",
+    "peter-panning",
+    "acne",
+    "PCF"
+   ],
+   "prompt": "Fix [shimmering and detached shadows] in {E}. Explain bias, normal bias, cascade splits, resolution and texel snapping, then give a tuning order with the visual sign that tells me to stop at each step.",
+   "shortcut": "Snap cascades to whole texels. Most shimmering vanishes with that one change.",
+   "studio": "Cache static shadows and only redraw moving casters each frame.",
+   "pitfall": "Raising bias to cure acne makes objects float. Fix resolution and normal bias first."
+  },
+  {
+   "term": "Ambient occlusion",
+   "meaning": "Darkening creases where ambient light has trouble reaching.",
+   "words": [
+    "SSAO",
+    "GTAO",
+    "radius",
+    "bent normals",
+    "bilateral blur"
+   ],
+   "prompt": "Implement ground-truth style ambient occlusion in {S} at half resolution with a bilateral upsample. Explain radius in world units, how to stop halos around [the player character] and why AO should not darken direct light.",
+   "shortcut": "Keep the radius small and the strength low. If players notice it, it is too strong.",
+   "studio": "Combine baked occlusion on the asset with screen-space occlusion for contact.",
+   "pitfall": "Multiplying it over the final image darkens lit surfaces that should stay bright."
+  },
+  {
+   "term": "Deferred and forward+ rendering",
+   "meaning": "Two ways to handle many lights.",
+   "words": [
+    "G-buffer",
+    "clustered",
+    "MSAA",
+    "transparency",
+    "bandwidth"
+   ],
+   "prompt": "Help me choose between deferred, forward and clustered forward for [a VR game with 40 dynamic lights]. Compare bandwidth, anti-aliasing, transparency and material variety, then recommend one and say what would change your mind.",
+   "shortcut": "Count your lights and check your anti-aliasing plan. Those two answers decide most cases.",
+   "studio": "Measure bandwidth on the weakest device before you commit. Changing later touches every shader.",
+   "pitfall": "Transparent objects need a separate path in deferred."
+  },
+  {
+   "term": "Temporal anti-aliasing",
+   "meaning": "Smoothing edges by reusing previous frames.",
+   "words": [
+    "jitter",
+    "history clamp",
+    "motion vectors",
+    "ghosting",
+    "sharpening"
+   ],
+   "prompt": "I see [ghosting behind fast objects] with temporal anti-aliasing in {E}. List the causes in likely order, how to confirm each with a debug view, and the fixes for motion vectors, history clamping and particles.",
+   "shortcut": "View motion vectors as colour. Anything that moves but shows no motion there will ghost.",
+   "studio": "Clamp history to the neighbourhood, and reject it when depth or object changes.",
+   "pitfall": "Animated shaders that never write motion vectors smear, and it gets blamed on the filter."
+  },
+  {
+   "term": "Cinematic lighting",
+   "meaning": "Using light to direct the eye and set mood.",
+   "words": [
+    "key",
+    "fill",
+    "rim",
+    "motivated light",
+    "contrast ratio",
+    "colour temperature"
+   ],
+   "prompt": "Act as a lighting artist. Light [a detective's office at night] in {E}. Specify each light's role, position, colour temperature and relative intensity, name the practical source behind it, and say where the player's eye should land first.",
+   "shortcut": "Turn off every light, then add them one at a time. Delete any you can't give a reason for.",
+   "studio": "Set exposure and a contrast ratio per scene, and test that the path still reads in greyscale.",
+   "pitfall": "Lighting everything evenly leaves the player with nowhere to look."
+  },
+  {
+   "term": "Reflections",
+   "meaning": "Showing the world in shiny surfaces.",
+   "words": [
+    "screen-space",
+    "probe",
+    "planar",
+    "ray traced",
+    "roughness cut-off"
+   ],
+   "prompt": "Choose reflections for [a rainy street at night] in {E} on {P}. Compare probes, screen-space, planar and ray traced options for cost and faults, then give a mix with a fallback order and the roughness where reflections can stop.",
+   "shortcut": "Wet ground plus a few well-placed probes gives most of the look.",
+   "studio": "Fall back in order: screen space, then ray or probe, then sky, with smooth blending.",
+   "pitfall": "Screen-space reflections vanish when the object leaves the view."
+  },
+  {
+   "term": "Many lights",
+   "meaning": "Lighting a scene with hundreds of moving lights.",
+   "words": [
+    "clustered",
+    "stochastic",
+    "ReSTIR",
+    "MegaLights",
+    "light radius"
+   ],
+   "prompt": "Light [a neon market with 300 small lights] in {E} on {P}. Compare clustered lighting with stochastic sampling, say what limits each, give a budget and list ways to fake lights that don't need to be real.",
+   "shortcut": "Shrink every light's radius. Overlap is what costs, not the count.",
+   "studio": "Sample a few important lights per pixel, reuse results across pixels and frames, then denoise.",
+   "pitfall": "Noisy sampling needs good motion vectors, or lights smear when the camera moves.",
+   "native": {
+    "U": "MegaLights, production-ready from 5.8",
+    "Y": "Forward+ in URP, or clustered lighting in HDRP",
+    "G": "clustered lighting in Forward+",
+    "T": "keep the count low, or use tiled lighting with WebGPURenderer"
+   }
+  },
+  {
+   "term": "Exposure and bloom",
+   "meaning": "Controlling brightness, and the glow round bright things.",
+   "words": [
+    "EV100",
+    "auto exposure",
+    "metering",
+    "threshold",
+    "adaptation"
+   ],
+   "prompt": "Set exposure and bloom in {E} for [walking from a dark cave into sunlight]. Use physical light values, limits and speed for adaptation, a metering area that ignores the sky, and bloom that doesn't hide detail.",
+   "shortcut": "Lock exposure while you light. Otherwise it fights every change you make.",
+   "studio": "Set minimum and maximum exposure per area so the mood stays as planned.",
+   "pitfall": "Bloom as a fix for flat lighting gives you foggy, flat lighting."
+  }
+ ]
+}

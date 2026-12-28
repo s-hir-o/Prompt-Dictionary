@@ -1,0 +1,475 @@
+{
+ "name": "Interpolation and motion",
+ "color": "#ff8f8f",
+ "note": "Getting from one value to another: smoothly, at any frame rate, along any path.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Linear interpolation (lerp)",
+   "meaning": "Blending between two values by a fraction from 0 to 1.",
+   "words": [
+    "mix",
+    "blend factor",
+    "clamp",
+    "start and end value"
+   ],
+   "prompt": "Explain lerp and use it in {G} for [a door that opens over 1.5 seconds]. Track elapsed time, clamp the fraction, and land exactly on the end value. Then show the common mistake of lerping from the current value each frame, and why that is a different effect.",
+   "shortcut": "Store the start value once. If you overwrite it each frame you have made a smoother, not a lerp.",
+   "studio": "Use the form that hits both ends exactly, and clamp unless you want overshoot on purpose.",
+   "pitfall": "Passing raw delta time as the fraction never arrives and changes with frame rate.",
+   "formula": "lerp(a, b, t) = a + (b - a) * t\nt = clamp(elapsed / duration, 0, 1)",
+   "lab": "interp:ease",
+   "see": [
+    "Inverse lerp and remap",
+    "Frame-rate independent smoothing"
+   ]
+  },
+  {
+   "term": "Inverse lerp and remap",
+   "meaning": "Finding the fraction a value represents, or moving it to a new range.",
+   "words": [
+    "normalise",
+    "range",
+    "clamp",
+    "fit",
+    "saturate"
+   ],
+   "prompt": "Write inverse lerp and remap functions in {G} and in {S}. Use them to turn [enemy distance from 5 to 30 m] into [music volume from 1 to 0]. Handle a zero-size range and values outside the range, and add four test cases.",
+   "shortcut": "Most \"magic number\" tuning is just remap. Name the two ranges and it explains itself.",
+   "studio": "Pair it with a designer-editable curve: remap to 0 to 1, read the curve, remap to the output.",
+   "pitfall": "If both ends of the input range are equal you divide by zero.",
+   "formula": "inverseLerp(a, b, v) = (v - a) / (b - a)\nremap(v, a, b, c, d) = lerp(c, d, inverseLerp(a, b, v))"
+  },
+  {
+   "term": "Smoothstep and smootherstep",
+   "meaning": "S-shaped blends that start and stop gently.",
+   "words": [
+    "Hermite curve",
+    "ease in-out",
+    "derivative",
+    "threshold edge"
+   ],
+   "prompt": "Show me smoothstep and smootherstep in {S} for [a soft-edged circle mask]. Compare them with a straight line, explain the zero slope at the ends, and say when the extra cost of smootherstep is worth it.",
+   "shortcut": "Use it for soft edges anywhere you were about to write an if.",
+   "studio": "Pick smootherstep when the result feeds normals or motion, because its second derivative is also zero at the ends.",
+   "pitfall": "Chaining several segments with it makes motion stop at every join.",
+   "formula": "smoothstep(t)   = t*t*(3 - 2*t)\nsmootherstep(t) = t*t*t*(t*(6*t - 15) + 10)",
+   "lab": "interp:ease"
+  },
+  {
+   "term": "Easing functions",
+   "meaning": "Curves that shape how a change speeds up and slows down.",
+   "words": [
+    "ease-out",
+    "ease-in",
+    "back",
+    "elastic",
+    "bounce",
+    "duration"
+   ],
+   "prompt": "Pick easing for [a menu that slides in, a button press and a coin that pops out]. Give the curve, the duration in milliseconds and the reason for each. Write the functions in {G}, and tell me which ones to avoid for things players see hundreds of times.",
+   "shortcut": "Ease-out for things arriving, ease-in for things leaving. That covers most interfaces.",
+   "studio": "Limit the project to a handful of named curves so all motion feels related.",
+   "pitfall": "Bounce and elastic are fun once and tiring by the tenth time.",
+   "formula": "easeOutCubic(t) = 1 - (1 - t)^3\neaseInCubic(t)  = t^3\neaseOutBack(t)  = 1 + 2.70158*(t-1)^3 + 1.70158*(t-1)^2",
+   "lab": "interp:ease"
+  },
+  {
+   "term": "Frame-rate independent smoothing",
+   "meaning": "Following a moving target in the same way at 30 or 240 fps.",
+   "words": [
+    "exponential decay",
+    "half-life",
+    "delta time",
+    "damping",
+    "follow"
+   ],
+   "prompt": "Replace value = lerp(value, target, 0.1) in my {G} code for [a follow camera] with a version that behaves the same at any frame rate. Derive the formula, expose a half-life in seconds instead of a mystery number, and write a test comparing 30 and 144 updates per second.",
+   "shortcut": "Think in half-life: \"it covers half the distance every 0.1 seconds\". Everyone can tune that.",
+   "studio": "Ban per-frame lerp in code review and give the team one shared damping function.",
+   "pitfall": "Multiplying the fraction by delta time looks fixed, but it still varies and can overshoot on a slow frame.",
+   "formula": "value = target + (value - target) * exp(-speed * dt)\nwith a half-life h:\nvalue = target + (value - target) * 2^(-dt / h)",
+   "native": {
+    "U": "FMath::FInterpTo clamps but is still approximate. FMath::ExponentialSmoothingApprox or your own exp version is steadier",
+    "Y": "write it with Mathf.Exp, or use Mathf.SmoothDamp",
+    "G": "lerp with a weight of 1 - exp(-speed * delta), as the Godot docs show",
+    "T": "MathUtils.damp"
+   },
+   "lab": "interp:follow",
+   "see": [
+    "Damped spring",
+    "Linear interpolation (lerp)"
+   ]
+  },
+  {
+   "term": "Damped spring",
+   "meaning": "Motion pulled toward a target that carries velocity, with or without bounce.",
+   "words": [
+    "critically damped",
+    "damping ratio",
+    "frequency",
+    "overshoot",
+    "velocity"
+   ],
+   "prompt": "Write a damped spring in {G} for [a UI panel and a weapon sway]. Expose frequency and damping ratio, keep it stable at any time step, and give settings for no bounce, slight bounce and heavy wobble. Show how it handles the target changing halfway.",
+   "shortcut": "Damping ratio 1 for cameras, about 0.6 for playful things. Then only touch frequency.",
+   "studio": "Use the exact solution instead of stepping the physics, so a long frame can't make it explode.",
+   "pitfall": "A simple spring step blows up when stiffness is high and the frame is slow.",
+   "formula": "critically damped, exact for any dt:\nj = v + (x - target) * w\nx = target + ((x - target) + j*dt) * exp(-w*dt)\nv = (v - j*w*dt) * exp(-w*dt)",
+   "lab": "interp:follow",
+   "see": [
+    "Frame-rate independent smoothing",
+    "Inertialisation"
+   ]
+  },
+  {
+   "term": "Render interpolation",
+   "meaning": "Drawing between two physics steps so motion looks smooth.",
+   "words": [
+    "fixed timestep",
+    "accumulator",
+    "alpha",
+    "previous state",
+    "jitter"
+   ],
+   "prompt": "Add render interpolation to [my fixed 60 Hz simulation] in {E}. Keep the previous and current state, blend by the leftover time, handle teleports without a streak, and explain the small delay it adds. Show how to prove it works by running physics at 10 Hz.",
+   "shortcut": "Drop physics to 10 Hz as a test. If it still looks smooth, your interpolation is right.",
+   "studio": "Interpolate only what is drawn. Game logic must keep reading the real simulated state.",
+   "pitfall": "Teleporting without resetting the previous state drags the object across the map.",
+   "formula": "alpha = accumulator / fixedStep\nshown = lerp(previousState, currentState, alpha)",
+   "native": {
+    "U": "handled for physics bodies when substepping or async physics is on. Check your version",
+    "Y": "Rigidbody Interpolate setting",
+    "G": "Project Settings, Physics Interpolation, plus reset_physics_interpolation after teleports",
+    "T": "your own accumulator and two stored states"
+   },
+   "see": [
+    "Game loop and fixed timestep"
+   ]
+  },
+  {
+   "term": "Bilinear and trilinear filtering",
+   "meaning": "Blending the nearest texels, and the nearest two mip levels.",
+   "words": [
+    "texel",
+    "mipmap",
+    "anisotropic",
+    "point sampling",
+    "shimmering"
+   ],
+   "prompt": "Explain point, bilinear, trilinear and anisotropic filtering using [a tiled floor seen at a low angle]. Say what each one fixes, what it costs on {P}, which to choose for [floors, UI and pixel art], and where to set it in {E}.",
+   "shortcut": "Pixel art: point filtering and whole-number scaling. Floors: anisotropic. Nearly everything else: trilinear.",
+   "studio": "Set filtering per texture group rather than per asset, and cap anisotropy on weak GPUs.",
+   "pitfall": "Turning mipmaps off to look sharper causes shimmer and costs more, not less.",
+   "formula": "bilinear = lerp( lerp(c00, c10, fx), lerp(c01, c11, fx), fy )"
+  },
+  {
+   "term": "Bicubic filtering",
+   "meaning": "Smoother upscaling that looks at sixteen texels instead of four.",
+   "words": [
+    "B-spline",
+    "Catmull-Rom",
+    "sharpening",
+    "lightmap",
+    "heightmap"
+   ],
+   "prompt": "Write bicubic texture sampling in {S} for [a low-resolution lightmap]. Use the trick that needs only a few bilinear fetches, compare B-spline and Catmull-Rom weights, and show where the result differs from plain bilinear.",
+   "shortcut": "Use it on low-resolution lightmaps, heightmaps and blurs. The diamond shapes vanish.",
+   "studio": "Use B-spline weights for smoothness and Catmull-Rom for sharp history sampling in temporal filters.",
+   "pitfall": "Catmull-Rom weights go negative, so bright edges can ring. Clamp the result."
+  },
+  {
+   "term": "Cubic Hermite curve",
+   "meaning": "A curve set by two points and the speed at each.",
+   "words": [
+    "tangent",
+    "velocity",
+    "continuity",
+    "basis functions"
+   ],
+   "prompt": "Write a cubic Hermite function in {G} that takes two positions and two velocities. Use it for [moving a networked vehicle between two updates], explain how to scale the velocities by the time gap, and compare the path with a straight lerp.",
+   "shortcut": "If you know speed as well as position, this gives far better motion for the same data.",
+   "studio": "Use it for animation keys and network updates, where velocity is already known.",
+   "pitfall": "Forgetting to multiply the velocity by the segment's duration makes loops and overshoot.",
+   "formula": "p(t) = (2t^3-3t^2+1)*p0 + (t^3-2t^2+t)*m0\n     + (-2t^3+3t^2)*p1 + (t^3-t^2)*m1\nm = velocity * segment duration",
+   "lab": "interp:path"
+  },
+  {
+   "term": "Bézier curve",
+   "meaning": "A curve pulled toward control handles.",
+   "words": [
+    "control point",
+    "de Casteljau",
+    "cubic",
+    "handle",
+    "tangent"
+   ],
+   "prompt": "Write quadratic and cubic Bézier functions in {G} and use them for [a homing missile that arcs to its target]. Place the handles automatically from the start direction and distance, return position and direction, and draw the handles for debugging.",
+   "shortcut": "One handle placed above the midpoint gives a convincing throw with no physics at all.",
+   "studio": "Split it into points by curvature, not by equal steps, so bends stay smooth and straights stay cheap.",
+   "pitfall": "Equal steps of t are not equal distances. Objects speed up and slow down along the curve.",
+   "formula": "p(t) = (1-t)^3*p0 + 3(1-t)^2*t*p1 + 3(1-t)*t^2*p2 + t^3*p3",
+   "lab": "interp:path",
+   "see": [
+    "Constant speed on a curve"
+   ]
+  },
+  {
+   "term": "Catmull-Rom spline",
+   "meaning": "A smooth path that passes through every point you place.",
+   "words": [
+    "centripetal",
+    "control points",
+    "tangent",
+    "looping path",
+    "cusp"
+   ],
+   "prompt": "Write a centripetal Catmull-Rom spline in {G} for [a patrol route that designers place by hand]. Support open and closed paths, handle the first and last points, and show why the uniform version makes loops when points are unevenly spaced.",
+   "shortcut": "Set alpha to 0.5. That one change removes most ugly loops and kinks.",
+   "studio": "Store the points, cache a distance table, and rebuild only the segments that were edited.",
+   "pitfall": "Two points in the same place break the maths. Remove duplicates first.",
+   "formula": "knot spacing: t[i+1] = t[i] + |p[i+1] - p[i]|^alpha\nalpha 0 = uniform, 0.5 = centripetal, 1 = chordal",
+   "lab": "interp:path",
+   "see": [
+    "Constant speed on a curve",
+    "B-spline"
+   ]
+  },
+  {
+   "term": "B-spline",
+   "meaning": "A very smooth curve guided by its points but not passing through them.",
+   "words": [
+    "C2 continuity",
+    "knots",
+    "local control",
+    "camera rail"
+   ],
+   "prompt": "Use a cubic B-spline in {G} for [a cinematic camera rail]. Explain why it feels smoother than Catmull-Rom, how far it drifts from the points, how to force it through the first and last point, and how to preview it in {E}.",
+   "shortcut": "Camera feels jerky on a Catmull-Rom path? Swap the weights. It is often a one-line change.",
+   "studio": "Use it when acceleration must be continuous, such as cameras and rides in VR.",
+   "pitfall": "It misses the points you placed, so don't use it for exact positions.",
+   "lab": "interp:path"
+  },
+  {
+   "term": "Monotone cubic interpolation",
+   "meaning": "A smooth curve that never overshoots its data.",
+   "words": [
+    "Fritsch-Carlson",
+    "overshoot",
+    "lookup curve",
+    "tone curve"
+   ],
+   "prompt": "Write monotone cubic interpolation in {G} for [an experience-per-level curve]. Show how a normal cubic can dip between two rising values and how this one doesn't. Include tests that check the output always rises.",
+   "shortcut": "Any curve that must only go up, like cost or XP, should use this.",
+   "studio": "Use it for tuning tables, exposure curves and sensor data where a false peak would be a bug.",
+   "pitfall": "It gives up a little smoothness at each point to avoid the overshoot."
+  },
+  {
+   "term": "Constant speed on a curve",
+   "meaning": "Moving along a spline at an even pace.",
+   "words": [
+    "arc length",
+    "lookup table",
+    "reparameterise",
+    "distance along spline"
+   ],
+   "prompt": "Make [a train] move at constant speed along a spline in {E}. Build a distance lookup table in {G}, turn distance into t with a binary search and a lerp, and explain how many samples I need. Include speed changes at stations.",
+   "shortcut": "Thirty-two samples per segment with a lerp between them is normally enough.",
+   "studio": "Rebuild the table when a point moves, and store distance rather than t in saves and network messages.",
+   "pitfall": "Easing t instead of distance mixes two speed changes and is impossible to tune.",
+   "formula": "build: length[i] = length[i-1] + |p(t[i]) - p(t[i-1])|\nuse:   find i for the wanted distance, then lerp t",
+   "native": {
+    "U": "Spline Component, distance-along-spline functions",
+    "Y": "Splines package",
+    "G": "PathFollow3D progress",
+    "T": "Curve.getPointAt instead of getPoint"
+   },
+   "lab": "interp:path"
+  },
+  {
+   "term": "Slerp and nlerp",
+   "meaning": "Two ways to blend rotations.",
+   "words": [
+    "quaternion",
+    "shortest path",
+    "angular velocity",
+    "normalise",
+    "double cover"
+   ],
+   "prompt": "Write slerp and nlerp in {G} for [turning a turret toward its target]. Take the shortest path, handle nearly equal rotations, and compare the two for speed, constant velocity and blending more than two rotations. Tell me which one to use here.",
+   "shortcut": "Use nlerp by default. Nobody can see the difference over small angles.",
+   "studio": "Use nlerp for blending many poses, and slerp only when even turning speed is visible.",
+   "pitfall": "If the dot product is negative, flip one quaternion, or it will spin the long way round.",
+   "formula": "if dot(a, b) < 0: b = -b\nnlerp(a, b, t) = normalize(a + (b - a) * t)\nslerp(a, b, t) = (a*sin((1-t)*o) + b*sin(t*o)) / sin(o),  cos(o) = dot(a, b)",
+   "see": [
+    "Quaternion",
+    "Angle wrapping"
+   ]
+  },
+  {
+   "term": "Angle wrapping",
+   "meaning": "Blending angles without spinning the long way round.",
+   "words": [
+    "shortest arc",
+    "modulo",
+    "degrees",
+    "radians",
+    "delta angle"
+   ],
+   "prompt": "Write a lerpAngle function in {G} for [a compass needle]. It should take the shortest way across 0 and 360, work for any input size, and combine with frame-rate independent smoothing. Add tests for 350 to 10 and for 180 apart.",
+   "shortcut": "Blend the direction vector instead of the angle, and the problem disappears.",
+   "studio": "Convert angles to a wrapped difference at the edge of the system so nothing inside has to care.",
+   "pitfall": "The remainder operator gives negative results in many languages. Check yours.",
+   "formula": "d = ((b - a) mod 360 + 540) mod 360 - 180\nangle = a + d * t"
+  },
+  {
+   "term": "Swing-twist decomposition",
+   "meaning": "Splitting a rotation into a turn around an axis and the rest.",
+   "words": [
+    "twist axis",
+    "joint limit",
+    "forearm",
+    "aim offset",
+    "quaternion"
+   ],
+   "prompt": "Write swing-twist decomposition in {G} and use it for [spreading forearm twist over three bones]. Explain which part is which, handle the 180 degree case and show how to clamp each part separately for joint limits.",
+   "shortcut": "It is the clean way to steal only the yaw from a rotation.",
+   "studio": "Use it for twist bones, ragdoll limits and aim, where each part needs its own limit.",
+   "pitfall": "Near 180 degrees the split is unstable. Pick a fallback axis."
+  },
+  {
+   "term": "Colour interpolation",
+   "meaning": "Blending colours without a muddy middle.",
+   "words": [
+    "OKLab",
+    "linear light",
+    "hue",
+    "chroma",
+    "gradient"
+   ],
+   "prompt": "Blend from [bright blue to yellow] in {S} using plain sRGB, linear light and OKLab. Explain why the middle looks grey or dark in one and even in another, give the conversion code, and say which to use for [UI gradients, light mixing and health bars].",
+   "shortcut": "Add one hand-picked colour in the middle. It beats clever maths for a two-colour ramp.",
+   "studio": "Mix light in linear space, and design gradients in OKLab. They answer different questions.",
+   "pitfall": "OKLCH rotates through hue, so blue to yellow may pass through green or pink you didn't ask for.",
+   "lab": "interp:colour"
+  },
+  {
+   "term": "Logarithmic interpolation",
+   "meaning": "Blending by ratio, for things we sense in multiples.",
+   "words": [
+    "zoom",
+    "decibels",
+    "exposure",
+    "frequency",
+    "geometric"
+   ],
+   "prompt": "Make [a map zoom from 1x to 64x] feel even in {G}. Compare plain lerp with interpolation by ratio, show the zoom level at five steps for each, and list other values that need the same treatment, such as volume, pitch and camera exposure.",
+   "shortcut": "If doubling feels like one step, interpolate the logarithm.",
+   "studio": "Store volume in decibels, exposure in stops and pitch in semitones, then blend those.",
+   "pitfall": "It needs values above zero. A fade to silence needs a floor.",
+   "formula": "value = a * (b / a)^t     (a and b both above 0)"
+  },
+  {
+   "term": "Barycentric interpolation",
+   "meaning": "Blending values across a triangle.",
+   "words": [
+    "weights",
+    "vertex attributes",
+    "perspective correct",
+    "inside test"
+   ],
+   "prompt": "Write barycentric coordinates in {G} for [finding the exact ground height and normal under a wheel]. Include the inside-triangle test, handle zero-area triangles, and explain why GPUs also correct for perspective.",
+   "shortcut": "The same three weights give you height, normal, UV and an inside test in one go.",
+   "studio": "Use it for decals, mesh painting and visibility-buffer shading, where you rebuild attributes yourself.",
+   "pitfall": "Interpolated normals aren't unit length. Normalise them before use."
+  },
+  {
+   "term": "Scattered data interpolation",
+   "meaning": "Filling a smooth surface from a few random samples.",
+   "words": [
+    "inverse distance",
+    "radial basis function",
+    "natural neighbour",
+    "falloff"
+   ],
+   "prompt": "I have [12 temperature points] on a map and need a value everywhere in {G}. Compare inverse distance weighting, radial basis functions and natural neighbour interpolation for smoothness, cost and artefacts, then write the best fit for [a live game map].",
+   "shortcut": "Inverse distance with a power of 2 is five lines and usually fine.",
+   "studio": "Solve once and bake to a texture when the points don't move.",
+   "pitfall": "Inverse distance makes small bullseyes round each point."
+  },
+  {
+   "term": "Rotation splines",
+   "meaning": "Smooth paths through several rotations.",
+   "words": [
+    "squad",
+    "camera path",
+    "angular velocity",
+    "control rotation"
+   ],
+   "prompt": "Smooth [a camera that passes through five set rotations] in {E}. Explain why slerp between each pair gives visible jerks, implement a smoother option in {G}, and keep the horizon level throughout.",
+   "shortcut": "Animate a look-at target along a spline instead. It is easier to direct and never rolls.",
+   "studio": "Keep position, look-at and roll as separate tracks so each one can be edited alone.",
+   "pitfall": "Smoothing Euler angles directly gives strange spins near straight up or down."
+  },
+  {
+   "term": "Snapshot interpolation",
+   "meaning": "Showing other players slightly in the past so motion is smooth.",
+   "words": [
+    "interpolation buffer",
+    "send rate",
+    "jitter",
+    "packet loss",
+    "Hermite"
+   ],
+   "prompt": "Write snapshot interpolation in {G} for [remote players sent 20 times a second]. Buffer updates, render in the past, handle late and lost packets, and choose the delay from the send rate and expected loss. Add a debug graph of buffer health.",
+   "shortcut": "Delay by about three updates and you can lose two in a row without a hitch.",
+   "studio": "Adapt the buffer to measured jitter, and speed time up or down slightly instead of jumping.",
+   "pitfall": "More delay is smoother, but shots then need lag compensation to feel fair.",
+   "see": [
+    "Multiplayer netcode",
+    "Extrapolation and dead reckoning",
+    "Cubic Hermite curve"
+   ]
+  },
+  {
+   "term": "Extrapolation and dead reckoning",
+   "meaning": "Guessing where something is now from where it was heading.",
+   "words": [
+    "prediction",
+    "velocity",
+    "correction",
+    "error blending",
+    "latency"
+   ],
+   "prompt": "Add dead reckoning in {G} for [spaceships in an online game]. Predict from velocity and acceleration, limit how far ahead it may guess, and blend out the error when the real update arrives. Show how the send rate can drop when the guess is good.",
+   "shortcut": "Send an update only when the receiver's guess would be wrong by more than a set distance.",
+   "studio": "Blend out errors over a fixed time, and snap when they are too large to hide.",
+   "pitfall": "People change direction instantly. It works for vehicles and badly for walking players."
+  },
+  {
+   "term": "Inertialisation",
+   "meaning": "Switching animation at once and fading out the difference.",
+   "words": [
+    "offset decay",
+    "transition",
+    "velocity",
+    "dead blending",
+    "pose"
+   ],
+   "prompt": "Explain inertialisation for [switching from a run to a dodge] in {E}. Compare it with a normal cross-fade for cost and look, write the core in {G} using a critically damped decay of the offset, and mention when dead blending is the better choice.",
+   "shortcut": "Cross-fades run two animations at once. This runs one, so it is cheaper as well as snappier.",
+   "studio": "Request it at every state change, with a blend time per body part.",
+   "pitfall": "Between two very different poses the offset can swing limbs through the body.",
+   "native": {
+    "U": "Inertialization and Dead Blending nodes in the Animation Blueprint",
+    "Y": "inertial blending from your own Playables job, or a package",
+    "G": "your own SkeletonModifier3D",
+    "T": "your own post-process on bone transforms"
+   },
+   "see": [
+    "Damped spring",
+    "Animation blending"
+   ]
+  }
+ ]
+}

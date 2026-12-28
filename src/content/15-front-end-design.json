@@ -1,0 +1,298 @@
+{
+ "name": "Front-end design",
+ "color": "#f0a6c8",
+ "note": "Interfaces that look intentional and work for everyone.",
+ "kind": "app",
+ "items": [
+  {
+   "term": "Art direction",
+   "meaning": "A clear visual point of view, so a page doesn't look like a template.",
+   "words": [
+    "mood",
+    "reference era",
+    "palette",
+    "typeface pairing",
+    "texture"
+   ],
+   "prompt": "Give me three distinct art directions for [a specialty coffee roaster's site]. For each name the idea, palette with hex codes, typefaces, layout principle and one signature detail. Avoid generic gradients and card grids. Then build my pick in {U}.",
+   "shortcut": "Write down three things the design must never look like. It focuses the work faster than a mood board.",
+   "studio": "Test directions as real pages with real copy, not as style tiles.",
+   "pitfall": "Asking for \"modern and clean\" gives you the average of everything."
+  },
+  {
+   "term": "Visual hierarchy",
+   "meaning": "Making the most important thing the most noticeable.",
+   "words": [
+    "size",
+    "contrast",
+    "spacing",
+    "focal point",
+    "squint test"
+   ],
+   "prompt": "Critique the hierarchy of [my pricing page], which I will attach. Say what the eye sees first, second and third, what it should see, and give specific changes to size, weight, colour and spacing.",
+   "shortcut": "Blur a screenshot. What still stands out is your real hierarchy.",
+   "studio": "Define a fixed set of emphasis levels and allow one top-level element per screen.",
+   "pitfall": "When everything is bold, nothing is."
+  },
+  {
+   "term": "Design tokens",
+   "meaning": "Named values for colour, type and spacing that every screen shares.",
+   "words": [
+    "semantic names",
+    "primitives",
+    "theme",
+    "scale",
+    "CSS variables"
+   ],
+   "prompt": "Create design tokens for [a banking app] in {U}. Define primitives and semantic tokens for colour, type, spacing, radius and elevation in light and dark themes, with contrast checked. Show them used in a button and an input.",
+   "shortcut": "Name tokens by job, like surface or danger, not by colour. Dark mode then comes almost free.",
+   "studio": "Generate web, iOS and Android values from one source file in the build.",
+   "pitfall": "Hundreds of tokens nobody understands are worse than twenty clear ones."
+  },
+  {
+   "term": "Type scale",
+   "meaning": "A limited set of text sizes that work together.",
+   "words": [
+    "ratio",
+    "line height",
+    "measure",
+    "fluid clamp",
+    "weights"
+   ],
+   "prompt": "Build a fluid type scale for [a long-form magazine] with a ratio of [1.25]. Give CSS clamp values from 360 to 1440 px, line heights, maximum line length and which style is used for what.",
+   "shortcut": "Two weights and four sizes cover most products.",
+   "studio": "Pair each size with its line height and spacing as one token so they can't drift apart.",
+   "pitfall": "Sizes set only in viewport units ignore the reader's zoom."
+  },
+  {
+   "term": "Responsive layout",
+   "meaning": "A page that adapts to the space it has.",
+   "words": [
+    "grid",
+    "container queries",
+    "minmax",
+    "breakpoints",
+    "reflow"
+   ],
+   "prompt": "Build a responsive [product listing] layout in {U}. Use CSS grid and container queries, describe what changes at 360, 768 and 1280 px and why, and make sure nothing scrolls sideways.",
+   "shortcut": "Let the grid wrap by itself with auto-fit and minmax before you add a breakpoint.",
+   "studio": "Use container queries so a component works in any slot, not just at a page width.",
+   "pitfall": "Long words and wide tables break phones. Test with ugly content."
+  },
+  {
+   "term": "Component states",
+   "meaning": "Every condition a control can be in.",
+   "words": [
+    "hover",
+    "focus-visible",
+    "disabled",
+    "loading",
+    "error",
+    "empty"
+   ],
+   "prompt": "Build a [file upload] component in {U} covering default, hover, focus, dragging, uploading, success, error and disabled. Provide a state table first, then the code, then keyboard and screen-reader behaviour.",
+   "shortcut": "Design the error and empty states first. They are the ones people forget.",
+   "studio": "Keep a page showing every state side by side, and compare screenshots on each change.",
+   "pitfall": "Removing the focus outline locks out keyboard users."
+  },
+  {
+   "term": "Accessibility",
+   "meaning": "Making it usable for people with different abilities and devices.",
+   "words": [
+    "WCAG 2.2 AA",
+    "semantic HTML",
+    "focus order",
+    "4.5:1 contrast",
+    "ARIA"
+   ],
+   "prompt": "Audit [my checkout form] against WCAG 2.2 AA. List each issue with its criterion, who it affects, severity and the corrected code. Prefer native HTML to ARIA, and finish with a manual keyboard test script.",
+   "shortcut": "Unplug the mouse for ten minutes. You will find most serious problems.",
+   "studio": "Automate checks in the build, then test key journeys with real assistive technology.",
+   "pitfall": "Automated tools catch only part of the issues. A clean report isn't proof."
+  },
+  {
+   "term": "Form design",
+   "meaning": "Asking for information with the least effort and error.",
+   "words": [
+    "inline validation",
+    "labels",
+    "input type",
+    "autofill",
+    "error text"
+   ],
+   "prompt": "Design a [job application] form in {U} that people can finish on a phone. Order the fields, remove unnecessary ones, choose input types and autocomplete values, write the error messages and keep answers if the page reloads.",
+   "shortcut": "Delete a field. It improves completion more than any styling.",
+   "studio": "Validate on leaving a field, clear the error as soon as it's fixed, and keep everything typed.",
+   "pitfall": "Placeholder text used as a label disappears the moment people type."
+  },
+  {
+   "term": "Motion and micro-interaction",
+   "meaning": "Small movement that explains a change.",
+   "words": [
+    "easing",
+    "duration",
+    "spring",
+    "reduced motion",
+    "transform"
+   ],
+   "prompt": "Design the motion for [adding an item to a basket] in {U}. Give durations, easing and what each movement tells the user. Animate only transform and opacity, and provide a reduced-motion version.",
+   "shortcut": "Exit faster than you enter. About 200 ms in and 150 ms out feels right.",
+   "studio": "Set duration and easing as tokens, and measure on a slow phone.",
+   "pitfall": "Animating width, height or top forces layout and stutters.",
+   "see": [
+    "Easing functions",
+    "Damped spring"
+   ]
+  },
+  {
+   "term": "Loading and empty states",
+   "meaning": "What people see before there is content.",
+   "words": [
+    "skeleton",
+    "optimistic UI",
+    "first run",
+    "retry",
+    "perceived speed"
+   ],
+   "prompt": "Write the loading, empty, error and offline states for [a team inbox] in {U}. Give the layout, the exact copy and the action offered in each, and say when a skeleton is better than a spinner.",
+   "shortcut": "Wait about 300 ms before showing a spinner. Fast responses then never flash.",
+   "studio": "Match skeleton sizes to the real content so nothing jumps.",
+   "pitfall": "An endless spinner with no timeout hides a failure."
+  },
+  {
+   "term": "State management",
+   "meaning": "Deciding where interface data lives and who can change it.",
+   "words": [
+    "server state",
+    "local state",
+    "URL state",
+    "derived",
+    "single source of truth"
+   ],
+   "prompt": "Plan state for [a travel booking app] in {U}. Sort each piece of data into server, URL, shared or local state, explain why, and show the code for the trickiest one. Avoid adding a library unless you can justify it.",
+   "shortcut": "Put filters and tabs in the URL. Sharing, refresh and the back button all start to work.",
+   "studio": "Treat server data as a cache with its own library, separate from interface state.",
+   "pitfall": "Copying one value into two places guarantees they will disagree."
+  },
+  {
+   "term": "Rendering strategy",
+   "meaning": "Where and when HTML is made.",
+   "words": [
+    "SSR",
+    "static generation",
+    "streaming",
+    "hydration",
+    "islands"
+   ],
+   "prompt": "Choose a rendering strategy for each page of [an online shop]: home, product, search, basket and account. Compare speed, freshness, SEO and server cost, and explain what must be interactive on load.",
+   "shortcut": "Static first. Add a server only for parts that truly differ per visitor.",
+   "studio": "Stream the shell quickly, load the rest in pieces, and hydrate only what is interactive.",
+   "pitfall": "Reading the date or window during render makes server and client disagree."
+  },
+  {
+   "term": "Core Web Vitals",
+   "meaning": "Google's measures of loading, response and stability.",
+   "words": [
+    "LCP 2.5 s",
+    "INP 200 ms",
+    "CLS 0.1",
+    "code splitting",
+    "image priority"
+   ],
+   "prompt": "My page has LCP [4.1 s], INP [350 ms] and CLS [0.22]. Give a prioritised plan to reach the good range for each, with the likely cause, the change in {U} and how to verify it with field data rather than only lab tests.",
+   "shortcut": "Find the largest element and preload it. That single change often fixes loading.",
+   "studio": "Track real visitors at the 75th percentile, and block releases that make it worse.",
+   "pitfall": "Lazy-loading the hero image delays the very thing being measured."
+  },
+  {
+   "term": "Dashboard design",
+   "meaning": "Showing numbers so the next decision is obvious.",
+   "words": [
+    "key metric",
+    "comparison",
+    "chart choice",
+    "density",
+    "drill-down"
+   ],
+   "prompt": "Design a dashboard for [a warehouse manager who checks it each morning]. List the decisions they make, pick the few metrics that support them, choose a chart for each with a reason, and lay it out for a laptop and a phone.",
+   "shortcut": "Ask what they do differently when a number changes. No answer means no chart.",
+   "studio": "Put a target or last week's value beside every figure so it can be judged.",
+   "pitfall": "A wall of equal tiles makes people read everything to find one problem."
+  },
+  {
+   "term": "Dark mode",
+   "meaning": "A second theme that is designed, not inverted.",
+   "words": [
+    "color-scheme",
+    "semantic tokens",
+    "elevation",
+    "contrast",
+    "system preference"
+   ],
+   "prompt": "Add dark mode to [a notes app] in {U}. Use semantic tokens, follow the system setting with a manual choice, avoid a white flash on load, show depth with lighter surfaces, and check contrast in both themes.",
+   "shortcut": "Use very dark grey instead of black, and make bright colours a little less strong.",
+   "studio": "Test every component state in both themes automatically with screenshots.",
+   "pitfall": "Shadows are almost invisible on dark surfaces. Use lightness for depth."
+  },
+  {
+   "term": "Large lists and tables",
+   "meaning": "Showing thousands of rows without slowing down.",
+   "words": [
+    "virtualisation",
+    "pagination",
+    "sticky header",
+    "column",
+    "keyboard"
+   ],
+   "prompt": "Build a table in {U} for [20,000 support tickets]. Draw only visible rows, keep the header in view, support sorting, selecting and the keyboard, and explain what happens to page search and screen readers.",
+   "shortcut": "Ask if people need 20,000 rows. Good search and 50 rows is often better.",
+   "studio": "Sort and filter on the server, and keep scroll position and selection when data updates.",
+   "pitfall": "Rows with different heights make the scrollbar jump unless you measure them."
+  },
+  {
+   "term": "Translation-ready interface",
+   "meaning": "Building so other languages fit.",
+   "words": [
+    "i18n",
+    "plural rules",
+    "text expansion",
+    "right-to-left",
+    "locale format"
+   ],
+   "prompt": "Prepare [a checkout page] in {U} for [German, Arabic and Japanese]. Cover message keys, plurals, dates and money, longer text, right-to-left layout and fonts, and give a quick way to test without real translations.",
+   "shortcut": "Test with fake text that is 40% longer. Broken layouts appear in minutes.",
+   "studio": "Give translators screenshots and context, and use logical CSS properties everywhere.",
+   "pitfall": "Gluing sentence parts together can't be translated properly."
+  },
+  {
+   "term": "Error messages and interface text",
+   "meaning": "Words that help people carry on.",
+   "words": [
+    "plain language",
+    "next step",
+    "tone",
+    "button label",
+    "blame-free"
+   ],
+   "prompt": "Rewrite these messages for [a banking app]: [Error 402. Invalid input. Operation failed.] For each say what happened, why if it helps, and what to do next, in under [20] words. Then give button labels that name the action.",
+   "shortcut": "Read it aloud to someone. If they ask \"so what do I do?\", rewrite it.",
+   "studio": "Keep a word list so the same thing has the same name everywhere.",
+   "pitfall": "Jokes in an error make an annoyed person angrier."
+  },
+  {
+   "term": "Page transitions",
+   "meaning": "Keeping people oriented between screens.",
+   "words": [
+    "View Transitions",
+    "shared element",
+    "prefetch",
+    "back button",
+    "reduced motion"
+   ],
+   "prompt": "Add a transition between [a photo grid and the photo page] in {U}. Let the picture grow into place, keep it under [300 ms], handle the back button and fast clicks, and switch it off for people who prefer less motion.",
+   "shortcut": "Move one shared thing and fade the rest.",
+   "studio": "Load the next page before the click so the animation never waits for data.",
+   "pitfall": "A pretty transition that blocks clicks makes the whole site feel slow."
+  }
+ ]
+}

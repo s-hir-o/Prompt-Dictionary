@@ -1,0 +1,250 @@
+{
+ "name": "PBR and shaders",
+ "color": "#64abf0",
+ "note": "How surfaces react to light, and the shader code that makes them do it.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "PBR metallic-roughness",
+   "meaning": "A material model where base colour, metallic and roughness describe a real surface.",
+   "words": [
+    "base color",
+    "roughness variation",
+    "dielectric",
+    "F0 0.04",
+    "energy conservation"
+   ],
+   "prompt": "Create a PBR material for [weathered copper] in {E}. Give base colour, metallic and roughness as numeric ranges, describe the mask that blends clean metal with patina, and state which values would be physically implausible.",
+   "shortcut": "When something looks fake, change roughness before colour. Variation in gloss sells the material.",
+   "studio": "Validate base colour and metallic ranges on import, and keep a reference board of approved materials.",
+   "pitfall": "Baking shadows into base colour makes it look wrong under every light but one."
+  },
+  {
+   "term": "BRDF (Cook-Torrance GGX)",
+   "meaning": "The function that decides how much light a surface reflects in each direction.",
+   "words": [
+    "GGX",
+    "Smith",
+    "Schlick",
+    "microfacet",
+    "NdotH",
+    "Lambert diffuse"
+   ],
+   "prompt": "Write a commented Cook-Torrance BRDF in {S} for [painted metal and stone] with GGX distribution, height-correlated Smith visibility and Schlick Fresnel. Explain each term in one line, guard against divide by zero, and list test cases at roughness 0.05, 0.5 and 1.",
+   "shortcut": "Compare against the engine's own material on a row of spheres. A mistake shows at once.",
+   "studio": "Run a white furnace test and add multi-scatter compensation, so rough metals don't go dark.",
+   "pitfall": "Clamp roughness above zero, or highlights turn into flickering pinpricks."
+  },
+  {
+   "term": "Fresnel",
+   "meaning": "Surfaces reflect more at grazing angles.",
+   "words": [
+    "Schlick",
+    "F0",
+    "grazing angle",
+    "rim",
+    "NdotV"
+   ],
+   "prompt": "Write a Fresnel function in {S} using Schlick's approximation. Show it used two ways: physically, with the correct F0 for [plastic and gold], and artistically, as a rim glow with adjustable power and colour.",
+   "shortcut": "Multiply a rim glow by a soft top-down mask so it looks lit, not outlined.",
+   "studio": "Keep the physical term and the artistic rim as separate controls so one can't break the other.",
+   "pitfall": "A strong rim on every object flattens the scene and hides what matters."
+  },
+  {
+   "term": "Normal mapping",
+   "meaning": "Faking small surface detail by bending normals per pixel.",
+   "words": [
+    "tangent space",
+    "TBN",
+    "green channel",
+    "reoriented blending"
+   ],
+   "prompt": "For [a brick wall], write {S} code that samples a tangent-space normal map, builds the TBN matrix and blends in a detail normal with reoriented normal mapping. Include a toggle for flipped green and a debug view of world normals.",
+   "shortcut": "Lighting looks inside out? Flip green before you touch anything else.",
+   "studio": "Store two channels and rebuild Z, using a two-channel format such as BC5.",
+   "pitfall": "Importing the map as sRGB bends every normal."
+  },
+  {
+   "term": "Channel packing",
+   "meaning": "Storing several greyscale maps in one texture.",
+   "words": [
+    "ORM",
+    "linear",
+    "sRGB off",
+    "BC7",
+    "sampler count"
+   ],
+   "prompt": "Set up an ORM texture (occlusion, roughness, metallic) for {E}. Say which map goes in which channel, the import and compression settings, why sRGB must be off, and give a [Python] script that packs three images into one.",
+   "shortcut": "Put the most important map in green. Many block formats give it a little more precision.",
+   "studio": "Write the channel layout into the import rules so nobody has to remember it.",
+   "pitfall": "Packing maps with different needs together forces the worst compression on all of them."
+  },
+  {
+   "term": "Image-based lighting",
+   "meaning": "Lighting objects from a captured environment.",
+   "words": [
+    "irradiance",
+    "prefiltered env map",
+    "BRDF LUT",
+    "split-sum",
+    "HDRI"
+   ],
+   "prompt": "Explain and implement split-sum image-based lighting in {S} for [an outdoor scene lit by one HDRI]: irradiance map, prefiltered specular mips and BRDF lookup. Show how roughness picks the mip, and how to check it with a white furnace test.",
+   "shortcut": "Use a small blurred cubemap for ambient and a sharper one for reflections. Few people notice.",
+   "studio": "Prefilter mips per roughness, and blend local probes with parallax correction indoors.",
+   "pitfall": "One outdoor sky lighting every interior makes caves glow."
+  },
+  {
+   "term": "Subsurface scattering",
+   "meaning": "Light entering a surface, spreading and leaving elsewhere, as in skin or wax.",
+   "words": [
+    "diffusion profile",
+    "thickness map",
+    "wrap lighting",
+    "transmission"
+   ],
+   "prompt": "Give me three ways to do subsurface scattering for [human ears and skin] in {E}, from cheapest to most accurate. For each give the shader idea, cost, artefacts and when to choose it, then write the cheapest one in {S}.",
+   "shortcut": "For ears and leaves, a thickness map and a wrapped backlight are enough at game distance.",
+   "studio": "Use screen-space diffusion with a per-material profile, and turn it off beyond a set distance.",
+   "pitfall": "Too much scatter turns skin into wax."
+  },
+  {
+   "term": "Clear coat and anisotropy",
+   "meaning": "A glossy top layer, and highlights stretched along a direction.",
+   "words": [
+    "dual lobe",
+    "brushed metal",
+    "tangent map",
+    "flow direction"
+   ],
+   "prompt": "Build a [car paint] shader in {S} with a clear coat lobe over metallic flakes, plus an optional anisotropic highlight for brushed metal. List the exposed parameters with sensible defaults and explain how energy is shared between layers.",
+   "shortcut": "A second sharp highlight over a rough one sells car paint, even without flakes.",
+   "studio": "Reduce base-layer energy by the coat's Fresnel so the material never reflects more than it receives.",
+   "pitfall": "Fine flakes shimmer at distance unless they fade out with mip level."
+  },
+  {
+   "term": "Parallax occlusion mapping",
+   "meaning": "Ray marching a height map so flat surfaces look deep.",
+   "words": [
+    "height map",
+    "steps",
+    "self-shadow",
+    "silhouette",
+    "grazing angle"
+   ],
+   "prompt": "Write parallax occlusion mapping in {S} for [a cobblestone road]. Scale steps from [8 to 32] by view angle, refine the hit with interpolation, fade it out with distance and explain why the silhouette stays flat.",
+   "shortcut": "Fade it out after a few metres. Players only notice it underfoot.",
+   "studio": "Scale steps by angle and distance, then refine the last step with interpolation.",
+   "pitfall": "The outline stays flat, so avoid it on edges the player can see side on."
+  },
+  {
+   "term": "Triplanar mapping",
+   "meaning": "Projecting textures from three axes so no UVs are needed.",
+   "words": [
+    "world space",
+    "blend sharpness",
+    "whiteout normals",
+    "biplanar"
+   ],
+   "prompt": "Write a triplanar shader in {S} for [cliffs with grass on top]. Use world-space projection, adjustable blend sharpness, correct normal blending and slope-based layers. Then show how to cut the texture samples.",
+   "shortcut": "Use the top projection only where the slope is flat, and sample one axis for the rest.",
+   "studio": "Sharpen the blend weights and skip samples whose weight is close to zero.",
+   "pitfall": "Blending normals without re-orienting them lights the side faces wrongly."
+  },
+  {
+   "term": "Vertex animation",
+   "meaning": "Moving vertices on the GPU for wind, waves or flags.",
+   "words": [
+    "sine layers",
+    "phase offset",
+    "vertex colour mask",
+    "world position offset"
+   ],
+   "prompt": "Write a wind vertex shader in {S} for [grass and small bushes]. Layer slow gusts with fast flutter, mask motion with vertex colour, vary phase by world position, and recalculate normals. Mention shadows and motion vectors.",
+   "shortcut": "Offset the phase by world position so a field never sways in step.",
+   "studio": "Send the same wind field to grass, trees, cloth and particles so everything agrees.",
+   "pitfall": "Forgetting last frame's position gives ghosting under temporal anti-aliasing."
+  },
+  {
+   "term": "Toon shading",
+   "meaning": "Stylised lighting in flat steps, often with outlines.",
+   "words": [
+    "ramp texture",
+    "cel bands",
+    "inverted hull",
+    "rim light",
+    "stylised specular"
+   ],
+   "prompt": "Create a toon shader for {E} with [3] light bands from a ramp, a hard specular, rim light and outlines. Compare inverted-hull and post-process edges, then write the version that suits [an anime-style character].",
+   "shortcut": "Paint the light bands as a tiny ramp texture. Artists can then change the look without code.",
+   "studio": "Edit character normals, faces above all, so shadow shapes stay clean from every angle.",
+   "pitfall": "Outlines with fixed world width vanish far away and swell up close."
+  },
+  {
+   "term": "Dissolve effect",
+   "meaning": "Eating a mesh away with a noise threshold.",
+   "words": [
+    "noise threshold",
+    "clip",
+    "emissive edge",
+    "dithering"
+   ],
+   "prompt": "Write a dissolve shader in {S} for [a dying enemy]. Drive it with one 0 to 1 parameter, use world-space noise, add a glowing edge with adjustable width, dissolve [from the feet up], and make shadows dissolve too.",
+   "shortcut": "Add a thin, very bright edge and a few sparks. That hides a cheap noise texture.",
+   "studio": "Prewarm the variant, share one noise texture, and return the mesh to its pool when it ends.",
+   "pitfall": "Leaving collision on after the mesh has vanished feels like a bug."
+  },
+  {
+   "term": "Water shader",
+   "meaning": "Waves, depth colour, refraction, foam and reflection together.",
+   "words": [
+    "Gerstner waves",
+    "depth fade",
+    "refraction",
+    "flow map",
+    "caustics"
+   ],
+   "prompt": "Build a stylised [lake] shader for {E}. Combine Gerstner waves, two scrolling normals, depth-based colour, shoreline foam and refraction. Give the order to build it in, so I can check each layer before adding the next.",
+   "shortcut": "Depth-based colour and shoreline foam do most of the work. Build those first.",
+   "studio": "Drive buoyancy and shader waves from the same function so boats sit on the surface.",
+   "pitfall": "Refraction that samples objects in front of the water gives ghost outlines."
+  },
+  {
+   "term": "Compute shader",
+   "meaning": "General GPU code that runs outside the draw pipeline.",
+   "words": [
+    "thread groups",
+    "UAV",
+    "dispatch",
+    "groupshared",
+    "barriers"
+   ],
+   "prompt": "Write a compute shader for {E} that simulates [100,000 boids]. Define the buffers, choose thread group size, use a spatial grid for neighbours, show the CPU dispatch code in {G} and explain where barriers are needed.",
+   "shortcut": "Dispatch it once with a buffer full of known numbers before you trust it with a simulation.",
+   "studio": "Size groups for the hardware, avoid reading back to the CPU, and use indirect dispatch for varying counts.",
+   "pitfall": "Reading results on the CPU in the same frame stalls both processors.",
+   "native": {
+    "U": "global shaders through the Render Dependency Graph, or Niagara simulation stages",
+    "Y": "ComputeShader assets, or compute passes in Render Graph",
+    "G": "GLSL compute files run through RenderingDevice",
+    "T": "WebGPURenderer with TSL compute",
+    "C": "compute shaders with explicit barriers"
+   }
+  },
+  {
+   "term": "Linear workflow and tone mapping",
+   "meaning": "Doing light maths in linear space, then mapping HDR to the display.",
+   "words": [
+    "sRGB",
+    "HDR",
+    "ACES",
+    "exposure",
+    "gamma"
+   ],
+   "prompt": "My scene in {E} looks [washed out, with blown highlights]. Walk me through checking colour space, texture sRGB flags, exposure and the tone mapper, in that order. Give the expected result at each step.",
+   "shortcut": "Put an 18% grey ball and a white ball in the scene. If they look wrong, fix that before the art.",
+   "studio": "Agree one tone curve and exposure range early, then author every material and light under it.",
+   "pitfall": "Colour maps are sRGB. Roughness, metallic, masks and normals are not."
+  }
+ ]
+}

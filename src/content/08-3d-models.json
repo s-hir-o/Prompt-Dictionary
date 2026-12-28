@@ -1,0 +1,334 @@
+{
+ "name": "3D models",
+ "color": "#8c9bf7",
+ "note": "Meshes, UVs, baking and rigs, from first blockout to an asset the engine can load.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Blockout",
+   "meaning": "Rough shapes at real scale, made to test size and gameplay before any detail.",
+   "words": [
+    "greybox",
+    "metrics",
+    "silhouette",
+    "player scale",
+    "sightlines"
+   ],
+   "prompt": "Plan a blockout for [a two-storey warehouse] in {E}. Use real-world units and a 1.8 m player. List each primitive with its dimensions, position and purpose, note door, stair and cover heights, and finish with five playtest questions to answer before I add detail.",
+   "shortcut": "Drop a 1.8 m capsule in every room and walk it before you model anything. Bad scale shows up in seconds.",
+   "studio": "Keep a metrics sheet (door, cover, jump and corridor sizes) and build every blockout from it, so levels by different people play the same.",
+   "pitfall": "Adding detail early makes a layout painful to change, so bad layouts survive."
+  },
+  {
+   "term": "Hard-surface modelling",
+   "meaning": "Building manufactured objects with crisp, controlled edges.",
+   "words": [
+    "bevels",
+    "support loops",
+    "booleans",
+    "weighted normals",
+    "panel lines"
+   ],
+   "prompt": "Give me a step-by-step Blender workflow for a hard-surface [sci-fi crate]. Cover primitive setup, booleans, bevel widths in centimetres, weighted normals and shading-error fixes. Target [3,000] triangles and explain where to spend them.",
+   "shortcut": "Put weighted normals and one small bevel on everything. It often looks finished with no bake at all.",
+   "studio": "Agree bevel widths per size class of prop so highlights read the same across the whole game.",
+   "pitfall": "Booleans left uncleaned create long thin triangles that shade badly and bake worse."
+  },
+  {
+   "term": "Digital sculpting",
+   "meaning": "Shaping dense meshes like clay for organic forms.",
+   "words": [
+    "primary forms",
+    "secondary forms",
+    "dynamic topology",
+    "multires",
+    "anatomy landmarks"
+   ],
+   "prompt": "Break down how to sculpt [a stylised stone golem] in stages: primary, secondary and tertiary forms. For each stage give the brushes, resolution, common mistakes and a stop condition so I don't add detail too early.",
+   "shortcut": "Squint, or view the sculpt as a black silhouette. If it isn't readable there, more detail won't save it.",
+   "studio": "Review and sign off primary forms before anyone moves to a higher subdivision level.",
+   "pitfall": "Subdividing too soon gives you lumpy forms that are slow to correct."
+  },
+  {
+   "term": "Topology and edge flow",
+   "meaning": "How polygons are arranged so a mesh shades cleanly and bends well.",
+   "words": [
+    "quads",
+    "edge loops",
+    "poles",
+    "deformation",
+    "triangle budget"
+   ],
+   "prompt": "Explain the edge flow I need for [a humanoid shoulder and elbow]. Say where loops go, where poles are safe, how many loops each joint needs and what breaks when it bends. End with a checklist I can apply to my own mesh.",
+   "shortcut": "Bend the joint to its extreme with rough automatic weights before you polish the loops.",
+   "studio": "Test every character on one shared range-of-motion clip and fix loops where volume collapses.",
+   "pitfall": "Poles placed on a joint crease pinch as soon as the mesh bends."
+  },
+  {
+   "term": "Retopology",
+   "meaning": "Rebuilding a dense sculpt as a light, clean mesh.",
+   "words": [
+    "shrinkwrap",
+    "quad draw",
+    "silhouette first",
+    "deformation loops",
+    "polycount"
+   ],
+   "prompt": "I have a [2 million] polygon sculpt of [a dragon head]. Give me a retopology plan to reach [15,000] triangles for {E}. Cover loop placement, which detail moves to the normal map, and how to check the silhouette against the sculpt.",
+   "shortcut": "Spend triangles on the outline and the joints. Flat interior areas can live in the normal map.",
+   "studio": "Match loop layout across characters so weights, blend shapes and clothing can be transferred.",
+   "pitfall": "Judging the result with the normal map on hides a broken silhouette."
+  },
+  {
+   "term": "High-to-low baking",
+   "meaning": "Transferring detail from a dense mesh into textures on a light one.",
+   "words": [
+    "cage",
+    "ray distance",
+    "tangent space",
+    "MikkTSpace",
+    "skewing"
+   ],
+   "prompt": "Write a baking checklist for normal, ambient occlusion and curvature maps from high to low poly for {E}. Cover naming, cage setup, smoothing groups against UV seams, normal map direction (OpenGL or DirectX) and how to fix [skewed details on flat surfaces].",
+   "shortcut": "Match names with _high and _low suffixes and bake by name, so nearby parts never bleed onto each other.",
+   "studio": "Lock one tangent basis and triangulate the low poly before baking, so the baker and the engine agree.",
+   "pitfall": "A hard edge without a UV split leaves a visible seam in the normal map."
+  },
+  {
+   "term": "UV unwrapping",
+   "meaning": "Flattening a 3D surface so a 2D texture fits it.",
+   "words": [
+    "seams",
+    "islands",
+    "padding",
+    "stretching",
+    "packing"
+   ],
+   "prompt": "Show me how to unwrap [a cylindrical pipe with elbows]. Say where to place seams and why, how to straighten islands, what padding to use at [2048] px and how to spot stretching with a checker map.",
+   "shortcut": "Hide seams where the eye expects a break: under arms, behind pipes, along material changes.",
+   "studio": "Script the checks: overlap, padding, density range and flipped islands fail the import.",
+   "pitfall": "Too little padding looks fine up close, then bleeds at lower mip levels."
+  },
+  {
+   "term": "Texel density",
+   "meaning": "How many texture pixels cover each metre of surface.",
+   "words": [
+    "px per metre",
+    "consistency",
+    "hero asset",
+    "mip levels"
+   ],
+   "prompt": "Set a texel density standard for a [third-person] game in {E}. Recommend px/m for hero props, scenery and background, show the maths for a [2 x 3 m] wall at 2048 px, and list exceptions.",
+   "shortcut": "Make one checker material at the target density and drop it on everything. Outliers jump out.",
+   "studio": "Set densities per asset class and report offenders automatically in the build.",
+   "pitfall": "Chasing one number everywhere wastes memory on ceilings and distant props."
+  },
+  {
+   "term": "Trim sheet",
+   "meaning": "One texture of reusable strips shared by many models.",
+   "words": [
+    "tiling strips",
+    "bevel normals",
+    "modular reuse",
+    "draw calls"
+   ],
+   "prompt": "Design a trim sheet for [a rusty industrial corridor]. Lay out the strips from top to bottom of a 2048 texture with pixel heights and contents, then explain how to map [pipes, door frames and floor edges] to it.",
+   "shortcut": "Put a bevelled-edge strip in the sheet. It fakes rounded corners across a whole level for free.",
+   "studio": "Design the sheet from a list of the kit's real strip widths, not the other way round.",
+   "pitfall": "Strips with no spare padding bleed into each other in the distance."
+  },
+  {
+   "term": "Modular kit",
+   "meaning": "Snap-together pieces that build many rooms.",
+   "words": [
+    "grid size",
+    "pivot",
+    "snapping",
+    "tiling",
+    "variation"
+   ],
+   "prompt": "Plan a modular kit for [a gothic castle interior] in {E}. Pick a grid size, list the minimum set of pieces with dimensions and pivot points, define naming, and suggest ways to hide repetition.",
+   "shortcut": "Hide repeats by breaking the line of sight with props, decals and lights before making more pieces.",
+   "studio": "Prove the kit with one ugly test level that uses every piece before texturing any of it.",
+   "pitfall": "Pivots off the grid cause tiny gaps that take days to track down."
+  },
+  {
+   "term": "Level of detail (LOD)",
+   "meaning": "Simpler versions of a mesh that swap in at distance.",
+   "words": [
+    "screen size",
+    "reduction",
+    "impostor",
+    "popping",
+    "dithered transition"
+   ],
+   "prompt": "Create an LOD plan for [a detailed tree] in {E}. Give triangle counts and screen-size thresholds for each level, say what to remove first, when to use an impostor and how to hide popping.",
+   "shortcut": "Drop materials and bones before triangles. Those often save more than the vertices do.",
+   "studio": "Set thresholds by screen size, then check them on the real target device at its real resolution.",
+   "pitfall": "Too many levels cost memory and pop more often. Three good ones beat six poor ones.",
+   "native": {
+    "U": "Static Mesh LODs, or Nanite which replaces them",
+    "Y": "LOD Group, or Mesh LOD in Unity 6.2 and later",
+    "G": "automatic mesh LOD on import, plus visibility ranges",
+    "T": "THREE.LOD"
+   }
+  },
+  {
+   "term": "Virtualised geometry",
+   "meaning": "Streaming tiny triangle clusters so detail scales with the screen. Nanite is the Unreal version.",
+   "words": [
+    "Nanite",
+    "clusters",
+    "overdraw",
+    "fallback mesh",
+    "WPO cost"
+   ],
+   "prompt": "Tell me whether [a dense forest scene] should use virtualised geometry or traditional LODs in {E}. Compare memory, overdraw, masked materials and animation limits, and state what depends on the engine version so I can check it.",
+   "shortcut": "Check the overdraw view first. Dense masked leaves can cost more than the triangles you saved.",
+   "studio": "Set a policy: which asset types use it, which need a fallback mesh, and who checks the memory.",
+   "pitfall": "Small animated or masked pieces can run slower than plain LODs.",
+   "native": {
+    "U": "Nanite. Nanite Foliage arrived as Experimental in 5.7, so check its status in your version",
+    "Y": "no built-in equivalent. Use LOD Group or Mesh LOD",
+    "G": "no built-in equivalent. Use automatic mesh LOD",
+    "T": "no built-in equivalent. Use meshoptimizer clusters or plain LODs",
+    "C": "build it from meshlets and GPU culling"
+   }
+  },
+  {
+   "term": "Rigging",
+   "meaning": "Adding bones and controls so a mesh can move.",
+   "words": [
+    "joint placement",
+    "IK/FK",
+    "constraints",
+    "hierarchy",
+    "root bone"
+   ],
+   "prompt": "Design a game rig for [a four-legged creature] exported to {E}. List the bone hierarchy with names, joint positions, IK chains and controls, and separate deform bones from control bones.",
+   "shortcut": "Name every bone with side and role from day one. Renaming later breaks clips and retargeting.",
+   "studio": "Keep a clean export skeleton driven by a separate control rig, and version the skeleton like code.",
+   "pitfall": "Non-uniform scale on a parent bone shears its children in most engines."
+  },
+  {
+   "term": "Skin weights",
+   "meaning": "How strongly each bone pulls each vertex.",
+   "words": [
+    "weight painting",
+    "max influences",
+    "candy-wrapper",
+    "twist bones",
+    "corrective shapes"
+   ],
+   "prompt": "My [character's forearm] collapses when it twists. Explain likely skinning causes in order of probability, how to test each one, and how to fix it with weights, twist bones or corrective shapes with at most [4] influences per vertex.",
+   "shortcut": "Fix a twisting forearm with one or two twist bones before repainting a single weight.",
+   "studio": "Transfer weights from an approved body to new outfits, then only fix the difference.",
+   "pitfall": "Stray tiny weights on far-away bones cause spikes you only see in motion."
+  },
+  {
+   "term": "Blend shapes",
+   "meaning": "Stored vertex offsets used for faces and corrections.",
+   "words": [
+    "morph targets",
+    "FACS",
+    "combination shapes",
+    "delta"
+   ],
+   "prompt": "List the minimum set of blend shapes for [a talking NPC], based on FACS action units and common visemes. For each give a name, what moves and which shapes conflict when combined.",
+   "shortcut": "Build jaw, blink, smile, frown and brow first. That small set already sells most speech.",
+   "studio": "Use a FACS-based naming standard so facial capture and hand animation share one rig.",
+   "pitfall": "Two shapes that move the same area add together and break the face unless you add a corrective."
+  },
+  {
+   "term": "Collision mesh",
+   "meaning": "A simple hidden shape used for physics instead of the render mesh.",
+   "words": [
+    "convex hull",
+    "primitives",
+    "complex collision",
+    "physics cost"
+   ],
+   "prompt": "Recommend collision for [a spiral staircase, a chair and a rock] in {E}. Choose between primitives, convex hulls and per-triangle collision for each, and explain the cost and the gameplay feel.",
+   "shortcut": "Turn stairs into a hidden ramp. Movement gets smoother and cheaper at once.",
+   "studio": "Keep separate simple shapes for movement and detailed ones for bullets, on their own channels.",
+   "pitfall": "Per-triangle collision on a moving object is slow, and many engines don't allow it."
+  },
+  {
+   "term": "Procedural modelling",
+   "meaning": "Building meshes from rules and parameters.",
+   "words": [
+    "Geometry Nodes",
+    "Houdini",
+    "parameters",
+    "attributes",
+    "instancing"
+   ],
+   "prompt": "Write a node-by-node Blender Geometry Nodes setup for [a wooden fence that follows a curve]. Expose [post spacing, height and randomness] as inputs, keep it instanced, and describe what to check at each stage.",
+   "shortcut": "Build one instance by hand first, then replace each hand-made number with an input.",
+   "studio": "Ship tools with safe ranges, presets and a version number, because artists will save files that depend on them.",
+   "pitfall": "Realising instances too early multiplies memory and slows every later node."
+  },
+  {
+   "term": "Photogrammetry",
+   "meaning": "Reconstructing a 3D asset from many photos.",
+   "words": [
+    "overlap",
+    "cross-polarised",
+    "delighting",
+    "decimation",
+    "scale reference"
+   ],
+   "prompt": "Give me a photogrammetry plan for scanning [a mossy boulder] with [a phone]. Cover lighting, overlap, photo count, scale, cleanup, delighting and how to turn the scan into a game-ready asset.",
+   "shortcut": "Shoot on an overcast day. Soft light saves more time than any delighting tool.",
+   "studio": "Capture a colour chart and a scale bar in every session, so assets match across shoots.",
+   "pitfall": "Shiny, wet or moving surfaces break the reconstruction."
+  },
+  {
+   "term": "Decimation",
+   "meaning": "Removing triangles automatically.",
+   "words": [
+    "quadric error",
+    "simplify",
+    "silhouette",
+    "attribute seam",
+    "ratio"
+   ],
+   "prompt": "Reduce [a scanned statue] from [500,000] to [20,000] triangles. Compare automatic simplification with manual retopology for this case, give settings that protect UV seams and outlines, and show how to check the result in {E}.",
+   "shortcut": "Reduce to the point where you see a change, then go back one step.",
+   "studio": "Set the target by error on screen, not by a fixed percentage for every asset.",
+   "pitfall": "It leaves uneven triangles, so don't use it on anything that bends."
+  },
+  {
+   "term": "Asset export pipeline",
+   "meaning": "Getting models from the art tool to the engine without surprises.",
+   "words": [
+    "glTF",
+    "FBX",
+    "USD",
+    "scale",
+    "axis",
+    "validation",
+    "naming"
+   ],
+   "prompt": "Write an export checklist and a [Blender Python] script for sending props to {E}. Cover scale, axes, applied transforms, pivots, naming, triangulation, collision meshes and texture paths. Make the script refuse a file that breaks a rule, and say why.",
+   "shortcut": "Export a 1 m cube with an arrow on it first. If that arrives right, everything will.",
+   "studio": "Automate checks at export and import, and store the source file next to the result.",
+   "pitfall": "Fixing rotation inside the engine hides the problem until the next export."
+  },
+  {
+   "term": "Gaussian splatting",
+   "meaning": "Showing a captured scene as millions of soft coloured blobs.",
+   "words": [
+    "radiance field",
+    "capture",
+    "sorting",
+    "relighting",
+    "streaming"
+   ],
+   "prompt": "Tell me whether Gaussian splatting suits [a virtual tour of a workshop] in {E} on {P}. Cover capture, file size, sorting cost, editing, lighting and collision, and compare it with a photogrammetry mesh. Finish with a small test plan.",
+   "shortcut": "Combine it with a hidden simple mesh for collision and shadows.",
+   "studio": "Crop, prune and compress the capture, and stream it in parts by distance.",
+   "pitfall": "Lighting is baked into the capture, so new lights won't look right on it."
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "name": "Prompt craft",
+ "color": "#f7e463",
+ "note": "How to ask, so the answer is right the first time. Works for code, art direction and writing.",
+ "kind": "any",
+ "items": [
+  {
+   "term": "Clear brief",
+   "meaning": "Saying what you want, for whom, and what finished looks like.",
+   "words": [
+    "goal",
+    "audience",
+    "output format",
+    "constraints",
+    "definition of done"
+   ],
+   "prompt": "I want [a wave spawner for a tower defence game]. It is for [a solo developer using {E}]. Give me [one {G} file with comments, then a short setup list]. It is done when [ten waves run without errors and difficulty rises each time]. If something important is missing from this brief, tell me before you start.",
+   "shortcut": "Read your prompt as if you were a new colleague. Anything you would ask about belongs in the prompt.",
+   "studio": "Keep a brief template in the project so every request states goal, format, limits and the finish line.",
+   "pitfall": "Listing ten wishes with no priority gets you ten half-done things."
+  },
+  {
+   "term": "Reason behind the rule",
+   "meaning": "Explaining why a limit exists, so the model can apply it sensibly.",
+   "words": [
+    "motivation",
+    "intent",
+    "constraint",
+    "edge case",
+    "trade-off"
+   ],
+   "prompt": "Write [the pause menu text] for [a game played mostly on small handheld screens]. Keep every label under [14] characters, because longer text is cut off on the smallest screen. Apply that reason to anything I haven't mentioned, and tell me where you used it.",
+   "shortcut": "Add \"because\" after every rule. One reason replaces five more rules.",
+   "studio": "Record the reasons next to shared prompt rules, and delete a rule when its reason no longer holds.",
+   "pitfall": "Shouting in capitals makes a rule louder, not clearer."
+  },
+  {
+   "term": "Examples (few-shot)",
+   "meaning": "Showing a few samples of the result you want.",
+   "words": [
+    "few-shot",
+    "input and output pairs",
+    "diversity",
+    "edge case",
+    "pattern"
+   ],
+   "prompt": "Write [item descriptions for a fantasy shop]. Copy the length, tone and structure of these examples, not their content.\n\n<examples>\n<example>[Iron Kettle: Boils water. Also dents goblins.]</example>\n<example>[Lucky Coin: Lands on its edge when you lie.]</example>\n<example>[Torn Map: Half the treasure, twice the walking.]</example>\n</examples>\n\nNow write [12] new ones, and don't reuse a joke shape more than twice.",
+   "shortcut": "Three to five varied examples steer the result better than a page of description.",
+   "studio": "Keep a tested example set that includes hard cases, and refresh it when results drift.",
+   "pitfall": "Examples that are all alike teach the accidental pattern, such as every answer starting with \"The\"."
+  },
+  {
+   "term": "Tagged sections",
+   "meaning": "Marking the parts of a long prompt so they can't be confused.",
+   "words": [
+    "XML tags",
+    "instructions",
+    "context",
+    "input",
+    "delimiters"
+   ],
+   "prompt": "<task>[Find the cause of the crash and propose the smallest fix.]</task>\n<context>[{E} project, happens only after loading a save.]</context>\n<log>[paste the log here]</log>\n<code>[paste the code here]</code>\n<output>First the cause in one sentence, then the evidence from the log, then the changed lines only.</output>",
+   "shortcut": "Wrap pasted text in tags with plain names. The model stops mistaking your log for your instructions.",
+   "studio": "Use the same tag names across the whole team's prompts so tools can fill them in automatically.",
+   "pitfall": "Tags don't make pasted text safe. Text from strangers can still contain instructions."
+  },
+  {
+   "term": "Role and viewpoint",
+   "meaning": "Asking for the judgement of a particular expert.",
+   "words": [
+    "persona",
+    "expertise",
+    "priorities",
+    "audience",
+    "tone"
+   ],
+   "prompt": "Act as [a technical artist who has shipped several mobile games]. Review [my plan for a jungle level] on {P}. Tell me what you would cut, what you would fake and what you would protect, in that order, and give the reason for each.",
+   "shortcut": "Give the role a concern, not just a title: \"who has to keep this running at night\" beats \"expert\".",
+   "studio": "Ask for two opposing roles on big decisions, then make a third answer weigh them.",
+   "pitfall": "A role changes focus and tone. It doesn't add facts, so still check the claims."
+  },
+  {
+   "term": "Long context order",
+   "meaning": "Placing long documents so the model uses them well.",
+   "words": [
+    "documents first",
+    "question last",
+    "quotes",
+    "source labels",
+    "relevance"
+   ],
+   "prompt": "<documents>\n<document><source>[design_doc.md]</source>[paste it here]</document>\n<document><source>[playtest_notes.txt]</source>[paste it here]</document>\n</documents>\n\nFirst pull out the exact lines that matter to this question, with their source. Then answer using only those lines: [Which three problems do players hit before the second level?] If the documents don't say, tell me so.",
+   "shortcut": "Paste the long material first and ask the question at the very end.",
+   "studio": "Trim documents to the relevant parts before sending, and label each with its source and date.",
+   "pitfall": "Pasting everything you have buries the one paragraph that matters."
+  },
+  {
+   "term": "Plan first",
+   "meaning": "Getting the approach agreed before any work is done.",
+   "words": [
+    "plan",
+    "assumptions",
+    "risks",
+    "order of work",
+    "checkpoint"
+   ],
+   "prompt": "Don't write code yet. Read [the inventory system] and give me a plan to [add item stacking and splitting] in {G}. List the files you would change, the order, the risks, and any decision you need from me. Stop there and wait for my answer.",
+   "shortcut": "Fixing a plan takes one sentence. Fixing 600 lines takes an afternoon.",
+   "studio": "Save the agreed plan as a file, and have each step tick itself off with proof that it works.",
+   "pitfall": "Skip it for small jobs. A plan for a one-line fix is just delay."
+  },
+  {
+   "term": "Interview me",
+   "meaning": "Letting the model ask questions before it answers.",
+   "words": [
+    "clarifying questions",
+    "requirements",
+    "unknowns",
+    "priorities"
+   ],
+   "prompt": "I want to build [a cosy fishing game], but the idea is still vague. Interview me before you suggest anything. Ask up to [8] questions, one at a time, starting with the one that would change the design most. Then write a one-page brief from my answers and mark anything you had to assume.",
+   "shortcut": "Use this when you catch yourself typing \"you know what I mean\".",
+   "studio": "Turn the answers into a brief everyone signs off, then start a fresh chat from that brief.",
+   "pitfall": "Without a limit on questions it can go on forever."
+  },
+  {
+   "term": "Acceptance checks",
+   "meaning": "Stating how the result will be judged.",
+   "words": [
+    "pass or fail",
+    "test case",
+    "measurable",
+    "edge cases",
+    "evidence"
+   ],
+   "prompt": "Build [a grapple hook] in {E}. It passes when all of these are true: [it attaches within 20 m, never pulls the player through walls, can be cancelled at any time, and holds {F} on {P}]. After building it, go through the list one line at a time and show me the evidence for each. If one fails, say so plainly.",
+   "shortcut": "Write the checks first. If you can't, you don't know what you want yet.",
+   "studio": "Turn the checks into automated tests, and keep them out of reach so they can't be edited to pass.",
+   "pitfall": "Vague checks such as \"feels good\" can't fail, so they prove nothing."
+  },
+  {
+   "term": "Prompt chaining",
+   "meaning": "Splitting a large job into steps you can inspect.",
+   "words": [
+    "steps",
+    "intermediate output",
+    "hand-off",
+    "gate",
+    "decomposition"
+   ],
+   "prompt": "We will make [a boss fight] in separate steps, and I will approve each one. Step 1: the theme and three attacks. Step 2: timings and tells for each attack. Step 3: the state machine in {G}. Step 4: a test list. Do step 1 only, and end with what step 2 will need from it.",
+   "shortcut": "Cut the chain where you would naturally want to look at the work.",
+   "studio": "Check each step's output automatically before the next one starts, and store it so you can restart midway.",
+   "pitfall": "Modern models handle many steps in one go. Only split where you need to look or decide."
+  },
+  {
+   "term": "Fresh-eyes review",
+   "meaning": "Having the work checked separately from the person or chat that made it.",
+   "words": [
+    "critique",
+    "severity",
+    "evidence",
+    "second opinion",
+    "rubric"
+   ],
+   "prompt": "Review the work below as if someone else wrote it and you have to maintain it. Look for [things that will break in real use]. For each problem give its severity, where it is, how to trigger it and the smallest fix. Report uncertain ones too, marked as uncertain. If a part is fine, don't invent a problem.\n\n[paste the work here]",
+   "shortcut": "Do the review in a new chat. The one that wrote it tends to defend it.",
+   "studio": "Separate finding from judging: one pass lists every problem, a second one confirms or rejects each.",
+   "pitfall": "Asking \"is this good?\" invites a yes. Ask what would make it fail."
+  },
+  {
+   "term": "Scope guard",
+   "meaning": "Keeping changes to what you asked for.",
+   "words": [
+    "minimal change",
+    "no refactor",
+    "untouched files",
+    "simplest solution"
+   ],
+   "prompt": "Fix [the double-jump bug] in {G}. Change only what the fix needs. Don't rename, reformat or tidy anything nearby, and don't add options for the future. If you notice other problems, list them at the end without touching them.",
+   "shortcut": "Ask to see only the changed lines. Extra edits have nowhere to hide.",
+   "studio": "Set a size limit per change, and send unrelated finds to a separate list.",
+   "pitfall": "Too strict a guard can block the real fix when the cause is somewhere else. Leave room to say so."
+  },
+  {
+   "term": "Root cause first",
+   "meaning": "Making the model explain a problem before it fixes it.",
+   "words": [
+    "hypothesis",
+    "evidence",
+    "reproduction",
+    "symptom",
+    "falsify"
+   ],
+   "prompt": "[Enemies sometimes fall through the floor after a level loads.] Don't fix it yet. Give me the three most likely causes in {E}, what evidence would confirm or rule out each one, and the quickest test to run first. I'll run it and tell you the result.",
+   "shortcut": "Say what you already tried. It stops the first five obvious answers.",
+   "studio": "Require a failing test that shows the cause, then the fix, then the same test passing.",
+   "pitfall": "A fix that only adds a delay or a null check usually hides the cause."
+  },
+  {
+   "term": "Compare options",
+   "meaning": "Getting a choice instead of a single guess.",
+   "words": [
+    "trade-offs",
+    "criteria",
+    "recommendation",
+    "reversible",
+    "cost"
+   ],
+   "prompt": "Give me [three] genuinely different ways to [store level data] in {E}. Compare them on [load time, ease of editing and risk]. Recommend one for [a team of two with six months left], and say what would change your mind.",
+   "shortcut": "Always ask for a recommendation. A list with no pick just hands the work back to you.",
+   "studio": "Write down the decision, the reason and the rejected options, so nobody argues it again next year.",
+   "pitfall": "Asking for ten options gets you three real ones and seven fillers."
+  },
+  {
+   "term": "Grounded answer",
+   "meaning": "Tying claims to a source instead of memory.",
+   "words": [
+    "citation",
+    "quote",
+    "version",
+    "uncertainty",
+    "verify"
+   ],
+   "prompt": "Answer this for {E}: [What is the recommended way to draw thousands of trees?] Use the current official documentation, name the page and version for each claim, and separate what the docs say from your own experience-style advice. If you can't check something, mark it as unverified.",
+   "shortcut": "Paste the documentation page yourself. It beats hoping the model remembers this year's version.",
+   "studio": "Require a source for every number that ends up in a decision, and spot-check them.",
+   "pitfall": "A confident tone is not evidence. Function names can be invented."
+  },
+  {
+   "term": "Structured output",
+   "meaning": "Getting data your code can read directly.",
+   "words": [
+    "JSON schema",
+    "enum",
+    "required fields",
+    "validation",
+    "retry"
+   ],
+   "prompt": "Return [the loot table below] as JSON only, matching this shape: [name as text, weight as a whole number above 0, tier as one of common, rare or epic]. Use null when a value is unknown and never invent one. Then list, outside the JSON, any row you weren't sure about.\n\n[paste the table here]",
+   "shortcut": "Give one filled-in example of the shape. It settles most format arguments.",
+   "studio": "Use the provider's schema feature, validate every reply, and retry once with the exact error.",
+   "pitfall": "Valid JSON can still hold wrong values. Check the meaning too."
+  },
+  {
+   "term": "Prompt tests",
+   "meaning": "Measuring whether a prompt change is really better.",
+   "words": [
+    "evaluation set",
+    "baseline",
+    "grading rubric",
+    "regression",
+    "sample size"
+   ],
+   "prompt": "Help me test this prompt: [paste your prompt]. Build [20] test inputs including awkward and hostile ones, say what a good answer must contain for each, and write a pass or fail rubric. Then tell me which part of the prompt you expect to fail first.",
+   "shortcut": "Save every bad answer you get. That pile is your best test set.",
+   "studio": "Run the set on every prompt or model change, and compare against the last version before release.",
+   "pitfall": "Judging by one lucky answer. Results vary, so run each case several times."
+  },
+  {
+   "term": "Prompt injection defence",
+   "meaning": "Stopping text from outside from giving your AI orders.",
+   "words": [
+    "untrusted input",
+    "least privilege",
+    "confirmation",
+    "separation",
+    "tool limits"
+   ],
+   "prompt": "Review [my support bot, which reads customer emails and can issue refunds] for prompt injection. List the ways text inside an email could make it act, what the worst result would be, and how to limit that with permissions, confirmation steps and separate handling of untrusted text. Rank the fixes by how much harm they prevent.",
+   "shortcut": "Assume the trick will work one day. Then ask what the bot is able to break.",
+   "studio": "Give tools the smallest permission possible, need a human yes for anything costly, and log every action.",
+   "pitfall": "Telling the model to ignore bad instructions helps, but it isn't a security boundary."
+  },
+  {
+   "term": "Hand-off summary",
+   "meaning": "Moving work to a new chat without losing the thread.",
+   "words": [
+    "state",
+    "decisions",
+    "next step",
+    "open questions",
+    "constraints"
+   ],
+   "prompt": "Write a hand-off note so a new chat can continue [our work on the save system] with no other context. Include the goal, decisions and their reasons, what is done and tested, what is not, files involved, things we tried that failed, and the exact next step. Keep it under [one page].",
+   "shortcut": "Start fresh when a chat goes in circles. A clean page and a good note beat message 200.",
+   "studio": "Keep the note in a file beside the code and update it at the end of each session.",
+   "pitfall": "Leaving out what failed means the new chat tries it again."
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "name": "Randomness and placement",
+ "color": "#83d6a4",
+ "note": "Making things look natural instead of clumped, gridded or repetitive.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Poisson distribution",
+   "meaning": "The chance of getting k events in a period when you know the average rate.",
+   "words": [
+    "lambda",
+    "rate",
+    "independent events",
+    "exponential gaps",
+    "variance equals mean"
+   ],
+   "prompt": "Use a Poisson distribution to spawn [meteor strikes] averaging [4] per minute in {E}. Write {G} code that draws the wait times with -ln(1 - u)/λ so a random u of 0 never breaks it, uses a seeded generator, and includes a test showing that the mean and variance both come out near λ.",
+   "shortcut": "For a designer-friendly version, cap the longest gap so nobody waits forever for a spawn.",
+   "studio": "Log real arrival times in playtests and compare the average and spread with the plan.",
+   "pitfall": "A uniform timer with a bit of jitter is not Poisson, and players can learn its rhythm.",
+   "see": [
+    "Poisson-disk sampling",
+    "Seeded random"
+   ]
+  },
+  {
+   "term": "Poisson-disk sampling",
+   "meaning": "Random points that never sit closer than a set distance.",
+   "words": [
+    "minimum radius",
+    "Bridson",
+    "blue noise",
+    "background grid",
+    "variable density"
+   ],
+   "prompt": "Write Bridson's Poisson-disk sampling in {G} for placing [trees] in {E}. Use a [3 m] minimum radius, 30 attempts and a background grid. Add variable radius from a density map, a seed, and a debug view of points and radii.",
+   "shortcut": "Need it cheap at runtime? Precompute one tile that wraps, then rotate and offset it.",
+   "studio": "Use variable radius from a density map and generate per chunk with a border that includes neighbours.",
+   "pitfall": "Generating chunks separately without checking borders puts trees on top of each other at the seams.",
+   "lab": "proc:points"
+  },
+  {
+   "term": "Blue noise",
+   "meaning": "Randomness with no clumps and no low-frequency blotches.",
+   "words": [
+    "dithering",
+    "void-and-cluster",
+    "temporal offset",
+    "high frequency"
+   ],
+   "prompt": "Show me how to use a tiling blue noise texture in {S} to jitter [ray-marched fog]. Offset it each frame with the golden ratio, and compare the result with white noise and interleaved gradient noise.",
+   "shortcut": "One 64 px texture, offset each frame, fixes banding in fog, shadows and gradients.",
+   "studio": "Use spatiotemporal blue noise where a temporal filter follows, so errors cancel over time.",
+   "pitfall": "Resizing or compressing the texture destroys the pattern."
+  },
+  {
+   "term": "Perlin and simplex noise",
+   "meaning": "Smooth random values that change gradually over space.",
+   "words": [
+    "gradient noise",
+    "frequency",
+    "amplitude",
+    "octaves",
+    "tileable"
+   ],
+   "prompt": "Write 2D and 3D simplex noise in {S} with outputs in -1 to 1. Show it used for [terrain height, wood grain and camera shake], and give the frequency and amplitude I should start with for each.",
+   "shortcut": "Rotate and offset every layer. It hides the grid lines people spot in raw Perlin.",
+   "studio": "Bake noise to textures when it doesn't have to be infinite. A lookup is far cheaper.",
+   "pitfall": "Perlin noise is zero at whole-number coordinates, so sampling exactly there looks broken.",
+   "lab": "proc:terrain"
+  },
+  {
+   "term": "Worley noise",
+   "meaning": "Cell patterns based on distance to scattered points.",
+   "words": [
+    "cellular",
+    "F1",
+    "F2-F1",
+    "Voronoi",
+    "caustics"
+   ],
+   "prompt": "Write Worley noise in {S} that returns F1, F2 and the cell ID. Use it to make [cracked mud, scales and water caustics], explaining which output drives each look.",
+   "shortcut": "F2 minus F1 gives ready-made cracks and cell borders.",
+   "studio": "Search only the cells that can matter, and bake a tiling 3D version for clouds.",
+   "pitfall": "Checking too few neighbour cells leaves straight-line seams."
+  },
+  {
+   "term": "Domain warping",
+   "meaning": "Feeding noise into the coordinates of more noise.",
+   "words": [
+    "fbm of fbm",
+    "swirls",
+    "marble",
+    "offset strength"
+   ],
+   "prompt": "Create a domain-warped pattern in {S} for [alien marble]. Warp fBm with fBm twice, colour it from the intermediate values, and animate it slowly without visible looping.",
+   "shortcut": "Warp with a low-frequency copy of the same noise. Two extra lines turn blobs into marble.",
+   "studio": "Keep warp strength in world units so scale changes don't alter the look.",
+   "pitfall": "Warping too hard folds space and causes aliasing."
+  },
+  {
+   "term": "Seeded random",
+   "meaning": "The same seed always gives the same result.",
+   "words": [
+    "PRNG",
+    "determinism",
+    "PCG",
+    "hash",
+    "streams"
+   ],
+   "prompt": "Design deterministic randomness for [a roguelike] in {G}. Use separate seeded streams for map, loot and combat so one doesn't shift another, include a hash for per-tile values and a test that replays a seed.",
+   "shortcut": "Show the seed on the pause and crash screens. Every bug report becomes reproducible.",
+   "studio": "Give each system its own stream, and hash position for tiles instead of drawing in order.",
+   "pitfall": "One extra random call in the wrong place changes the entire world."
+  },
+  {
+   "term": "Weighted random and pity",
+   "meaning": "Choosing items by weight, with protection from bad luck.",
+   "words": [
+    "loot table",
+    "alias method",
+    "bad-luck protection",
+    "expected value"
+   ],
+   "prompt": "Build a loot table in {G} with rarity weights [common 70, rare 25, epic 5] and a pity rule after [20] misses. Include a simulation of 100,000 drops that prints the real rates and the worst streak.",
+   "shortcut": "Shuffle a bag of outcomes instead of rolling. It feels fair with no maths to explain.",
+   "studio": "Simulate hundreds of thousands of drops in a build step, and publish odds where the law requires it.",
+   "pitfall": "Changing weights without checking the total quietly changes every other item's odds."
+  },
+  {
+   "term": "Normal (Gaussian) distribution",
+   "meaning": "Values that gather around an average.",
+   "words": [
+    "mean",
+    "standard deviation",
+    "Box-Muller",
+    "clamp",
+    "bell curve"
+   ],
+   "prompt": "Use a normal distribution for [enemy heights and weapon spread] in {G}. Implement Box-Muller, re-roll values beyond 3 standard deviations instead of clamping them, and explain why uniform random looks wrong here and why clamping piles values up at the limits.",
+   "shortcut": "Averaging three uniform rolls looks close enough to a bell curve for most games.",
+   "studio": "Re-roll values outside the limit instead of clamping, so nothing piles up at the edges.",
+   "pitfall": "Using it for damage without limits gives rare absurd hits."
+  },
+  {
+   "term": "Foliage scattering",
+   "meaning": "Placing thousands of plants by rules.",
+   "words": [
+    "slope mask",
+    "altitude",
+    "exclusion zones",
+    "clustering",
+    "GPU instancing"
+   ],
+   "prompt": "Create a foliage scattering system in {E} for [a pine forest]. Combine Poisson-disk spacing with slope, height and path masks, cluster small plants around trees, vary scale and rotation, and draw it with GPU instancing.",
+   "shortcut": "Rotate, scale and tint each plant slightly. Three models then look like thirty.",
+   "studio": "Generate placement offline from rules, store it per cell, and let artists add local overrides.",
+   "pitfall": "Scattering on the CPU at runtime causes hitches as the player moves.",
+   "native": {
+    "U": "PCG framework, or Procedural Foliage",
+    "Y": "Terrain details and trees, with GPU Resident Drawer",
+    "G": "MultiMeshInstance3D, split by area because it culls all or nothing",
+    "T": "InstancedMesh, or BatchedMesh for mixed plants"
+   }
+  },
+  {
+   "term": "Low-discrepancy sequence",
+   "meaning": "Points that cover space more evenly than random ones.",
+   "words": [
+    "Halton",
+    "Sobol",
+    "R2",
+    "golden ratio",
+    "sample count"
+   ],
+   "prompt": "Explain when to use Halton, Sobol or R2 sequences instead of random samples. Implement R2 in {S} for [soft shadow sampling] and show how error falls as samples rise.",
+   "shortcut": "Reach for R2 first. It is two multiplications and a fraction.",
+   "studio": "Scramble the sequence per pixel with blue noise to turn patterns into fine grain.",
+   "pitfall": "Some sequences show stripes at low sample counts or in high dimensions."
+  }
+ ]
+}

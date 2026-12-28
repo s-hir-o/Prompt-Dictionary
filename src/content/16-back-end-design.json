@@ -1,0 +1,422 @@
+{
+ "name": "Back-end design",
+ "color": "#b9c4e8",
+ "note": "APIs, security, reliability and shipping.",
+ "kind": "app",
+ "items": [
+  {
+   "term": "REST API design",
+   "meaning": "Predictable URLs and methods for working with resources.",
+   "words": [
+    "resource",
+    "status codes",
+    "pagination",
+    "versioning",
+    "OpenAPI"
+   ],
+   "prompt": "Design a REST API for [a library booking system] in {A}. List endpoints with methods, request and response examples, status codes, pagination and a consistent error format. Then write the OpenAPI spec for the two most important endpoints.",
+   "shortcut": "Write example requests and responses before any code. Awkward names show up early.",
+   "studio": "Use one error format such as RFC 9457 problem details, and test changes against the contract.",
+   "pitfall": "Returning 200 with an error inside breaks every client's error handling."
+  },
+  {
+   "term": "GraphQL",
+   "meaning": "One endpoint where the client asks for the exact fields it needs.",
+   "words": [
+    "schema",
+    "resolver",
+    "dataloader",
+    "depth limit",
+    "federation"
+   ],
+   "prompt": "Decide whether GraphQL or REST suits [a mobile app with many nested screens]. If GraphQL wins, write the schema, batch resolvers to avoid N+1, and limit query depth and cost.",
+   "shortcut": "Only allow saved queries in production. It removes most abuse at once.",
+   "studio": "Batch every resolver, limit cost and depth, and track usage per field before removing it.",
+   "pitfall": "Without batching, one innocent query can trigger thousands of database calls."
+  },
+  {
+   "term": "Authentication",
+   "meaning": "Proving who someone is.",
+   "words": [
+    "session cookie",
+    "JWT",
+    "OAuth",
+    "Argon2id",
+    "passkeys",
+    "refresh rotation"
+   ],
+   "prompt": "Implement sign-in for [a web app and a mobile app] in {A}. Compare sessions with tokens and choose, hash passwords with Argon2id, rotate refresh tokens, limit attempts and list the attacks each measure stops. Use a proven library where one exists.",
+   "shortcut": "For a normal website, a secure session cookie is simpler and safer than tokens in the browser.",
+   "studio": "Offer passkeys, tune Argon2id to your servers, and let people see and end their sessions.",
+   "pitfall": "Keeping tokens in local storage hands them to any injected script."
+  },
+  {
+   "term": "Authorisation",
+   "meaning": "Deciding what a signed-in person may do.",
+   "words": [
+    "RBAC",
+    "ABAC",
+    "policy",
+    "ownership check",
+    "deny by default"
+   ],
+   "prompt": "Design authorisation for [a school app with students, teachers, parents and admins] in {A}. Give a permission table, enforce it in one place, deny by default and write tests that try to reach another person's data.",
+   "shortcut": "Put the owner check inside the query itself: where id and owner both match.",
+   "studio": "Keep policy in one module with tests per role, and log every refusal.",
+   "pitfall": "Hiding a button is not security. The server must check."
+  },
+  {
+   "term": "Input validation",
+   "meaning": "Checking data at the edge before trusting it.",
+   "words": [
+    "schema validation",
+    "allow list",
+    "injection",
+    "normalise",
+    "limits"
+   ],
+   "prompt": "Add validation to [a user profile endpoint] in {A} using a schema. Cover types, lengths, unknown fields, file limits and injection risks. Return field-level errors that a front end can show directly.",
+   "shortcut": "Reject unknown fields. It stops people setting isAdmin on themselves.",
+   "studio": "Validate at the edge, then use typed values inside so nothing is checked twice.",
+   "pitfall": "Validation doesn't replace safe output. Still escape and use parameterised queries."
+  },
+  {
+   "term": "Caching",
+   "meaning": "Keeping a copy of an expensive result close by.",
+   "words": [
+    "TTL",
+    "invalidation",
+    "cache-aside",
+    "stampede",
+    "stale-while-revalidate"
+   ],
+   "prompt": "Add caching to [a product catalogue API] in {A}. Decide what to cache, where, and for how long, name the keys, handle invalidation after an update and prevent a stampede when a popular key expires.",
+   "shortcut": "Add a little random time to every expiry so keys don't all die together.",
+   "studio": "Watch the hit rate and what happens when the cache is empty. Test a cold start.",
+   "pitfall": "Caching a personal response under a shared key shows one user's data to another."
+  },
+  {
+   "term": "Message queue",
+   "meaning": "Handing slow work to a background worker.",
+   "words": [
+    "producer",
+    "consumer",
+    "retry",
+    "dead letter",
+    "at-least-once"
+   ],
+   "prompt": "Move [video processing] out of the request and into a queue in {A}. Choose a queue, define the message, handle retries with backoff and a dead-letter queue, make the worker idempotent and show progress to the user.",
+   "shortcut": "Send an ID, not the whole object. The worker then reads fresh data.",
+   "studio": "Alert on the age of the oldest message, not only on queue length.",
+   "pitfall": "Most queues can deliver twice, so handlers must cope."
+  },
+  {
+   "term": "Idempotency",
+   "meaning": "Doing the same request twice has the same effect as once.",
+   "words": [
+    "idempotency key",
+    "retry safety",
+    "deduplication",
+    "unique constraint"
+   ],
+   "prompt": "Make [the create payment endpoint] idempotent in {A} with {D}. Store the key and response, handle two identical requests arriving together, set an expiry and write a test that sends the request five times at once.",
+   "shortcut": "Let a unique constraint do the work. It wins races your code can't see.",
+   "studio": "Store the response with the key and return the same answer on a repeat.",
+   "pitfall": "Reusing one key for a different request body should be an error, not a success."
+  },
+  {
+   "term": "Event-driven and outbox",
+   "meaning": "Services react to events, saved in the same transaction as the data.",
+   "words": [
+    "outbox pattern",
+    "eventual consistency",
+    "event schema",
+    "ordering"
+   ],
+   "prompt": "Implement the outbox pattern in {A} and {D} for [order placed] events. Write the table, the transaction, the publisher and a consumer that ignores duplicates. Explain what users may see while the system catches up.",
+   "shortcut": "A small table and a polling worker are enough. You may never need a streaming platform.",
+   "studio": "Version event schemas, publish in order per entity, and monitor the lag.",
+   "pitfall": "Saving to the database and then publishing separately will lose events one day."
+  },
+  {
+   "term": "Retry and circuit breaker",
+   "meaning": "Surviving failures in the services you depend on.",
+   "words": [
+    "timeout",
+    "exponential backoff",
+    "jitter",
+    "half-open",
+    "fallback"
+   ],
+   "prompt": "Wrap calls to [a flaky shipping API] in {A} with a timeout, retries with exponential backoff and jitter, and a circuit breaker. Say which errors must never be retried and what the user sees when the breaker is open.",
+   "shortcut": "Always set a timeout. Many clients wait forever by default.",
+   "studio": "Limit retries to a small share of traffic so they can't bring down a weak service.",
+   "pitfall": "Retrying at several layers multiplies. Three layers of three tries is 27 calls."
+  },
+  {
+   "term": "Rate limiting",
+   "meaning": "Capping how often a client can call you.",
+   "words": [
+    "token bucket",
+    "sliding window",
+    "429",
+    "Retry-After",
+    "per-user key"
+   ],
+   "prompt": "Add rate limiting to my {A} API: [100] requests a minute per user and [10] a minute for login. Compare token bucket and sliding window, make it work across several servers and return helpful 429 responses.",
+   "shortcut": "Limit login by account and by address together. Either alone is easy to get around.",
+   "studio": "Enforce it at the gateway, and return limits and reset time in headers.",
+   "pitfall": "Counting in each server's memory multiplies the limit by the number of servers."
+  },
+  {
+   "term": "Real-time updates",
+   "meaning": "Pushing changes to the client as they happen.",
+   "words": [
+    "WebSocket",
+    "SSE",
+    "presence",
+    "reconnect",
+    "backpressure"
+   ],
+   "prompt": "Add live updates to [a shared kanban board] in {A}. Choose between polling, server-sent events and WebSockets, handle reconnects and missed messages, scale past one server and resolve two people moving the same card.",
+   "shortcut": "Server-sent events cover most \"live\" features with far less work than sockets.",
+   "studio": "Give every event a number so clients can ask for what they missed.",
+   "pitfall": "Everyone reconnecting at once after a deploy can take you down. Add jitter."
+  },
+  {
+   "term": "Observability",
+   "meaning": "Being able to see why a system misbehaves.",
+   "words": [
+    "structured logs",
+    "metrics",
+    "traces",
+    "correlation ID",
+    "SLO"
+   ],
+   "prompt": "Add observability to [a checkout service] in {A}. Define the logs, metrics and traces to keep, pass a correlation ID through every call, set one service-level objective and write two alerts that would be worth waking someone for.",
+   "shortcut": "Log one rich line per request instead of twenty small ones.",
+   "studio": "Alert on what users feel, such as errors and slowness, and link every alert to a runbook.",
+   "pitfall": "Labels with user IDs in metrics can explode the bill."
+  },
+  {
+   "term": "Architecture choice",
+   "meaning": "Picking how to split the system.",
+   "words": [
+    "modular monolith",
+    "microservices",
+    "bounded context",
+    "coupling"
+   ],
+   "prompt": "Recommend an architecture for [a startup with 4 developers building a marketplace]. Compare a modular monolith with microservices for this team, draw the module boundaries in text and name the signs that it is time to split one out.",
+   "shortcut": "If two services always deploy together, they are one service.",
+   "studio": "Enforce module boundaries in the build so splitting later is possible.",
+   "pitfall": "Splitting early turns function calls into network failures."
+  },
+  {
+   "term": "Testing strategy",
+   "meaning": "Choosing which tests give the most confidence for the effort.",
+   "words": [
+    "unit",
+    "integration",
+    "contract",
+    "end-to-end",
+    "fixtures"
+   ],
+   "prompt": "Write a testing plan for [a subscription billing service] in {A}. Say what to cover with unit, integration and end-to-end tests, list the ten riskiest cases, and write the first three tests in full.",
+   "shortcut": "Every bug you fix gets a test first. The suite grows exactly where it hurts.",
+   "studio": "Run against a real database in a container, and quarantine flaky tests the same day.",
+   "pitfall": "Mocking everything tests your mocks."
+  },
+  {
+   "term": "CI/CD and containers",
+   "meaning": "Building, checking and releasing the same way every time.",
+   "words": [
+    "Dockerfile",
+    "multi-stage",
+    "pipeline",
+    "rollback",
+    "secrets"
+   ],
+   "prompt": "Create a multi-stage Dockerfile and a [GitHub Actions] pipeline for {A}. Run lint, tests and a security scan, build a small non-root image, deploy with a health check, and roll back automatically if it fails. Keep secrets out of the image.",
+   "shortcut": "Copy the dependency list before the source. Rebuilds drop from minutes to seconds.",
+   "studio": "Build once, promote the same image through every stage, and pin versions by digest.",
+   "pitfall": "A rollback that ignores database changes isn't a rollback."
+  },
+  {
+   "term": "Code review and debugging",
+   "meaning": "Asking for a focused second opinion.",
+   "words": [
+    "root cause",
+    "minimal reproduction",
+    "severity",
+    "hypothesis"
+   ],
+   "prompt": "Act as a senior reviewer for the {A} code I paste. Look for [bugs, security holes and race conditions] first and style last. Give each finding a severity, the line, a failing example and a fix. If something depends on code you can't see, ask.",
+   "shortcut": "Explain the bug in one sentence before you ask. Half the time you'll find it.",
+   "studio": "Ask for a failing test that proves the cause before accepting any fix.",
+   "pitfall": "A fix for a symptom you can't explain will come back."
+  },
+  {
+   "term": "Web attack basics",
+   "meaning": "The common ways sites get broken, and the usual defence.",
+   "words": [
+    "XSS",
+    "CSRF",
+    "SSRF",
+    "injection",
+    "access control",
+    "CSP"
+   ],
+   "prompt": "Review [a comments feature with image links] in {A} for script injection, cross-site requests, server-side request tricks, SQL injection and missing access checks. For each say whether it applies here, show the safe code, and add one test that would catch it.",
+   "shortcut": "Try changing the ID in the address bar. Broken access control is still the most common hole.",
+   "studio": "Set safe defaults in the framework once, add a content security policy, and test them in the build.",
+   "pitfall": "Cleaning input in one place doesn't protect every place it is shown.",
+   "see": [
+    "Authorisation",
+    "Input validation"
+   ]
+  },
+  {
+   "term": "Secrets management",
+   "meaning": "Keeping keys and passwords out of code.",
+   "words": [
+    "vault",
+    "rotation",
+    "environment",
+    "least privilege",
+    "scanning"
+   ],
+   "prompt": "Set up secret handling for my {A} app across [laptops, the build system and production]. Cover where they live, who can read them, how to change them without downtime, how to find leaks in old commits, and what to do in the first hour after a leak.",
+   "shortcut": "Leaked a key? Replace it first, then clean up. Deleting the commit isn't enough.",
+   "studio": "Use short-lived credentials given to the machine, so there is nothing to steal.",
+   "pitfall": "Secrets printed in logs or error reports are as public as the log is."
+  },
+  {
+   "term": "Webhooks",
+   "meaning": "Telling other systems when something happens.",
+   "words": [
+    "signature",
+    "retry",
+    "replay",
+    "ordering",
+    "idempotent receiver"
+   ],
+   "prompt": "Design webhooks for [a payments product] in {A}, both sending and receiving. Cover signing, a time check against replays, retries with growing gaps, out-of-order events, and a page where customers can see and resend failures.",
+   "shortcut": "When receiving, save it and reply at once. Do the work afterwards.",
+   "studio": "Send a small event with an ID and let receivers fetch the latest state.",
+   "pitfall": "Checking the signature on parsed JSON fails. Use the raw body."
+  },
+  {
+   "term": "File uploads",
+   "meaning": "Accepting files safely.",
+   "words": [
+    "signed URL",
+    "size limit",
+    "type check",
+    "malware scan",
+    "multipart"
+   ],
+   "prompt": "Add uploads for [profile photos and 2 GB videos] in {A}. Send files straight to storage with signed links, check size and real type, process in the background, continue after a lost connection, and clean up unfinished ones.",
+   "shortcut": "Keep files away from your app server. Signed links save memory and money.",
+   "studio": "Re-encode images, serve uploads from a separate domain, and scan before sharing.",
+   "pitfall": "The file name and type sent by the browser can both be faked."
+  },
+  {
+   "term": "Feature flags",
+   "meaning": "Turning features on without a new release.",
+   "words": [
+    "gradual rollout",
+    "kill switch",
+    "targeting",
+    "clean-up",
+    "experiment"
+   ],
+   "prompt": "Add feature flags to my {A} app for [a new checkout]. Roll out to staff, then [5%], then everyone, keep each person on one version, choose a safe default if the flag service fails, and plan how old flags get removed.",
+   "shortcut": "Every risky feature gets an off switch before launch day.",
+   "studio": "Give each flag an owner and an end date, and fail the build when it is overdue.",
+   "pitfall": "Old flags pile up into combinations nobody has tested."
+  },
+  {
+   "term": "Scheduled jobs",
+   "meaning": "Work that runs by the clock.",
+   "words": [
+    "cron",
+    "lock",
+    "overlap",
+    "missed run",
+    "time zone",
+    "idempotent"
+   ],
+   "prompt": "Run [a nightly billing job] in {A} so that it never runs twice, survives a restart, catches up after downtime and handles daylight saving. Include a lock in {D}, progress saving and an alert if it doesn't finish.",
+   "shortcut": "Alert when a job hasn't succeeded, not only when it fails. Silence is the usual failure.",
+   "studio": "Split it into small queued tasks so one bad customer doesn't stop the rest.",
+   "pitfall": "Starting everything at midnight creates your own traffic spike."
+  },
+  {
+   "term": "Saga",
+   "meaning": "Undoing steps when a process spans several services.",
+   "words": [
+    "compensation",
+    "orchestration",
+    "choreography",
+    "timeout",
+    "state machine"
+   ],
+   "prompt": "Design a saga for [booking a flight, hotel and car together] in {A}. List each step, how to undo it, what happens if undoing fails, and how to resume after a crash. Compare one coordinator with services reacting to events.",
+   "shortcut": "Do the step you can't undo last.",
+   "studio": "Store the process as a state machine you can look at, retry and repair by hand.",
+   "pitfall": "Undo isn't a time machine. Emails have been sent and people have seen things."
+  },
+  {
+   "term": "Graceful shutdown",
+   "meaning": "Stopping without dropping work.",
+   "words": [
+    "SIGTERM",
+    "drain",
+    "readiness",
+    "in-flight",
+    "timeout"
+   ],
+   "prompt": "Make my {A} service shut down cleanly during a deploy. Stop taking new requests, finish current ones within [25 seconds], close database connections, hand unfinished jobs back to the queue, and write a test that deploys under load.",
+   "shortcut": "Fail the readiness check first, wait a few seconds, then stop.",
+   "studio": "Match the timeouts of the load balancer, the app and the platform, longest on the outside.",
+   "pitfall": "Without this, each deploy gives a few people an error that nobody reports."
+  },
+  {
+   "term": "Dependency safety",
+   "meaning": "Trusting other people's code carefully.",
+   "words": [
+    "supply chain",
+    "lock file",
+    "audit",
+    "pinning",
+    "SBOM",
+    "install script"
+   ],
+   "prompt": "Review the dependencies of my {A} project, [a small online shop]. Find packages that are unused, abandoned or risky, set rules for adding new ones, pin versions, limit install scripts, and plan safe weekly updates.",
+   "shortcut": "Wait a few days before taking a brand-new version. Bad releases are usually caught quickly.",
+   "studio": "Build only from the lock file, through a private registry, and keep a list of what shipped.",
+   "pitfall": "A tiny helper package can bring in a hundred others."
+  },
+  {
+   "term": "Retrieval for AI answers",
+   "meaning": "Giving a model the right documents before it answers.",
+   "words": [
+    "RAG",
+    "chunking",
+    "embedding",
+    "re-ranking",
+    "citation",
+    "permission"
+   ],
+   "prompt": "Build question answering over [our support articles] in {A} with {D}. Cover splitting, keyword and vector search together, re-ranking, answering only from what was found with links, respecting who may see what, and a test set of [50] questions.",
+   "shortcut": "Read the retrieved text yourself. When answers are bad, the search is usually to blame.",
+   "studio": "Measure finding and answering separately, and rebuild the index when articles change.",
+   "pitfall": "Without permission checks in the search, the bot will quote private pages.",
+   "see": [
+    "Prompt tests",
+    "Full-text and vector search"
+   ]
+  }
+ ]
+}

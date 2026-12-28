@@ -1,0 +1,345 @@
+{
+ "name": "Gameplay and engine",
+ "color": "#e8c65a",
+ "note": "Game systems, AI, networking, animation and performance.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Game loop and fixed timestep",
+   "meaning": "Running the simulation at a steady rate whatever the frame rate.",
+   "words": [
+    "accumulator",
+    "delta time",
+    "interpolation",
+    "determinism"
+   ],
+   "prompt": "Explain and write a fixed-timestep loop in {G} with an accumulator, a cap on catch-up steps and render interpolation. Show what goes wrong for [a jumping character] at 30 and 144 fps without it.",
+   "shortcut": "Cap catch-up at a few steps. Without it, one slow frame snowballs into a freeze.",
+   "studio": "Simulate at a fixed rate, interpolate for display, and record inputs so any run can be replayed.",
+   "pitfall": "Reading a button press inside the fixed step can miss it or count it twice.",
+   "see": [
+    "Render interpolation"
+   ]
+  },
+  {
+   "term": "Character controller",
+   "meaning": "Code that turns input into movement that feels right.",
+   "words": [
+    "coyote time",
+    "jump buffer",
+    "acceleration curve",
+    "slope limit",
+    "step offset"
+   ],
+   "prompt": "Write a [third-person] character controller for {E} in {G}. Include acceleration, coyote time, jump buffering, variable jump height and slope handling. Expose tuning values with defaults, and explain how each one changes the feel.",
+   "shortcut": "Give 0.1 seconds of coyote time and jump buffering. Players call it tight controls.",
+   "studio": "Put every tuning value in data and record input, so feel can be compared between versions.",
+   "pitfall": "Using full rigid-body physics for the player makes slopes and stairs unpredictable."
+  },
+  {
+   "term": "Finite state machine",
+   "meaning": "An object is in one state at a time with clear rules for switching.",
+   "words": [
+    "states",
+    "transitions",
+    "enter and exit",
+    "guard",
+    "hierarchical"
+   ],
+   "prompt": "Design a state machine for [a sword-fighting enemy]. Give a table of states, transitions and conditions, then implement it in {G} with enter, update and exit functions and an on-screen debug label.",
+   "shortcut": "Draw the current state above the enemy's head. Half the bugs explain themselves.",
+   "studio": "Keep transitions in one table so designers can read and test them.",
+   "pitfall": "Past about ten states the arrows explode. Move to a hierarchy or a behaviour tree."
+  },
+  {
+   "term": "Behaviour tree",
+   "meaning": "A tree of checks and actions that drives AI choices.",
+   "words": [
+    "selector",
+    "sequence",
+    "decorator",
+    "blackboard",
+    "abort"
+   ],
+   "prompt": "Design a behaviour tree in {E} for [a guard who patrols, investigates sounds and calls for help]. Show the tree as indented text, list the blackboard keys, and explain which decorators abort lower-priority work.",
+   "shortcut": "Start with a one-line fallback at the bottom so the character always does something.",
+   "studio": "Update trees on a schedule, react to events, and log the active branch for replay.",
+   "pitfall": "Re-evaluating the whole tree every frame for every agent gets expensive fast.",
+   "native": {
+    "U": "built-in Behavior Tree, or StateTree",
+    "Y": "the Behavior package",
+    "G": "an add-on such as LimboAI, or your own nodes",
+    "T": "your own small implementation"
+   }
+  },
+  {
+   "term": "Pathfinding",
+   "meaning": "Finding a walkable route around obstacles.",
+   "words": [
+    "A*",
+    "navmesh",
+    "heuristic",
+    "steering",
+    "avoidance"
+   ],
+   "prompt": "Set up pathfinding for [200 zombies] chasing one player in {E}. Compare A* on a navmesh with a flow field, recommend one, spread the work over frames and stop them bunching up in doorways.",
+   "shortcut": "Stagger path requests over several frames. Nobody notices a zombie thinking for 50 ms.",
+   "studio": "Use one flow field for crowds with a shared goal and individual paths for the rest.",
+   "pitfall": "Asking for a new path every frame for every agent kills the CPU.",
+   "native": {
+    "U": "Navigation Mesh with Detour Crowd",
+    "Y": "AI Navigation package",
+    "G": "NavigationServer",
+    "T": "recast-navigation through WebAssembly"
+   }
+  },
+  {
+   "term": "Entity component system (ECS)",
+   "meaning": "Storing data in tight arrays and running systems over it.",
+   "words": [
+    "data-oriented",
+    "archetype",
+    "cache-friendly",
+    "systems",
+    "queries"
+   ],
+   "prompt": "Restructure [a bullet-hell game] from objects to an entity component system. List the components and systems, their update order, what can run in parallel, and when plain objects would still be the better choice.",
+   "shortcut": "Convert only the hot path, such as bullets, and leave the menus as normal objects.",
+   "studio": "Order systems by data dependency, and measure cache misses rather than guessing.",
+   "pitfall": "Rebuilding a small game around it costs months and may gain nothing.",
+   "native": {
+    "U": "Mass",
+    "Y": "Entities, a core package from Unity 6.4",
+    "G": "no built-in ECS. Use the servers directly for bulk work",
+    "T": "a library such as bitECS or Koota"
+   }
+  },
+  {
+   "term": "Multiplayer netcode",
+   "meaning": "Keeping players in sync over a slow, unreliable network.",
+   "words": [
+    "server authority",
+    "client prediction",
+    "reconciliation",
+    "lag compensation",
+    "interpolation"
+   ],
+   "prompt": "Design netcode for [a 4-player co-op shooter] in {E}. Decide what the server owns, what the client predicts, how corrections are smoothed and how hits are checked at [120 ms] ping. Include a bandwidth estimate per player.",
+   "shortcut": "Test at 150 ms with 5% packet loss from the first week. Local testing hides everything.",
+   "studio": "Let the server decide, predict only the local player, and measure corrections per minute.",
+   "pitfall": "Trusting the client for hits or money invites cheating.",
+   "native": {
+    "U": "built-in replication, or Iris",
+    "Y": "Netcode for GameObjects, or Netcode for Entities",
+    "G": "high-level multiplayer API with MultiplayerSynchronizer",
+    "T": "WebSockets or WebTransport with your own protocol"
+   }
+  },
+  {
+   "term": "Save system",
+   "meaning": "Storing progress so it survives crashes and updates.",
+   "words": [
+    "versioning",
+    "atomic write",
+    "serialisation",
+    "migration",
+    "checksum"
+   ],
+   "prompt": "Design a save system for [an open-world RPG] in {G}. Separate static data from changed state, version the format, write atomically with a backup, and show how a version 1 save migrates to version 2.",
+   "shortcut": "Write to a temporary file, then rename it. A crash can never leave you with half a save.",
+   "studio": "Keep old saves from every release in a test folder and load them all in the build.",
+   "pitfall": "Saving direct object references breaks as soon as a class is renamed."
+  },
+  {
+   "term": "Data-driven design",
+   "meaning": "Keeping items, stats and abilities in data rather than code.",
+   "words": [
+    "data table",
+    "ScriptableObject",
+    "data asset",
+    "tags",
+    "validation"
+   ],
+   "prompt": "Create a data-driven [ability system] in {E}. Define the data fields, write the {G} code that reads them, add three example abilities and validate the data on load with useful error messages.",
+   "shortcut": "Start with a spreadsheet export. Designers can balance it without opening the engine.",
+   "studio": "Validate on import with clear messages, and reload data while the game runs.",
+   "pitfall": "Putting logic into data files slowly invents a worse programming language."
+  },
+  {
+   "term": "Animation blending",
+   "meaning": "Mixing animations so movement looks continuous.",
+   "words": [
+    "blend space",
+    "state machine",
+    "layers",
+    "additive",
+    "root motion"
+   ],
+   "prompt": "Set up locomotion for [a soldier] in {E} with a 2D blend space for speed and direction, an upper-body aim layer and additive recoil. List the clips I need and explain how to stop foot sliding.",
+   "shortcut": "Match foot phase between walk and run clips. Most sliding disappears.",
+   "studio": "Use inertialisation for transitions and stride or orientation warping for speed changes.",
+   "pitfall": "Blending clips of different lengths without syncing them makes feet skate."
+  },
+  {
+   "term": "Inverse kinematics",
+   "meaning": "Solving joint angles so a hand or foot reaches a target.",
+   "words": [
+    "two-bone IK",
+    "FABRIK",
+    "pole target",
+    "foot placement"
+   ],
+   "prompt": "Add foot IK in {E} so [a character stands correctly on stairs]. Trace the ground, offset the pelvis, solve two-bone IK, align foot rotation and blend it out while running. Include the maths for the two-bone case.",
+   "shortcut": "Blend foot IK out above walking speed. Nobody sees it, and the glitches go away.",
+   "studio": "Solve after animation, trace on a budget, and clamp joint limits per character.",
+   "pitfall": "A target out of reach snaps the limb straight. Soften the last few percent."
+  },
+  {
+   "term": "Game feel",
+   "meaning": "Small responses that make actions satisfying.",
+   "words": [
+    "hit stop",
+    "screen shake",
+    "squash and stretch",
+    "anticipation",
+    "audio layering"
+   ],
+   "prompt": "Improve the feel of [a hammer attack]. Give a frame-by-frame timeline at 60 fps with anticipation, hit stop, shake, particles, sound and recovery. Rank the changes by impact for the least work.",
+   "shortcut": "Freeze the game for 50 to 80 ms on a heavy hit. It is the cheapest upgrade there is.",
+   "studio": "Build one feedback event that triggers shake, sound, flash and rumble together, with intensity as an input.",
+   "pitfall": "Screen shake without an off switch makes some players ill."
+  },
+  {
+   "term": "Camera system",
+   "meaning": "How the view follows, frames and avoids walls.",
+   "words": [
+    "spring arm",
+    "damping",
+    "dead zone",
+    "look-ahead",
+    "collision"
+   ],
+   "prompt": "Design a [third-person] camera for {E} with damping, look-ahead, collision and a lock-on mode. Give starting values, explain how to avoid motion sickness and list the edge cases to test.",
+   "shortcut": "Pull the camera in quickly when blocked, and ease it out slowly.",
+   "studio": "Blend between named camera modes with priorities, and test each one in the tightest room.",
+   "pitfall": "Updating the camera before the character moves causes jitter."
+  },
+  {
+   "term": "Game design document",
+   "meaning": "A short statement of what the game is and why it is fun.",
+   "words": [
+    "core loop",
+    "pillars",
+    "progression",
+    "scope",
+    "target player"
+   ],
+   "prompt": "Write a two-page design brief for [a co-op cooking game set on a pirate ship]. Cover pillars, the core loop, progression, one minute of play described moment by moment, and the smallest version worth testing.",
+   "shortcut": "Write one page and one paragraph of play. If that isn't exciting, thirty pages won't be.",
+   "studio": "Keep pillars at the top and check every feature request against them.",
+   "pitfall": "A document nobody updates misleads the team more than having none."
+  },
+  {
+   "term": "Rollback netcode",
+   "meaning": "Playing at once on a guess, then correcting the past.",
+   "words": [
+    "prediction",
+    "resimulate",
+    "save state",
+    "input delay",
+    "determinism"
+   ],
+   "prompt": "Plan rollback netcode for [a two-player fighting game] in {G}. Cover saving and restoring state, replaying up to [8] frames, guessing inputs, hiding corrections in effects and sound, and a test that compares both machines every frame.",
+   "shortcut": "Add two frames of input delay. Most rollbacks then never happen.",
+   "studio": "Keep the game state in one flat block of memory, so saving it is a single copy.",
+   "pitfall": "Sounds and effects can fire twice when frames are replayed. Tag each one."
+  },
+  {
+   "term": "Hit detection",
+   "meaning": "Deciding what an attack touched.",
+   "words": [
+    "hitbox",
+    "hurtbox",
+    "active frames",
+    "sweep",
+    "one hit per swing"
+   ],
+   "prompt": "Build melee hit detection in {E} for [a spear]. Use hitboxes that are active for set frames, sweep between frames so quick swings don't miss, hit each enemy once per swing, and draw boxes for debugging.",
+   "shortcut": "Make player hitboxes a bit larger and hurtboxes a bit smaller. It feels generous.",
+   "studio": "Tie active frames to animation events, and check them on the server for online play.",
+   "pitfall": "Checking only the current position misses anything the blade passed through."
+  },
+  {
+   "term": "Input buffering and actions",
+   "meaning": "Turning buttons into intentions, at the right time.",
+   "words": [
+    "action map",
+    "buffer window",
+    "cancel",
+    "rebinding",
+    "priority"
+   ],
+   "prompt": "Create an input layer in {E} for [a fast action game]. Map buttons to actions, buffer presses for [120 ms], define what can cancel what, support rebinding and controllers, and show the buffer on screen for testing.",
+   "shortcut": "Store the last press with its time. When the action becomes possible, use it.",
+   "studio": "Record and replay input as data, for testing and for bug reports.",
+   "pitfall": "A buffer that is too long makes the character act after the player changed their mind.",
+   "native": {
+    "U": "Enhanced Input",
+    "Y": "Input System package",
+    "G": "InputMap actions",
+    "T": "Pointer, Keyboard and Gamepad events with your own map"
+   }
+  },
+  {
+   "term": "Motion matching",
+   "meaning": "Choosing the best animation frame many times a second.",
+   "words": [
+    "pose search",
+    "trajectory",
+    "feature",
+    "database",
+    "warping"
+   ],
+   "prompt": "Decide whether [a small team's third-person game] should use motion matching or a normal state machine in {E}. Compare the animation needed, memory, control and look. If it fits, list the clips to capture and the features to match.",
+   "shortcut": "Fix the predicted path first. Bad prediction looks like bad animation.",
+   "studio": "Use as few features as you can, tag clips by purpose, and measure how often it jumps.",
+   "pitfall": "Without enough turns, starts and stops in the data, it slides and twitches.",
+   "native": {
+    "U": "Pose Search plugin and the Game Animation Sample",
+    "Y": "a package or your own version",
+    "G": "your own version or an add-on",
+    "T": "your own version"
+   }
+  },
+  {
+   "term": "Inventory system",
+   "meaning": "Storing, moving and using items.",
+   "words": [
+    "slot",
+    "stack",
+    "item definition",
+    "instance",
+    "transaction"
+   ],
+   "prompt": "Write an inventory in {G} for [a survival game]. Separate item definitions from item instances, handle stacking, splitting, weight and full bags, send change events to the UI, and make every move either complete or not happen.",
+   "shortcut": "Write one move function that every action uses. Duplicate-item bugs live in the exceptions.",
+   "studio": "Let the server own it online, and log each change with a reason.",
+   "pitfall": "Changing item data after release breaks old saves unless items have fixed IDs."
+  },
+  {
+   "term": "Dialogue system",
+   "meaning": "Branching talks that remember.",
+   "words": [
+    "node",
+    "condition",
+    "variable",
+    "localisation key",
+    "bark"
+   ],
+   "prompt": "Design a dialogue system in {E} for [a detective game]. Choose a file format writers can use, support conditions, variables and links to quests, prepare for translation and voice, and add a tool that finds dead ends.",
+   "shortcut": "Let choices change a later line. One remembered detail beats ten branches.",
+   "studio": "Give every line a permanent ID on day one for translation, voice and tracking.",
+   "pitfall": "Joining bits of text into sentences breaks in other languages."
+  }
+ ]
+}

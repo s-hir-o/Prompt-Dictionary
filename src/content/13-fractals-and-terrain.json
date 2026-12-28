@@ -1,0 +1,160 @@
+{
+ "name": "Fractals and terrain",
+ "color": "#c9d86a",
+ "note": "Detail from simple repeated rules, and landscapes built from them.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Fractal",
+   "meaning": "A shape that shows similar structure at every scale.",
+   "words": [
+    "self-similarity",
+    "iteration",
+    "recursion",
+    "fractal dimension"
+   ],
+   "prompt": "Explain fractals to [a game artist] in plain words, then show three practical uses in {E}: terrain, vegetation and visual effects. For each give the rule being repeated, how many iterations to use and when more stops being visible.",
+   "shortcut": "Three to five repeats are nearly always enough. More only costs time.",
+   "studio": "Stop adding detail when it gets smaller than a pixel.",
+   "pitfall": "Pure self-similar shapes look mathematical. Break them with a second rule."
+  },
+  {
+   "term": "Fractal Brownian motion (fBm)",
+   "meaning": "Layers of noise, each finer and fainter than the last.",
+   "words": [
+    "octaves",
+    "lacunarity",
+    "gain",
+    "Hurst exponent",
+    "rotation per octave"
+   ],
+   "prompt": "Write fBm in {S} with octaves, lacunarity and gain as inputs. Rotate each octave to hide grid lines, drop octaves with distance to stop aliasing, and show settings for [rolling hills, mountains and clouds].",
+   "shortcut": "Use a lacunarity slightly off 2, such as 1.97, so layers never line up.",
+   "studio": "Scale the number of octaves by distance, and return derivatives to get normals for free.",
+   "pitfall": "Every extra octave costs the same but adds half as much. Stop early.",
+   "lab": "proc:terrain"
+  },
+  {
+   "term": "Mandelbrot set",
+   "meaning": "The points where repeating z² + c never escapes to infinity.",
+   "words": [
+    "escape time",
+    "smooth colouring",
+    "zoom precision",
+    "orbit trap"
+   ],
+   "prompt": "Write an interactive Mandelbrot shader in {S} with pan and zoom, smooth escape-time colouring and a palette function. Explain where [32-bit] floats run out of precision and how perturbation goes deeper.",
+   "shortcut": "Colour with a cosine palette. It loops smoothly and needs four values.",
+   "studio": "Use double precision or perturbation for deep zooms, and refine progressively while idle.",
+   "pitfall": "Raising iterations everywhere slows the shader most where nothing is visible."
+  },
+  {
+   "term": "Julia set",
+   "meaning": "Like Mandelbrot, but c stays fixed and the start point varies.",
+   "words": [
+    "complex constant",
+    "connected",
+    "dust",
+    "animated c"
+   ],
+   "prompt": "Create an animated Julia set in {S} for [a magic portal]. Move c along a path that stays visually interesting, colour with smooth iteration count, mask it to a circle and add a glow at the rim.",
+   "shortcut": "Pick c close to the edge of the Mandelbrot set. That is where the interesting shapes are.",
+   "studio": "Pre-render the loop to a flipbook if it is only a small effect on screen.",
+   "pitfall": "Values of c far outside the set give nothing but dust."
+  },
+  {
+   "term": "Mandelbulb",
+   "meaning": "A 3D fractal drawn with a distance estimate.",
+   "words": [
+    "distance estimator",
+    "power 8",
+    "sphere tracing",
+    "orbit trap",
+    "soft shadows"
+   ],
+   "prompt": "Write a Mandelbulb in {S} using a distance estimator and sphere tracing. Animate the power around [8], use orbit traps for colour, add ambient occlusion from step count and give quality settings for slow and fast GPUs.",
+   "shortcut": "Lower the ray step scale only near the surface. Far away, take full steps.",
+   "studio": "Render at lower resolution with temporal upscaling, and cap iterations by distance.",
+   "pitfall": "The distance is an estimate. Full steps can punch holes in thin parts."
+  },
+  {
+   "term": "Signed distance field (SDF)",
+   "meaning": "A function giving the distance to the nearest surface.",
+   "words": [
+    "smooth union",
+    "domain repetition",
+    "sphere tracing",
+    "normals by gradient"
+   ],
+   "prompt": "Model [a small temple] purely with signed distance functions in {S}. Use smooth union, subtraction and domain repetition, calculate normals from the gradient, add soft shadows, and explain how to avoid overstepping.",
+   "shortcut": "Prototype effects with circles and boxes in 2D first. The same functions work in 3D.",
+   "studio": "Bake complex shapes to a distance texture and sample it for shadows, collision and outlines.",
+   "pitfall": "Smooth union and bending make distances wrong, so shorten the steps."
+  },
+  {
+   "term": "L-system",
+   "meaning": "Text rewriting rules that grow plants and branching shapes.",
+   "words": [
+    "axiom",
+    "production rules",
+    "turtle graphics",
+    "stochastic",
+    "tapering"
+   ],
+   "prompt": "Write an L-system in {G} for {E} that generates [an oak tree]. Give the axiom and stochastic rules, interpret them with a turtle, taper the branches, add leaves at the ends and output one mesh with LODs.",
+   "shortcut": "Add random angle and length per branch. One rule then grows a whole forest.",
+   "studio": "Bake a small set of variants, then build LODs and wind data at the same time.",
+   "pitfall": "Strings grow exponentially. One extra iteration can freeze the editor."
+  },
+  {
+   "term": "Heightmap terrain",
+   "meaning": "Terrain stored as a grid of heights.",
+   "words": [
+    "ridged multifractal",
+    "splat map",
+    "chunking",
+    "normal from height"
+   ],
+   "prompt": "Generate [alpine] terrain in {E} from layered noise: continents, ridged mountains and small detail. Give parameters for each layer, build slope and height texture masks, and split it into chunks with no seams.",
+   "shortcut": "Raise height to a power. Valleys flatten and peaks sharpen with one line.",
+   "studio": "Layer hand-painted masks over noise so designers control where mountains go.",
+   "pitfall": "Heightmaps can't make caves or overhangs. Use meshes or voxels there.",
+   "native": {
+    "U": "Landscape",
+    "Y": "Terrain",
+    "G": "HeightMapShape3D with a custom mesh, or the Terrain3D add-on",
+    "T": "a displaced PlaneGeometry split into chunks"
+   },
+   "lab": "proc:terrain"
+  },
+  {
+   "term": "Hydraulic erosion",
+   "meaning": "Simulated rain that carves valleys into terrain.",
+   "words": [
+    "droplet simulation",
+    "sediment",
+    "thermal erosion",
+    "flow map"
+   ],
+   "prompt": "Write droplet-based hydraulic erosion in {G} for a [1024 x 1024] heightmap. Explain capacity, deposition, erosion and evaporation, provide safe defaults, export a flow map for rivers and suggest how to move it to a compute shader.",
+   "shortcut": "Run a few thousand droplets at low resolution, then add fine noise on top.",
+   "studio": "Keep flow and sediment maps from the simulation. They drive texturing, rivers and plants.",
+   "pitfall": "Droplets that ignore chunk borders carve visible seams."
+  },
+  {
+   "term": "Marching cubes",
+   "meaning": "Turning a 3D density field into a mesh.",
+   "words": [
+    "isosurface",
+    "lookup table",
+    "chunk seams",
+    "dual contouring",
+    "voxels"
+   ],
+   "prompt": "Build diggable voxel terrain in {E} with marching cubes for [a mining game]. Cover density storage, chunk size, mesh generation off the main thread, smooth normals across chunk edges and updating only the chunks that changed.",
+   "shortcut": "Share vertices between cells. It cuts the mesh size and gives smooth normals.",
+   "studio": "Mesh on worker threads, upload in a budget per frame, and use lower detail far away.",
+   "pitfall": "Sharp corners get rounded off. Use dual contouring if you need them."
+  }
+ ]
+}

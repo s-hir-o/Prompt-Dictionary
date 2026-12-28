@@ -1,0 +1,871 @@
+{
+ "name": "Game optimisation",
+ "color": "#ff9d5c",
+ "note": "Measure, find the real limit, fix it, prove it. Everything from draw calls to battery life.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Frame budget",
+   "meaning": "The time each frame may take, shared out between systems.",
+   "words": [
+    "milliseconds",
+    "headroom",
+    "game thread",
+    "render thread",
+    "GPU pass"
+   ],
+   "prompt": "Set a frame budget for [an open-world game] on {P} at {F}. Split it between game logic, animation, physics, render submission and each GPU pass, keep [15%] spare for spikes, and give me a table I can check against a profiler capture in {E}.",
+   "shortcut": "Talk in milliseconds, never in fps. Going from 30 to 31 fps saves twice as much time as 45 to 46.",
+   "studio": "Give every system an owner and a number, and show overruns on screen in test builds.",
+   "pitfall": "Spending the whole budget in an empty level leaves nothing for the fight.",
+   "formula": "budget in ms = 1000 / target fps\n30 fps = 33.3   60 fps = 16.7   90 fps = 11.1   120 fps = 8.3",
+   "lab": "opt:budget"
+  },
+  {
+   "term": "Optimisation plan",
+   "meaning": "Choosing what to fix first.",
+   "words": [
+    "impact",
+    "effort",
+    "risk",
+    "evidence",
+    "before and after"
+   ],
+   "prompt": "Here are my profiler results from {E} on {P}: [paste numbers or a screenshot]. The target is {F}. Rank the problems by time saved for effort, give the exact change for the top three, what I'd lose visually, and how to prove each one worked. Don't suggest anything the numbers don't support.",
+   "shortcut": "Change one thing, measure, write it down. Then change the next.",
+   "studio": "Keep a table of change, time before, time after and visual cost. It settles arguments.",
+   "pitfall": "Generic tips without your numbers waste days on problems you don't have."
+  },
+  {
+   "term": "Performance profiling",
+   "meaning": "Measuring what is slow before changing anything.",
+   "words": [
+    "frame budget",
+    "CPU or GPU bound",
+    "draw calls",
+    "culling",
+    "frame pacing"
+   ],
+   "prompt": "My game in {E} runs at [38 fps] on {P} and the target is {F}. Give me a decision tree to find out whether it is CPU or GPU bound, which profiler views to open, what numbers to look for and the usual fixes for each result.",
+   "shortcut": "Halve the resolution. If the frame rate rises, the GPU is short on pixel power. If not, check the CPU first, then triangle counts.",
+   "studio": "Profile release-like builds on target hardware, and keep captures so you can compare weeks.",
+   "pitfall": "Profiling in the editor measures the editor.",
+   "native": {
+    "U": "Unreal Insights, stat unit, ProfileGPU",
+    "Y": "Profiler, Profile Analyzer, Frame Debugger",
+    "G": "Debugger profilers and Visual Profiler",
+    "T": "browser Performance panel, renderer.info, Spector.js",
+    "C": "Tracy, RenderDoc, Nsight, PIX"
+   },
+   "lab": "opt:budget"
+  },
+  {
+   "term": "CPU bound or GPU bound",
+   "meaning": "Finding which processor the frame is waiting for.",
+   "words": [
+    "bottleneck",
+    "bubble",
+    "present wait",
+    "render thread",
+    "resolution test"
+   ],
+   "prompt": "My game in {E} on {P} misses {F}. Here are my numbers: [game thread 9 ms, render thread 14 ms, GPU 11 ms]. Tell me what limits the frame, how to confirm it with one quick test, and the first three things to try. Explain why fixing the others won't help yet.",
+   "shortcut": "Lower the resolution a lot. Faster means GPU pixel work. No change points to the CPU, or to too many triangles.",
+   "studio": "Capture both timelines together, and look for one side waiting on the other.",
+   "pitfall": "A CPU waiting for the GPU looks busy in simple profilers. Look for the wait marker.",
+   "lab": "opt:budget",
+   "see": [
+    "Performance profiling"
+   ]
+  },
+  {
+   "term": "Frame pacing and 1% lows",
+   "meaning": "Even spacing between frames, not only a high average.",
+   "words": [
+    "frame time graph",
+    "hitch",
+    "percentile",
+    "stutter",
+    "vsync"
+   ],
+   "prompt": "My game averages [72 fps] but feels rough on {P}. Explain frame pacing, 1% lows and hitches, tell me how to record a frame-time graph in {E}, and list likely causes for [a spike every few seconds].",
+   "shortcut": "A steady 40 feels better than 60 with drops. Cap the frame rate and see.",
+   "studio": "Track the 99th percentile and the count of frames over budget, per level, per build.",
+   "pitfall": "An average hides the one bad frame per second that everybody feels."
+  },
+  {
+   "term": "Draw call batching",
+   "meaning": "Sending more objects to the GPU with fewer commands.",
+   "words": [
+    "batch",
+    "material count",
+    "state change",
+    "atlas",
+    "SRP Batcher"
+   ],
+   "prompt": "Cut draw calls in [a city street] in {E}. Tell me how to see what breaks batching, when to share materials, merge meshes, instance or use an atlas, and the downside of each. Rank the steps by gain for effort on {P}.",
+   "shortcut": "Count unique materials first. That number usually explains the draw calls.",
+   "studio": "Set a material limit per asset type, and build variation from vertex colour or instance data.",
+   "pitfall": "Merging a whole street into one mesh stops the camera from culling any of it.",
+   "native": {
+    "U": "Nanite, instanced static meshes, and stat scenerendering",
+    "Y": "SRP Batcher and GPU Resident Drawer. The Frame Debugger shows why a batch broke",
+    "G": "MultiMesh, and automatic instancing in Forward+",
+    "T": "BatchedMesh, InstancedMesh and merged geometry. Watch renderer.info.render.calls",
+    "C": "multi-draw indirect with bindless textures"
+   },
+   "lab": "opt:cull"
+  },
+  {
+   "term": "Instancing and culling",
+   "meaning": "Drawing many copies cheaply and skipping what can't be seen.",
+   "words": [
+    "GPU instancing",
+    "frustum",
+    "occlusion",
+    "HISM",
+    "indirect draw"
+   ],
+   "prompt": "Render [50,000 rocks] in {E} at {F}. Explain instancing, frustum and occlusion culling and distance fades, choose the right engine feature and give the {G} setup code with a way to verify draw calls.",
+   "shortcut": "Shrink the draw distance of small props first. Nobody misses a pebble at 80 metres.",
+   "studio": "Cull on the GPU, group instances by area, and fade by screen size.",
+   "pitfall": "One giant instance group can't be culled in parts.",
+   "native": {
+    "U": "Nanite, or HISM and ISM components",
+    "Y": "GPU Resident Drawer with GPU occlusion culling (needs Forward+)",
+    "G": "MultiMeshInstance3D, split by area because each one culls as a whole",
+    "T": "InstancedMesh, or BatchedMesh for mixed shapes",
+    "C": "indirect multi-draw with compute culling"
+   },
+   "lab": "opt:cull"
+  },
+  {
+   "term": "GPU-driven rendering",
+   "meaning": "Letting the GPU decide what to draw.",
+   "words": [
+    "indirect draw",
+    "compute culling",
+    "bindless",
+    "instance buffer",
+    "compaction"
+   ],
+   "prompt": "Plan a GPU-driven renderer in {G} for [200,000 static objects]. Cover the instance buffer, compute culling, indirect draws and bindless materials, what the CPU still does, and a first version I can finish in a week. Say what to check on weak hardware.",
+   "shortcut": "Start by culling whole instances in compute and drawing with one indirect call. That alone is a big win.",
+   "studio": "Keep scene data on the GPU all the time, and only send what changed.",
+   "pitfall": "Debugging is hard. Build counters and a freeze-culling view before you need them."
+  },
+  {
+   "term": "Two-pass occlusion culling",
+   "meaning": "Skipping hidden objects using last frame's depth.",
+   "words": [
+    "Hi-Z",
+    "depth pyramid",
+    "visible last frame",
+    "bounding box",
+    "false culling"
+   ],
+   "prompt": "Explain two-pass occlusion culling and write the core in {S}: draw what was visible last frame, build a depth pyramid, test everything else, then draw what became visible. Cover fast camera turns, [doors opening] and how to see what was culled.",
+   "shortcut": "Freeze the culling and fly the camera away. You see exactly what is being drawn.",
+   "studio": "Test clusters as well as objects, and use the same pass for shadow views.",
+   "pitfall": "In open scenes with little hidden, the test can cost more than it saves. Measure.",
+   "native": {
+    "U": "on by default through hardware queries, HZB and Nanite",
+    "Y": "GPU occlusion culling with the GPU Resident Drawer",
+    "G": "baked OccluderInstance3D with CPU occlusion culling",
+    "T": "no general solution built in. Use zones or your own compute pass"
+   },
+   "lab": "opt:cull"
+  },
+  {
+   "term": "Overdraw",
+   "meaning": "Shading the same pixel more than once.",
+   "words": [
+    "transparency",
+    "depth prepass",
+    "fill rate",
+    "particle",
+    "quad"
+   ],
+   "prompt": "Find and reduce overdraw in [a forest with smoke] in {E} on {P}. Show how to view it, what counts as too much, and how to fix leaves, particles and full-screen effects separately.",
+   "shortcut": "Trim the empty corners from particle and leaf cards. More triangles, far fewer wasted pixels.",
+   "studio": "Draw solid objects front to back, use a depth prepass only where it pays, and cap particle screen area.",
+   "pitfall": "Tiny triangles waste work too, because GPUs shade in blocks of 2 x 2 pixels."
+  },
+  {
+   "term": "Shader optimisation",
+   "meaning": "Making a shader cheaper without changing how it looks.",
+   "words": [
+    "overdraw",
+    "half precision",
+    "texture samples",
+    "branching",
+    "variants"
+   ],
+   "prompt": "Review the shader I paste below for GPU cost on [a mobile GPU]. Rank issues by likely impact, show the rewritten lines, note any visual change and tell me how to measure each one in a profiler.",
+   "shortcut": "Render at a quarter of the resolution. If the frame rate jumps, pixels are your problem.",
+   "studio": "Track shader cost per material in the build and flag any that go over budget.",
+   "pitfall": "Rewriting maths rarely helps when the real cost is texture samples or overdraw."
+  },
+  {
+   "term": "Texture streaming and mipmaps",
+   "meaning": "Keeping only the texture detail that is needed in memory.",
+   "words": [
+    "mip level",
+    "streaming pool",
+    "residency",
+    "blurry",
+    "budget"
+   ],
+   "prompt": "Set up texture streaming in {E} for [a large open level] on {P} with [2 GB] for textures. Explain mip choice, pool size, which textures must never stream, and how to fix [blurry walls after a fast turn].",
+   "shortcut": "Try dropping the largest mip on everything. Often nobody sees it and memory halves or better.",
+   "studio": "Set limits by texture group, preload before camera cuts, and report textures bigger than they ever appear.",
+   "pitfall": "Raising the pool size hides bad texture sizes until the game runs on a smaller card."
+  },
+  {
+   "term": "Texture compression",
+   "meaning": "GPU formats that stay small in memory.",
+   "words": [
+    "BC7",
+    "BC5",
+    "ASTC",
+    "block size",
+    "KTX2",
+    "linear or sRGB"
+   ],
+   "prompt": "Choose texture compression for [characters, terrain, UI and normal maps] on {P} in {E}. Give the format, block size, sRGB setting and memory for a 2048 texture of each, and say where artefacts will show.",
+   "shortcut": "Compress everything, then only fix what looks wrong at normal play distance.",
+   "studio": "Set formats by naming rule at import, and make uncompressed textures fail the build.",
+   "pitfall": "PNG and JPEG are small on disk, but unpack to full size in graphics memory.",
+   "formula": "2048 x 2048 with mipmaps:\nRGBA8 = 21.3 MB   BC7 = 5.3 MB   ASTC 6x6 = about 2.4 MB   BC1 = 2.7 MB"
+  },
+  {
+   "term": "Mesh optimisation",
+   "meaning": "Reordering and packing vertices so the GPU does less.",
+   "words": [
+    "vertex cache",
+    "vertex fetch",
+    "quantise",
+    "index buffer",
+    "meshoptimizer"
+   ],
+   "prompt": "Write a mesh processing step in {G} for [our imported props]. Remove duplicate vertices, simplify, order for the vertex cache, then overdraw, then vertex fetch, and pack attributes into fewer bytes. Report before and after numbers for each.",
+   "shortcut": "Run a library such as meshoptimizer on import. It is an afternoon's work for a gain on every mesh.",
+   "studio": "Keep that order of steps, and store positions in a separate stream for shadow and depth passes.",
+   "pitfall": "Packing positions into 16 bits on a huge mesh causes visible cracks. Scale per mesh."
+  },
+  {
+   "term": "Meshlets and mesh shaders",
+   "meaning": "Splitting a mesh into small clusters that can be culled one by one.",
+   "words": [
+    "cluster",
+    "cone culling",
+    "64 vertices",
+    "amplification",
+    "visibility buffer"
+   ],
+   "prompt": "Explain meshlets and mesh shaders for [a dense statue scene]. Give a sensible meshlet size, how to cull by view, cone and depth, a fallback for hardware without support, and the core {S} code. Say when ordinary indexed drawing is still the better choice.",
+   "shortcut": "Clusters help without mesh shaders too: cull them in compute and draw what is left.",
+   "studio": "Combine clusters with a detail hierarchy, and choose detail by error in pixels.",
+   "pitfall": "Small or simple meshes gain nothing and pay the overhead.",
+   "see": [
+    "Virtualised geometry",
+    "Two-pass occlusion culling"
+   ]
+  },
+  {
+   "term": "Hierarchical LOD",
+   "meaning": "Replacing a whole far-away group with one merged object.",
+   "words": [
+    "HLOD",
+    "proxy mesh",
+    "merged material",
+    "cell",
+    "impostor"
+   ],
+   "prompt": "Set up hierarchical LOD for [a harbour town seen from a hill] in {E}. Choose group size, how to merge meshes and materials, the switch distance, and how it works with streaming. Include how to rebuild it when an artist moves a building.",
+   "shortcut": "From far away, a town is a skyline. A few merged boxes with a good texture are enough.",
+   "studio": "Build it on a server every night, so artists never wait and it never goes stale.",
+   "pitfall": "Merged textures use a lot of memory if every group gets a large one.",
+   "native": {
+    "U": "World Partition HLOD",
+    "Y": "a package or your own merge step, with LOD Group",
+    "G": "visibility ranges with a parent that replaces its children",
+    "T": "your own merged proxy per area"
+   }
+  },
+  {
+   "term": "Impostor",
+   "meaning": "A flat picture that stands in for a distant object.",
+   "words": [
+    "billboard",
+    "octahedral",
+    "atlas",
+    "depth offset",
+    "cross-fade"
+   ],
+   "prompt": "Create impostors for [pine trees] in {E}. Compare a simple billboard with an octahedral impostor, choose atlas size and number of views, write the {S} part that blends views, and explain how to light them and hide the switch.",
+   "shortcut": "For trees, two crossed cards still look fine past 100 metres.",
+   "studio": "Store normal and depth in the atlas so impostors take light and fog like the real thing.",
+   "pitfall": "Seen from above, plain billboards look like paper. Use more views for flying games."
+  },
+  {
+   "term": "Shader stutter and pipeline states",
+   "meaning": "Hitches caused by building shaders the first time they are used.",
+   "words": [
+    "PSO",
+    "precaching",
+    "ubershader",
+    "warm-up",
+    "driver cache"
+   ],
+   "prompt": "My game in {E} hitches [the first time each effect appears]. Explain pipeline state compilation, how to prove it is the cause, how to prepare shaders before they are needed on {P}, and how to test it as a new player would see it.",
+   "shortcut": "Clear the driver's shader cache before you test. Your own machine hides the problem.",
+   "studio": "Precache at load, ship a recorded cache as backup, and log every pipeline built during play as a bug.",
+   "pitfall": "Showing each effect once behind the loading screen misses the combinations of light and mesh.",
+   "native": {
+    "U": "PSO precaching is on by default. Keep a bundled PSO cache beside it, and look at Advanced Shader Delivery on Windows",
+    "Y": "GraphicsStateCollection tracing and warm-up",
+    "G": "ubershaders and pipeline precompilation since 4.4 (Forward+ and Mobile). 2D can still hitch",
+    "T": "renderer.compileAsync before showing the scene",
+    "C": "build pipelines on worker threads during loading, and save the pipeline cache"
+   }
+  },
+  {
+   "term": "Shader variants",
+   "meaning": "Every switch in a shader can double the number to build.",
+   "words": [
+    "keyword",
+    "permutation",
+    "stripping",
+    "build time",
+    "static switch"
+   ],
+   "prompt": "Our {E} project compiles [90,000] shader variants. Show me how to find which options cause them, which to merge into runtime branches, how to strip unused ones, and how to stop the number growing again.",
+   "shortcut": "Ask of each switch: does anyone use the other setting? Many are leftovers.",
+   "studio": "Limit the number of master materials, and need a review to add a switch to one.",
+   "pitfall": "Stripping too much gives pink or missing materials in the final build only."
+  },
+  {
+   "term": "Dynamic resolution",
+   "meaning": "Lowering render resolution for a moment to keep the frame rate.",
+   "words": [
+    "render scale",
+    "GPU time",
+    "hysteresis",
+    "upscaler",
+    "UI scale"
+   ],
+   "prompt": "Add dynamic resolution to [a racing game] in {E} on {P} aiming for {F}. Use GPU time to decide, react fast going down and slowly going up, set sensible limits, keep the UI sharp, and tell me how to test it.",
+   "shortcut": "React to the last few frames, not one, or the picture will pulse.",
+   "studio": "Leave 5 to 10 percent GPU headroom and drive it from measured GPU time, not frame time.",
+   "pitfall": "If the CPU is the limit, it lowers quality and gains nothing."
+  },
+  {
+   "term": "Temporal upscaling",
+   "meaning": "Building a sharp image from several low-resolution frames.",
+   "words": [
+    "DLSS",
+    "FSR",
+    "XeSS",
+    "TSR",
+    "jitter",
+    "motion vectors",
+    "reactive mask"
+   ],
+   "prompt": "Integrate a temporal upscaler in {E} for {P}. Compare the options that run on my target hardware, list the inputs each needs, the place in the frame where it belongs, mip bias, and how to fix [trails behind particles].",
+   "shortcut": "Set a negative mip bias to match the scale, or everything looks soft.",
+   "studio": "Run it before bloom, film grain and UI. Mask effects that have no motion vectors.",
+   "pitfall": "It is not free, and it won't fix a CPU limit. Hit your base frame rate first.",
+   "formula": "mip bias = log2(render width / output width)",
+   "native": {
+    "U": "TSR built in. DLSS, FSR and XeSS as plugins",
+    "Y": "STP built in. Others through the upscaler options or packages",
+    "G": "FSR options in the 3D scaling settings",
+    "T": "none built in. Lower the pixel ratio, or add your own pass"
+   }
+  },
+  {
+   "term": "Frame generation",
+   "meaning": "Extra frames made between real ones.",
+   "words": [
+    "optical flow",
+    "latency",
+    "base frame rate",
+    "pacing",
+    "HUD"
+   ],
+   "prompt": "Should [our fast shooter] support frame generation on {P}? Explain what it does to smoothness and to input delay, the base frame rate it needs, how to handle the HUD, and how to describe it honestly in the settings menu.",
+   "shortcut": "Treat it as a smoothness option, never as the way to reach your target.",
+   "studio": "Pair it with a latency reducer, exclude the UI, and measure click-to-screen time with it on and off.",
+   "pitfall": "At a low base frame rate, artefacts and delay are both easy to notice."
+  },
+  {
+   "term": "Variable rate shading",
+   "meaning": "Shading some parts of the screen at lower detail.",
+   "words": [
+    "shading rate",
+    "foveated",
+    "contrast",
+    "2x2",
+    "motion"
+   ],
+   "prompt": "Use variable rate shading in [a VR cockpit game] on {P}. Say which areas can take a lower rate, how to choose the rate from contrast and motion, how to check hardware support, and how to tell whether anyone notices.",
+   "shortcut": "Start with the edges of the screen in motion blur or VR. Nobody looks there.",
+   "studio": "Build the rate image from last frame's contrast, and keep text and faces at full rate.",
+   "pitfall": "It only saves pixel shading. If you are limited by triangles or bandwidth, it won't help."
+  },
+  {
+   "term": "Async compute",
+   "meaning": "Running compute work beside graphics on the GPU.",
+   "words": [
+    "queue",
+    "overlap",
+    "barrier",
+    "shadow pass",
+    "contention"
+   ],
+   "prompt": "Find passes in my {E} frame that could run as async compute on {P}: [ambient occlusion, light culling, particles, blur]. For each, say what it could overlap with, which barriers it needs and why it might get slower.",
+   "shortcut": "Overlap with shadow drawing. That is when the shader cores have the most free time.",
+   "studio": "Decide per hardware type from captures, and keep a switch to turn it off.",
+   "pitfall": "Two heavy passes fight for the same memory bandwidth and both lose."
+  },
+  {
+   "term": "Half-resolution effects",
+   "meaning": "Drawing soft effects small, then scaling them up.",
+   "words": [
+    "bilateral upsample",
+    "depth-aware",
+    "downsample",
+    "checkerboard"
+   ],
+   "prompt": "Move [smoke, ambient occlusion and volumetric fog] to half resolution in {E}. Write the depth-aware upsample in {S}, show how to stop halos around objects, and estimate the saving on {P}.",
+   "shortcut": "Anything blurry can be drawn small. Half size each way is a quarter of the pixels.",
+   "studio": "Use one shared low-resolution pass and one upsample for all of these effects.",
+   "pitfall": "Thin things such as wires and hair get bright or dark edges without the depth check."
+  },
+  {
+   "term": "Shadow cost",
+   "meaning": "Making shadows cheaper without losing them.",
+   "words": [
+    "cascade",
+    "caster count",
+    "cached shadow",
+    "resolution",
+    "contact shadow"
+   ],
+   "prompt": "Shadows cost [5 ms] in my {E} scene on {P}. List what decides that cost, how to measure it per light, and a plan to halve it. Include which objects shouldn't cast shadows at all.",
+   "shortcut": "Turn off shadows on small props and most lights. Check who notices.",
+   "studio": "Cache static shadows, update far cascades less often, and use simpler meshes for shadow casting.",
+   "pitfall": "Every shadowed point light draws the scene up to six more times."
+  },
+  {
+   "term": "Data-oriented design",
+   "meaning": "Laying out memory the way the CPU reads it.",
+   "words": [
+    "cache line",
+    "struct of arrays",
+    "hot and cold data",
+    "prefetch",
+    "stride"
+   ],
+   "prompt": "Rewrite this {G} update loop for speed: [10,000 enemies, each an object with position, health, AI state and name]. Split hot and cold data, use arrays of fields, show the new loop, and explain the expected change in cache misses. Include a fair benchmark.",
+   "shortcut": "Look at what the loop touches. Move everything else out of the object.",
+   "studio": "Design from the data's path: what comes in, what goes out, how many, how often.",
+   "pitfall": "Rewriting code that runs once a frame gains nothing. Go where the count is high."
+  },
+  {
+   "term": "Multithreading and jobs",
+   "meaning": "Spreading work across CPU cores.",
+   "words": [
+    "job graph",
+    "dependency",
+    "main thread",
+    "race condition",
+    "grain size"
+   ],
+   "prompt": "Move [enemy vision checks and path smoothing] off the main thread in {E} using {G}. Show the job layout, the dependencies, how data is copied or locked, a good batch size, and how to test for race conditions.",
+   "shortcut": "Read everything, compute in parallel, then write in one place at the end. Most races vanish.",
+   "studio": "Describe work as a graph of small jobs, and watch for gaps in the timeline.",
+   "pitfall": "Starting a job and waiting for it at once is slower than just doing the work.",
+   "native": {
+    "U": "Tasks System, ParallelFor and Mass",
+    "Y": "C# Job System with Burst (built into the engine from 6.6)",
+    "G": "WorkerThreadPool",
+    "T": "Web Workers with transferable or shared buffers",
+    "C": "a job system with work stealing"
+   }
+  },
+  {
+   "term": "SIMD",
+   "meaning": "Doing the same sum on several numbers at once.",
+   "words": [
+    "vector width",
+    "SSE",
+    "AVX",
+    "NEON",
+    "alignment",
+    "auto-vectorise"
+   ],
+   "prompt": "Speed up [distance checks for 50,000 points] in {G} with SIMD. Check first whether the compiler already does it, then write a version for the main instruction sets, handle leftover items, and benchmark it against the simple loop.",
+   "shortcut": "Often you only need plain arrays and no branches. The compiler does the rest.",
+   "studio": "Wrap it behind a small maths library with a normal fallback, tested against the same data.",
+   "pitfall": "Converting layouts back and forth can cost more than the sums save."
+  },
+  {
+   "term": "Garbage collection spikes",
+   "meaning": "Pauses caused by cleaning up temporary memory.",
+   "words": [
+    "allocation",
+    "pool",
+    "struct",
+    "boxing",
+    "closure",
+    "incremental"
+   ],
+   "prompt": "Find and remove per-frame allocations in this {G} code for [our combat system]. Point to each hidden one, such as strings, closures and temporary lists, show the fix, and tell me how to catch new ones in {E}.",
+   "shortcut": "Aim for zero allocations per frame during play, not fewer.",
+   "studio": "Fail a test when a gameplay frame allocates, and run a clean-up during loading.",
+   "pitfall": "Forcing a collection in the middle of a fight causes the very hitch you wanted to avoid."
+  },
+  {
+   "term": "Frame allocator",
+   "meaning": "Grabbing memory from one block and dropping it all at once.",
+   "words": [
+    "arena",
+    "linear allocator",
+    "scratch memory",
+    "lifetime",
+    "fragmentation"
+   ],
+   "prompt": "Write a frame allocator in {G} for [temporary lists used while drawing]. Handle alignment, running out of space, one per thread, and a debug mode that catches use after the frame ends. Compare it with the normal allocator.",
+   "shortcut": "Group memory by when it dies, not by what it is.",
+   "studio": "Use separate arenas for frame, level and forever, and report the peak of each.",
+   "pitfall": "Keeping a pointer to last frame's memory gives bugs that appear at random."
+  },
+  {
+   "term": "Spatial partitioning",
+   "meaning": "Finding nearby things without checking everything.",
+   "words": [
+    "uniform grid",
+    "spatial hash",
+    "quadtree",
+    "BVH",
+    "cell size"
+   ],
+   "prompt": "Choose a structure for [5,000 moving units that look for neighbours within 4 m] in {G}. Compare a uniform grid, spatial hash, quadtree and BVH for build and query cost, write the best one, and add a check against the brute-force answer.",
+   "shortcut": "Start with a grid, with cells the size of the search radius. It wins more often than people expect.",
+   "studio": "Rebuild a grid from scratch each frame with a counting sort. It is simple and fits the cache.",
+   "pitfall": "Trees shine with mixed sizes and empty space. For equal-size crowds they are slower.",
+   "formula": "all pairs:   n * (n - 1) / 2 checks\ngrid:        about n * (units in 9 cells) checks",
+   "lab": "opt:grid"
+  },
+  {
+   "term": "Time slicing",
+   "meaning": "Spreading work over several frames.",
+   "words": [
+    "update rate",
+    "round robin",
+    "significance",
+    "stagger",
+    "budget"
+   ],
+   "prompt": "Spread [AI updates for 300 characters] over frames in {E}. Update near and visible ones often and far ones rarely, keep under [1.5 ms] per frame, avoid everyone updating together, and show how to keep movement smooth in between.",
+   "shortcut": "Use the ID to choose the frame: update when (frame + id) % 8 is 0. One line, instant saving.",
+   "studio": "Rank objects by importance to the player, and give each level its own rate and quality.",
+   "pitfall": "Things that need a reply now, such as hit reactions, must skip the queue.",
+   "native": {
+    "U": "Significance Manager and tick intervals",
+    "Y": "your own manager instead of many Update calls",
+    "G": "process groups, or a manager node with timers",
+    "T": "your own scheduler inside the animation loop"
+   }
+  },
+  {
+   "term": "Events instead of polling",
+   "meaning": "Running code when something changes rather than every frame.",
+   "words": [
+    "tick",
+    "callback",
+    "dirty flag",
+    "observer",
+    "timer"
+   ],
+   "prompt": "Go through [my door, health bar and quest tracker] in {E} and replace per-frame checks with events, timers or dirty flags. Show the new {G} code, say which should stay per frame, and how to find other scripts that tick for no reason.",
+   "shortcut": "Turn off updates by default. Make each object ask for them.",
+   "studio": "List everything that ticks in a capture, sorted by total time, and cut from the top.",
+   "pitfall": "Events that nobody unsubscribes from keep dead objects alive."
+  },
+  {
+   "term": "Physics cost",
+   "meaning": "Keeping simulation cheap.",
+   "words": [
+    "sleeping",
+    "layers",
+    "contact pairs",
+    "iteration count",
+    "substep"
+   ],
+   "prompt": "Physics takes [6 ms] in my {E} level with [800] rigid bodies. Tell me what to look at first, and how to use sleeping, layers, simpler shapes, fewer solver steps and distance limits. Explain what each does to stability.",
+   "shortcut": "Set the collision matrix. By default everything checks everything, and you rarely need that.",
+   "studio": "Swap far-away bodies for animated or static ones, and wake them only when the player is close.",
+   "pitfall": "Piles that never settle keep the whole stack awake. Raise the sleep threshold."
+  },
+  {
+   "term": "Animation cost",
+   "meaning": "Posing many characters within budget.",
+   "words": [
+    "bone count",
+    "update rate",
+    "pose sharing",
+    "animation LOD",
+    "compression"
+   ],
+   "prompt": "Get [60 characters] on screen in {E} on {P}. Plan bone counts by distance, update rates, shared poses for crowds, what to run off the main thread, and clip compression. Give a budget per character.",
+   "shortcut": "Update distant characters at a third of the rate. Nobody can tell.",
+   "studio": "Drop fingers, face and IK first as distance grows, then bones, then the skeleton itself.",
+   "pitfall": "Characters off screen may still be fully animated. Check that they aren't.",
+   "see": [
+    "Vertex animation textures"
+   ]
+  },
+  {
+   "term": "Vertex animation textures",
+   "meaning": "Storing animation in a texture so the GPU plays it.",
+   "words": [
+    "VAT",
+    "crowd",
+    "instancing",
+    "bone texture",
+    "memory"
+   ],
+   "prompt": "Render [5,000 soldiers] in {E} with animation stored in textures. Compare storing vertices with storing bones, work out the texture size for [three clips of 40 frames], write the {S} part, and vary timing per soldier.",
+   "shortcut": "Offset each copy's start time. A crowd in step looks like a bug.",
+   "studio": "Use bone textures for people and vertex textures for cloth, rubble and other odd shapes.",
+   "pitfall": "Blending and aiming are limited. Swap in a real skeleton when the player gets close."
+  },
+  {
+   "term": "Particle cost",
+   "meaning": "Making effects that don't sink the frame.",
+   "words": [
+    "overdraw",
+    "GPU particles",
+    "max count",
+    "bounds",
+    "LOD"
+   ],
+   "prompt": "Cut the cost of [a big explosion] in {E} on {P} from [4 ms] to [1.5 ms]. Look at screen coverage, layer count, lit against unlit, sorting and lifetime, and keep the first [100 ms] looking just as strong.",
+   "shortcut": "Fewer, better-drawn sprites beat hundreds of tiny ones.",
+   "studio": "Give each effect three quality levels and a rule for how many may play at once.",
+   "pitfall": "Wrong bounds make effects vanish at the screen edge, or keep running when unseen."
+  },
+  {
+   "term": "UI cost",
+   "meaning": "Stopping menus and HUDs from eating the frame.",
+   "words": [
+    "rebuild",
+    "canvas",
+    "invalidation",
+    "overdraw",
+    "atlas",
+    "text"
+   ],
+   "prompt": "My inventory screen in {E} costs [5 ms] while nothing changes. Explain why UI rebuilds, how to separate moving and still parts, handle [300] items in a list, and check it in the profiler.",
+   "shortcut": "Turn off the 3D scene behind a full-screen menu. Free speed.",
+   "studio": "Update text only when the value changes, and reuse list rows instead of making one per item.",
+   "pitfall": "Hidden isn't the same as disabled. Invisible UI can still be drawn and updated."
+  },
+  {
+   "term": "Level streaming",
+   "meaning": "Loading the world in pieces while playing.",
+   "words": [
+    "cell",
+    "async load",
+    "hitch",
+    "preload",
+    "hysteresis",
+    "world partition"
+   ],
+   "prompt": "Plan streaming for [a 4 km city] in {E} on {P} for a player moving at up to [40 m/s]. Give cell size, load distance, memory use, how to spread the cost of adding objects, and how to stop cells loading and unloading at a border.",
+   "shortcut": "Lifts, narrow gaps and winding tunnels are loading screens in disguise.",
+   "studio": "Work out the needed read speed from top movement speed, and test on the slowest allowed drive.",
+   "pitfall": "Loading in the background is only half of it. Adding the objects to the world also causes hitches.",
+   "native": {
+    "U": "World Partition",
+    "Y": "Addressables with additive scenes, or entity scenes",
+    "G": "ResourceLoader.load_threaded_request with your own cells",
+    "T": "your own chunks with fetch and workers"
+   }
+  },
+  {
+   "term": "Loading time",
+   "meaning": "Getting the player into the game sooner.",
+   "words": [
+    "asset bundle",
+    "dependency",
+    "decompression",
+    "startup",
+    "parallel"
+   ],
+   "prompt": "Loading takes [48 seconds] in {E} on {P}. Show me how to measure it by stage, what to load later, what to load side by side, how to order files on disk, and how to spot one asset that pulls in hundreds of others.",
+   "shortcut": "Let players do something first. Start the menu while the level loads behind it.",
+   "studio": "Keep a dependency report, and fail the build when the start level grows past its limit.",
+   "pitfall": "A hard reference in one common class can load half the game."
+  },
+  {
+   "term": "Memory budget",
+   "meaning": "Sharing out memory so the game never runs out.",
+   "words": [
+    "peak",
+    "texture",
+    "mesh",
+    "audio",
+    "fragmentation",
+    "leak"
+   ],
+   "prompt": "Create a memory budget for {P} for [a mid-size action game] in {E}. Split it by textures, meshes, animation, audio, code and engine, keep room for spikes, and explain how to track the peak and find a leak between levels.",
+   "shortcut": "Load a level, leave, load it again. If memory is higher the second time, you have a leak.",
+   "studio": "Test on the machine with the least memory each week, not on developer PCs.",
+   "pitfall": "Usage in the menu is meaningless. Record the peak in the heaviest moment."
+  },
+  {
+   "term": "Build size",
+   "meaning": "Making the download smaller.",
+   "words": [
+    "audio bitrate",
+    "duplicate asset",
+    "stripping",
+    "compression",
+    "on demand"
+   ],
+   "prompt": "My {E} build is [2.4 GB] and should be under [1 GB]. Give me the way to list what takes the space, the usual causes in order, safe steps for textures, audio and code, and what could be downloaded later.",
+   "shortcut": "Sort by size and look at the top twenty files. That is where the answer is.",
+   "studio": "Show the size change on every pull request.",
+   "pitfall": "The same texture can be packed into several bundles at once."
+  },
+  {
+   "term": "Tile-based mobile GPUs",
+   "meaning": "How phone GPUs draw in small tiles, and what they hate.",
+   "words": [
+    "tile memory",
+    "load and store",
+    "bandwidth",
+    "discard",
+    "render pass"
+   ],
+   "prompt": "Review my render passes for a tile-based phone GPU: [scene, bloom, UI]. Find needless loads and stores, breaks between passes, and depth that is saved but never read. Suggest an order that keeps work inside tile memory in {E}.",
+   "shortcut": "Clear at the start and throw depth away at the end. Two settings, real battery savings.",
+   "studio": "Merge passes that read the pixel they write, and count bandwidth in the vendor's profiler.",
+   "pitfall": "Post effects that switch targets several times cost far more than on a desktop."
+  },
+  {
+   "term": "Heat and battery",
+   "meaning": "Staying fast after twenty minutes on a phone.",
+   "words": [
+    "thermal throttling",
+    "sustained performance",
+    "frame cap",
+    "power"
+   ],
+   "prompt": "Plan for heat in [a mobile battle game] in {E}. Explain why speed drops after ten minutes, how to read the device's thermal state, which settings to lower in which order, and a test that shows the truth.",
+   "shortcut": "Offer a 30 or 40 fps battery mode. Many players will choose it and stay longer.",
+   "studio": "Run at about two-thirds of what the device can do, and step quality down before the system does it for you.",
+   "pitfall": "A two-minute test on a cold phone tells you nothing.",
+   "native": {
+    "U": "Android Dynamic Performance Framework plugin",
+    "Y": "Adaptive Performance package",
+    "G": "your own native plugin for thermal state",
+    "T": "no thermal access in browsers. Watch frame time and lower the pixel ratio"
+   }
+  },
+  {
+   "term": "Network bandwidth",
+   "meaning": "Sending less data for the same result.",
+   "words": [
+    "quantisation",
+    "delta compression",
+    "relevancy",
+    "bit packing",
+    "priority"
+   ],
+   "prompt": "Reduce traffic for [a 60-player game] in {E} from [90] to [30] KB/s per player. Cover sending only nearby things, packing numbers into fewer bits, sending only changes, and update rates by importance. Show the maths for one player's position.",
+   "shortcut": "Position to the nearest centimetre is plenty. Packed into fewer bits, that often halves the message.",
+   "studio": "Give each object a priority that grows while it waits, and fill each packet from the top.",
+   "pitfall": "Sending changes breaks when packets are lost, unless you track what was received."
+  },
+  {
+   "term": "Input latency",
+   "meaning": "The delay between pressing and seeing.",
+   "words": [
+    "click to photon",
+    "render queue",
+    "vsync",
+    "late latch",
+    "buffering"
+   ],
+   "prompt": "Measure and cut input delay in [a rhythm game] on {P} in {E}. List each stage from button to screen with typical times, what to change first, and how to measure with a phone camera.",
+   "shortcut": "Read input as late in the frame as you can.",
+   "studio": "Track it as a number per build. Limit queued frames and use the platform's latency reducer.",
+   "pitfall": "A higher frame rate can still feel worse if more frames are waiting in the queue."
+  },
+  {
+   "term": "VR performance",
+   "meaning": "Holding frame rate when a drop makes people ill.",
+   "words": [
+    "stereo",
+    "foveated rendering",
+    "reprojection",
+    "multiview",
+    "90 Hz"
+   ],
+   "prompt": "Optimise [a puzzle room] for a VR headset in {E}. Set budgets for {F}, use single-pass stereo and foveated rendering, choose anti-aliasing, and list effects to avoid. Explain what reprojection does when I miss a frame.",
+   "shortcut": "Bake the lighting. For a still scene it is usually one of the biggest savings.",
+   "studio": "Aim for a fifth of the frame spare, and test with a person turning their head quickly.",
+   "pitfall": "Screen-space effects can differ between the eyes and cause discomfort."
+  },
+  {
+   "term": "Performance regression testing",
+   "meaning": "Catching slowdowns the day they arrive.",
+   "words": [
+    "benchmark",
+    "camera path",
+    "baseline",
+    "percentile",
+    "automation"
+   ],
+   "prompt": "Set up automatic performance tests for {E}. Record a fixed camera path through [three levels], run it nightly on {P}, store the frame time, memory and draw calls, and warn when any gets worse by more than [5%]. Include how to deal with noisy results.",
+   "shortcut": "One button that flies the camera through a level and saves a file is enough to begin.",
+   "studio": "Use dedicated machines, compare medians of several runs, and link each alert to the changes that day.",
+   "pitfall": "Testing only on a fast PC lets a year of small losses pile up."
+  },
+  {
+   "term": "Fast web delivery",
+   "meaning": "Getting a 3D scene running quickly in a browser.",
+   "words": [
+    "KTX2",
+    "Draco",
+    "meshopt",
+    "pixel ratio",
+    "code splitting",
+    "dispose"
+   ],
+   "prompt": "Optimise [a product viewer] in Three.js for {P}. Cover compressed textures and meshes, fewer draw calls, limiting pixel ratio, loading in stages, freeing GPU memory when leaving, and what to show in the first second.",
+   "shortcut": "Cap the pixel ratio at 2. A 3x phone screen otherwise draws more than twice as many pixels.",
+   "studio": "Render only when something changes, and set a limit for download size and draw calls in the build.",
+   "pitfall": "Removing a mesh from the scene doesn't free its memory. Dispose of geometry, materials and textures."
+  },
+  {
+   "term": "Object pooling",
+   "meaning": "Reusing objects instead of creating and destroying them.",
+   "words": [
+    "warm-up",
+    "reset state",
+    "garbage collection",
+    "capacity"
+   ],
+   "prompt": "Write a generic object pool in {G} for {E} to handle [bullets and hit effects]. Include warm-up, growth limits, a reset hook, protection from double return and a small benchmark against plain spawning.",
+   "shortcut": "Measure first. Pool the things you spawn every second, not the boss.",
+   "studio": "Size pools from recorded peaks, warm them during loading, and warn when one overflows.",
+   "pitfall": "A pooled object that keeps old state causes bugs that look random."
+  }
+ ]
+}
