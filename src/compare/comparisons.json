@@ -1,0 +1,5082 @@
+{
+ "pairs": {
+  "w3-texture-quality": {
+   "game": "The Witcher 3",
+   "setting": "Texture quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-texture-quality-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-texture-quality-001-ultra.png"
+   ],
+   "look": "Look at the chainmail. On Low the rings smear into a grey blur, on Ultra each one is clear.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.469,
+    0.833
+   ],
+   "zoom": 2.5
+  },
+  "fo4-anisotropic-filtering": {
+   "game": "Fallout 4",
+   "setting": "Anisotropic filtering",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-anisotropic-filtering-001-off.png"
+   ],
+   "after": [
+    "12x",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-anisotropic-filtering-001-12x.png"
+   ],
+   "look": "Ground seen at a shallow angle. Cracks and gravel stay sharp instead of turning to mush.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.833,
+    0.817
+   ]
+  },
+  "tf2-texture-filtering": {
+   "game": "Titanfall 2",
+   "setting": "Texture filtering, 2x and 16x",
+   "before": [
+    "Anisotropic 2x",
+    "https://images.nvidia.com/geforce-com/international/images/titanfall-2/titanfall-2-texture-filtering-001-anisotropic-2x.png"
+   ],
+   "after": [
+    "Anisotropic 16x",
+    "https://images.nvidia.com/geforce-com/international/images/titanfall-2/titanfall-2-texture-filtering-001-anisotropic-16x.png"
+   ],
+   "look": "The painted letters and yellow lines stay crisp further into the distance.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/titanfall-2-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.185,
+    0.454
+   ],
+   "zoom": 2.5
+  },
+  "w3-texture-quality-mip-map-bias": {
+   "game": "The Witcher 3",
+   "setting": "Mipmap bias",
+   "before": [
+    "0",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-texture-quality-mip-map-bias-config-file-tweak-001-0.png"
+   ],
+   "after": [
+    "-0.4",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-texture-quality-mip-map-bias-config-file-tweak-001-04.png"
+   ],
+   "look": "A sharper mip level is picked. Leaves and thatch gain a little detail, and will shimmer more in motion.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.817,
+    0.237
+   ],
+   "zoom": 2.5
+  },
+  "div-parallax-mapping": {
+   "game": "The Division",
+   "setting": "Parallax mapping",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-parallax-mapping-001-low.png"
+   ],
+   "after": [
+    "High",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-parallax-mapping-001-high.png"
+   ],
+   "look": "The bricks gain depth, with mortar sunk between them. The wall is still flat geometry.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-the-division-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.302,
+    0.167
+   ]
+  },
+  "codg-normal": {
+   "game": "Call of Duty: Ghosts",
+   "setting": "Normal map quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/guides/call-of-duty-ghosts-gp-guide/normal%20map%20res/low.png"
+   ],
+   "after": [
+    "Extra",
+    "https://international.download.nvidia.com/geforce-com/international/guides/call-of-duty-ghosts-gp-guide/normal%20map%20res/extra.png"
+   ],
+   "look": "The rock picks up fine cracks and dents, with no extra triangles.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/call-of-duty-ghosts-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.359,
+    0.833
+   ]
+  },
+  "gta5-tessellation": {
+   "game": "Grand Theft Auto V",
+   "setting": "Tessellation",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-tessellation-002-off.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-tessellation-002-high.png"
+   ],
+   "look": "Check the edge of the palm trunk. Smooth when off, properly jagged when on.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.683,
+    0.437
+   ]
+  },
+  "acu-nvidia-advanced-tessellation": {
+   "game": "Assassin's Creed Unity",
+   "setting": "Tessellation on rooftops",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/assassins-creed-unity/assassins-creed-unity-nvidia-advanced-tessellation-teaser-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/assassins-creed-unity/assassins-creed-unity-nvidia-advanced-tessellation-teaser-001-on.png"
+   ],
+   "look": "Flat painted tiles become raised tiles that catch the light.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/assassins-creed-unity-graphics-and-performance-guide/",
+   "ratio": 1.8,
+   "focus": [
+    0.728,
+    0.478
+   ]
+  },
+  "gta5-shader-quality": {
+   "game": "Grand Theft Auto V",
+   "setting": "Shader quality",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-shader-quality-001-normal.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-shader-quality-001-high.png"
+   ],
+   "look": "The rock face gains surface relief and better shading.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.643,
+    0.833
+   ]
+  },
+  "wd-shader": {
+   "game": "Watch Dogs",
+   "setting": "Shader quality at night",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-shader-01-low.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-shader-01-high.png"
+   ],
+   "look": "The wooden post and coat respond to nearby light instead of staying flat and dark.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.264,
+    0.694
+   ]
+  },
+  "metro-skin-shading": {
+   "game": "Metro: Last Light",
+   "setting": "Skin shading",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/metro-last-light/metro-last-light-skin-shading-comparison-no-skin-shading.png"
+   ],
+   "after": [
+    "Subsurface Scattering",
+    "https://international.download.nvidia.com/geforce-com/international/images/metro-last-light/metro-last-light-skin-shading-comparison-subsurface-scattering.png"
+   ],
+   "look": "Watch the hands. Light softens as it passes through skin, so they stop looking like plastic.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/metro-last-light-graphics-breakdown-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.651,
+    0.609
+   ],
+   "zoom": 1.8
+  },
+  "metro-light-material-interaction": {
+   "game": "Metro: Last Light",
+   "setting": "Material response to light",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/metro-last-light/metro-last-light-light-material-interaction-comparison-off.png"
+   ],
+   "after": [
+    "Full",
+    "https://international.download.nvidia.com/geforce-com/international/images/metro-last-light/metro-last-light-light-material-interaction-comparison-on.png"
+   ],
+   "look": "The varnish on the table gets a bright, believable highlight under the lamp.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/metro-last-light-graphics-breakdown-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.49,
+    0.694
+   ],
+   "zoom": 1.8
+  },
+  "w3-nvidia-hairworks": {
+   "game": "The Witcher 3",
+   "setting": "Hair and fur",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-nvidia-hairworks-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-nvidia-hairworks-001-on.png"
+   ],
+   "look": "The wolves go from painted fur to thousands of separate strands.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.555,
+    0.469
+   ]
+  },
+  "codg-fur": {
+   "game": "Call of Duty: Ghosts",
+   "setting": "Dynamic fur",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/comparisons/call-of-duty-ghosts-gp-guide/dynamic%20fur/off.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/comparisons/call-of-duty-ghosts-gp-guide/dynamic%20fur/high.png"
+   ],
+   "look": "The fur gains length and a soft outline around the head.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/call-of-duty-ghosts-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.795,
+    0.302
+   ]
+  },
+  "fo4-wetness": {
+   "game": "Fallout 4",
+   "setting": "Wet surfaces",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-wetness-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-wetness-001-on.png"
+   ],
+   "look": "Rain makes the metal door shiny.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.803,
+    0.55
+   ]
+  },
+  "w3-ambient-occlusion": {
+   "game": "The Witcher 3",
+   "setting": "Ambient occlusion",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-ambient-occlusion-001-off.png"
+   ],
+   "after": [
+    "NVIDIA HBAO+",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-ambient-occlusion-001-nvidia-hbao-plus.png"
+   ],
+   "look": "Trees and undergrowth gain contact shading where light can't easily reach.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.489,
+    0.176
+   ]
+  },
+  "acu-ambient-occlusion": {
+   "game": "Assassin's Creed Unity",
+   "setting": "Ambient occlusion on a statue",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/assassins-creed-unity/assassins-creed-unity-ambient-occlusion-001-ao-off.png"
+   ],
+   "after": [
+    "HBAO+",
+    "https://international.download.nvidia.com/geforce-com/international/images/assassins-creed-unity/assassins-creed-unity-ambient-occlusion-001-nvidia-hbao-plus.png"
+   ],
+   "look": "Folds in the robe darken, so the shape reads clearly.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/assassins-creed-unity-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.688,
+    0.635
+   ]
+  },
+  "jc3-global-illumination": {
+   "game": "Just Cause 3",
+   "setting": "Global illumination",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-global-illumination-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-global-illumination-001-on.png"
+   ],
+   "look": "Shadowed areas pick up bounced light from the ground around them.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/just-cause-3-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.434,
+    0.665
+   ]
+  },
+  "sottr-volumetric-lighting": {
+   "game": "Shadow of the Tomb Raider",
+   "setting": "Volumetric lighting",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-volumetric-lighting-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-volumetric-lighting-001-on.png"
+   ],
+   "look": "Sunlight hangs in the damp jungle air instead of only hitting surfaces.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/shadow-of-the-tomb-raider-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.427,
+    0.167
+   ]
+  },
+  "wd2-san-francisco-fog": {
+   "game": "Watch Dogs 2",
+   "setting": "Volumetric fog",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-san-francisco-fog-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-san-francisco-fog-001-on.png"
+   ],
+   "look": "A fog layer changes the light and depth across the bay and hills.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-2-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.766,
+    0.722
+   ]
+  },
+  "w3-light-shafts": {
+   "game": "The Witcher 3",
+   "setting": "Light shafts",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-light-shafts-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-light-shafts-001-on.png"
+   ],
+   "look": "Beams and drifting dust appear where the sun comes through the gap.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.696,
+    0.304
+   ]
+  },
+  "fc4-godrays": {
+   "game": "Far Cry 4",
+   "setting": "God rays",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-godrays-quality-001-off.png"
+   ],
+   "after": [
+    "Enhanced",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-godrays-quality-001-nvidia-enhanced-godrays.png"
+   ],
+   "look": "Haze and rays fill the space between the trees and the mountain.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.744,
+    0.254
+   ]
+  },
+  "fc4-lighting-quality": {
+   "game": "Far Cry 4",
+   "setting": "Lighting quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-lighting-quality-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-lighting-quality-001-ultra.png"
+   ],
+   "look": "The distant sky and haze get cleaner, richer light.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.806,
+    0.167
+   ]
+  },
+  "ac-syndicate-shadow-quality": {
+   "game": "Assassin's Creed Syndicate",
+   "setting": "Shadow quality",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/assassins-creed-syndicate/assassins-creed-syndicate-shadow-quality-001-low.png"
+   ],
+   "after": [
+    "NVIDIA PCSS Ultra",
+    "https://images.nvidia.com/geforce-com/international/images/assassins-creed-syndicate/assassins-creed-syndicate-shadow-quality-001-pcss-ultra.png"
+   ],
+   "look": "Hard, blocky leaf shadows turn soft the further they are from the tree.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/assassins-creed-syndicate-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.396,
+    0.78
+   ]
+  },
+  "gta5-soft-shadows": {
+   "game": "Grand Theft Auto V",
+   "setting": "Soft shadows",
+   "before": [
+    "Sharp",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-soft-shadows-001-sharp.png"
+   ],
+   "after": [
+    "AMD CHS",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-soft-shadows-001-amd-chs.png"
+   ],
+   "look": "The palm shadow stays sharp at the trunk and blurs towards the tips.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.744,
+    0.833
+   ]
+  },
+  "div-contact-shadows": {
+   "game": "The Division",
+   "setting": "Contact shadows",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-contact-shadows-001-off.png"
+   ],
+   "after": [
+    "All High",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-contact-shadows-001-all-high.png"
+   ],
+   "look": "Small shadows appear under chair legs and litter, so objects sit on the ground.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-the-division-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.583,
+    0.441
+   ],
+   "zoom": 2.5
+  },
+  "gta5-extended-shadow-distance": {
+   "game": "Grand Theft Auto V",
+   "setting": "Shadow distance",
+   "before": [
+    "0%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-extended-shadow-distance-001-0-percent.png"
+   ],
+   "after": [
+    "100%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-extended-shadow-distance-001-100-percent.png"
+   ],
+   "look": "Shadows carry on across the far road. The traffic differs because the scene is live.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.209,
+    0.833
+   ],
+   "zoom": 1.8
+  },
+  "div-spot-shadow-count": {
+   "game": "The Division",
+   "setting": "Number of lights that cast shadows",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-spot-shadow-count-001-low.png"
+   ],
+   "after": [
+    "High",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-spot-shadow-count-001-high.png"
+   ],
+   "look": "More of the lamps cast shadows, so the trees and railings stand out.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-the-division-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.397,
+    0.335
+   ],
+   "zoom": 1.8
+  },
+  "wd2-headlight-shadows": {
+   "game": "Watch Dogs 2",
+   "setting": "Headlight shadows",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-headlight-shadows-001-off.png"
+   ],
+   "after": [
+    "2 Cars",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-headlight-shadows-001-2-cars.png"
+   ],
+   "look": "Car headlights start casting shadows across the wet road.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-2-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.456,
+    0.833
+   ]
+  },
+  "w3-shadow-quality": {
+   "game": "The Witcher 3",
+   "setting": "Shadow resolution",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-shadow-quality-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-shadow-quality-001-ultra.png"
+   ],
+   "look": "Shadows in the branches become finer and less blotchy.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.169,
+    0.167
+   ]
+  },
+  "wd2-screen-space-reflections": {
+   "game": "Watch Dogs 2",
+   "setting": "Screen-space reflections",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-screen-space-reflections-001-off.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-screen-space-reflections-001-ultra.png"
+   ],
+   "look": "The pink and purple shop lights appear in the wet road.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-2-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.605,
+    0.663
+   ],
+   "zoom": 2.5
+  },
+  "jc3-screen-space-reflections": {
+   "game": "Just Cause 3",
+   "setting": "Screen-space reflections by day",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-screen-space-reflections-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-screen-space-reflections-001-on.png"
+   ],
+   "look": "The wet planks pick up a reflection of the sky and character.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/just-cause-3-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.453,
+    0.819
+   ]
+  },
+  "gta5-reflection-quality": {
+   "game": "Grand Theft Auto V",
+   "setting": "Reflection quality",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-reflection-quality-001-normal.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-reflection-quality-001-high.png"
+   ],
+   "look": "The garage floor shows a cleaner reflection of the back wall.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.564,
+    0.48
+   ],
+   "zoom": 2.5
+  },
+  "gta5-reflection-msaa": {
+   "game": "Grand Theft Auto V",
+   "setting": "Reflection smoothing",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-reflection-msaa-001-off.png"
+   ],
+   "after": [
+    "2x",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-reflection-msaa-001-2x.png"
+   ],
+   "look": "Jagged edges inside the reflection are smoothed. This one is subtle.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.833
+   ],
+   "zoom": 2.5
+  },
+  "control-ray-traced-reflections": {
+   "game": "Control",
+   "setting": "Ray-traced reflections",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-reflections-002-off.jpg"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-reflections-002-on-all-rt-on.jpg"
+   ],
+   "look": "The polished floor reflects the room properly, including things off screen.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/control-rtx-ray-tracing-dlss-out-now/",
+   "ratio": 1.778,
+   "focus": [
+    0.558,
+    0.833
+   ]
+  },
+  "control-ray-traced-transparent-reflections": {
+   "game": "Control",
+   "setting": "Ray-traced glass",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-transparent-reflections-001-off.jpg"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-transparent-reflections-001-on-all-rt-on.jpg"
+   ],
+   "look": "The glass wall reflects the stairs opposite. Without ray tracing it's a plain haze.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/control-rtx-ray-tracing-dlss-out-now/",
+   "ratio": 1.778,
+   "focus": [
+    0.717,
+    0.641
+   ]
+  },
+  "cp-cardboard": {
+   "game": "Cyberpunk 2077",
+   "setting": "Path tracing indoors",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-cardboard-rtx-off-badged.jpg"
+   ],
+   "after": [
+    "Path tracing on",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-cardboard-rtx-on-badged.jpg"
+   ],
+   "look": "Sunlight hits the floor and bounces up onto the walls and cardboard.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/",
+   "ratio": 1.778,
+   "focus": [
+    0.368,
+    0.339
+   ]
+  },
+  "cp-shadows2": {
+   "game": "Cyberpunk 2077",
+   "setting": "Path-traced shadows",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-shadows2-rt-off-badged.jpg"
+   ],
+   "after": [
+    "Path tracing on",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-shadows2-rt-on-badged.jpg"
+   ],
+   "look": "Every lamp casts its own shadow, and light spreads evenly over the wall.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/",
+   "ratio": 1.778,
+   "focus": [
+    0.565,
+    0.833
+   ]
+  },
+  "cp-porschedof": {
+   "game": "Cyberpunk 2077",
+   "setting": "Path tracing at night",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-porschedof-rtx-off-badged.jpg"
+   ],
+   "after": [
+    "Path tracing on",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/cp2077-porschedof-rtx-on-badged.jpg"
+   ],
+   "look": "The neon signs actually light the kerb, the car and the street.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/cyberpunk-2077-ray-tracing-overdrive-update-launches-april-11/",
+   "ratio": 1.778,
+   "focus": [
+    0.816,
+    0.724
+   ]
+  },
+  "aw2-diner": {
+   "game": "Alan Wake 2",
+   "setting": "Full ray tracing on glass",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/alan-wake-2-full-ray-tracing-diner-comparison-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/alan-wake-2-full-ray-tracing-diner-comparison-rtx-on.jpg"
+   ],
+   "look": "The glass counter picks up real reflections of the room.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/",
+   "ratio": 1.778,
+   "focus": [
+    0.449,
+    0.631
+   ]
+  },
+  "aw2-multi-bounce-ray-lighting": {
+   "game": "Alan Wake 2",
+   "setting": "Bounced light",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/alan-wake-2-full-ray-tracing-multi-bounce-ray-lighting-comparison-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/alan-wake-2-full-ray-tracing-multi-bounce-ray-lighting-comparison-rtx-on.jpg"
+   ],
+   "look": "Shadows on the road soften and fill with bounced light.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/alan-wake-2-dlss-3-5-full-ray-tracing-out-this-week/",
+   "ratio": 1.952,
+   "focus": [
+    0.833,
+    0.791
+   ]
+  },
+  "control-ray-traced-indirect-diffuse-lighting": {
+   "game": "Control",
+   "setting": "Ray-traced bounced light",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-indirect-diffuse-lighting-001-off.jpg"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-indirect-diffuse-lighting-001-on-all-rt-on.jpg"
+   ],
+   "look": "Green light from the plants tints the wall and floor.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/control-rtx-ray-tracing-dlss-out-now/",
+   "ratio": 1.778,
+   "focus": [
+    0.386,
+    0.491
+   ]
+  },
+  "control-ray-traced-contact-shadows": {
+   "game": "Control",
+   "setting": "Ray-traced contact shadows",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-contact-shadows-003-off.jpg"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-contact-shadows-003-on.jpg"
+   ],
+   "look": "Small debris on the floor gets accurate shadows where it touches.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/control-rtx-ray-tracing-dlss-out-now/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.765
+   ],
+   "zoom": 2.5
+  },
+  "mc-crystal-palace-global-illumination": {
+   "game": "Minecraft",
+   "setting": "Ray tracing in Minecraft",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-global-illumination-001-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-global-illumination-001-rtx-on.jpg"
+   ],
+   "look": "The same blocks, but sunlight now bounces through the cave.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/minecraft-with-rtx-beta-out-now-download-play/",
+   "ratio": 1.778,
+   "focus": [
+    0.286,
+    0.833
+   ]
+  },
+  "mc-razzleberries-texture-showcase": {
+   "game": "Minecraft",
+   "setting": "Ray tracing with physically based materials",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-razzleberries-texture-showcase-001-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-razzleberries-texture-showcase-001-rtx-on.jpg"
+   ],
+   "look": "Stone, gold and glass each respond to light in their own way.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/minecraft-with-rtx-beta-out-now-download-play/",
+   "ratio": 1.868,
+   "focus": [
+    0.442,
+    0.502
+   ]
+  },
+  "mc-crystal-palace-emissive-blocks": {
+   "game": "Minecraft",
+   "setting": "Glowing materials",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-emissive-blocks-001-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-emissive-blocks-001-rtx-on.jpg"
+   ],
+   "look": "The ores become real light sources that light the wall next to them.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/minecraft-with-rtx-beta-out-now-download-play/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.167
+   ]
+  },
+  "mc-crystal-palace-atmospheric-effects": {
+   "game": "Minecraft",
+   "setting": "Atmosphere",
+   "before": [
+    "Ray tracing off",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-atmospheric-effects-001-rtx-off.jpg"
+   ],
+   "after": [
+    "Ray tracing on",
+    "https://images.nvidia.com/geforce-com/international/images/minecraft-with-rtx/minecraft-with-rtx-beta-crystal-palace-atmospheric-effects-001-rtx-on.jpg"
+   ],
+   "look": "Distance fades through haze and the sun spreads through the air.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/minecraft-with-rtx-beta-out-now-download-play/",
+   "ratio": 1.778,
+   "focus": [
+    0.799,
+    0.702
+   ]
+  },
+  "sottr-level-of-detail": {
+   "game": "Shadow of the Tomb Raider",
+   "setting": "Level of detail",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-level-of-detail-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-level-of-detail-001-ultra.png"
+   ],
+   "look": "Low swaps distant plants and props for simpler models sooner.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/shadow-of-the-tomb-raider-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.367,
+    0.6
+   ],
+   "zoom": 2.5
+  },
+  "r6-lod-quality": {
+   "game": "Rainbow Six Siege",
+   "setting": "Level of detail at range",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-rainbow-six-siege/tom-clancys-rainbow-six-siege-lod-quality-001-low.png"
+   ],
+   "after": [
+    "Very High",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-rainbow-six-siege/tom-clancys-rainbow-six-siege-lod-quality-001-very-high.png"
+   ],
+   "look": "The trees behind the silos keep their full shape for longer.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-rainbow-six-siege-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.167
+   ],
+   "zoom": 2.5
+  },
+  "nw-world-detail-distance": {
+   "game": "Neverwinter",
+   "setting": "World detail distance",
+   "before": [
+    "25",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/world%20detail%20dis%2025.png"
+   ],
+   "after": [
+    "200",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/world%20detail%20dis%20200.png"
+   ],
+   "look": "The castle on the hill is a flat outline until the distance goes up.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/neverwinter-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.426
+   ]
+  },
+  "fo4-distant-object-detail": {
+   "game": "Fallout 4",
+   "setting": "Distant object detail",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-distant-object-detail-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-distant-object-detail-001-ultra.png"
+   ],
+   "look": "Far buildings gain windows and ledges instead of plain blocks.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.199,
+    0.215
+   ],
+   "zoom": 2.5
+  },
+  "tf2-model-detail": {
+   "game": "Titanfall 2",
+   "setting": "Model detail",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/titanfall-2/titanfall-2-model-detail-001-low.png"
+   ],
+   "after": [
+    "High",
+    "https://images.nvidia.com/geforce-com/international/images/titanfall-2/titanfall-2-model-detail-001-high.png"
+   ],
+   "look": "The cliffs lose their rounded, simplified shape.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/titanfall-2-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.556,
+    0.291
+   ],
+   "zoom": 1.8
+  },
+  "bo3-mesh-quality": {
+   "game": "Call of Duty: Black Ops III",
+   "setting": "Mesh quality",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/call-of-duty-black-ops-3/call-of-duty-black-ops-3-mesh-quality-001-low.png"
+   ],
+   "after": [
+    "High",
+    "https://images.nvidia.com/geforce-com/international/images/call-of-duty-black-ops-3/call-of-duty-black-ops-3-mesh-quality-001-high.png"
+   ],
+   "look": "Compare the branches and the vehicle edges. The saving is hard to spot, which is the aim.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/call-of-duty-black-ops-3-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.239,
+    0.167
+   ],
+   "zoom": 2.5
+  },
+  "fc4-geometry-quality": {
+   "game": "Far Cry 4",
+   "setting": "Geometry quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-geometry-quality-001-low.png"
+   ],
+   "after": [
+    "Very High",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-geometry-quality-001-very-high.png"
+   ],
+   "look": "The hillside gains trees and rock detail.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.649,
+    0.191
+   ],
+   "zoom": 2.5
+  },
+  "gta5-extended-distance-scaling": {
+   "game": "Grand Theft Auto V",
+   "setting": "Extended distance scaling",
+   "before": [
+    "0%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-extended-distance-scaling-001-0-percent.png"
+   ],
+   "after": [
+    "100%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-extended-distance-scaling-001-100-percent.png"
+   ],
+   "look": "Rooftops and streets across the city keep their small details.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.72,
+    0.581
+   ]
+  },
+  "fo4-ugridstoload-tweak": {
+   "game": "Fallout 4",
+   "setting": "Loaded area around the player",
+   "before": [
+    "5",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-ugrids-001-ugrids-005.png"
+   ],
+   "after": [
+    "11",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-ugrids-001-ugrids-011.png"
+   ],
+   "look": "More of the city is loaded in full. The far shore fills with real buildings.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.523,
+    0.463
+   ],
+   "zoom": 1.8
+  },
+  "gta5-high-detail-streaming-while-flying": {
+   "game": "Grand Theft Auto V",
+   "setting": "Streaming while flying",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-high-detail-streaming-while-flying-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-high-detail-streaming-while-flying-001-on.png"
+   ],
+   "look": "Bushes, fences and buildings load in time at aircraft speed.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.833
+   ]
+  },
+  "div-extra-streaming-distance": {
+   "game": "The Division",
+   "setting": "Streaming distance",
+   "before": [
+    "0%",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-extra-streaming-distance-001-0-percent.png"
+   ],
+   "after": [
+    "100%",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-extra-streaming-distance-001-100-percent.png"
+   ],
+   "look": "Objects further down the street load earlier.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-the-division-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.569,
+    0.409
+   ],
+   "zoom": 2.5
+  },
+  "fo4-item-fade": {
+   "game": "Fallout 4",
+   "setting": "Item fade distance",
+   "before": [
+    "Detail Level #1",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-item-fade-001-001.png"
+   ],
+   "after": [
+    "Detail Level #12",
+    "https://images.nvidia.com/geforce-com/international/images/fallout-4/fallout-4-item-fade-001-012.png"
+   ],
+   "look": "Loose items on the road vanish at range on the low setting.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/fallout-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.767,
+    0.772
+   ],
+   "zoom": 1.8
+  },
+  "gta5-grass-quality": {
+   "game": "Grand Theft Auto V",
+   "setting": "Grass quality",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-grass-quality-001-normal.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-grass-quality-001-high.png"
+   ],
+   "look": "Bare ground becomes a meadow. Every plant is extra drawing work.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.304,
+    0.833
+   ]
+  },
+  "w3-foliage-visibility": {
+   "game": "The Witcher 3",
+   "setting": "Foliage distance",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-foliage-visibility-range-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-foliage-visibility-range-001-ultra.png"
+   ],
+   "look": "The wheat field in the distance is flat paint on Low and real plants on Ultra.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.317
+   ],
+   "zoom": 1.8
+  },
+  "fc4-vegetation-quality": {
+   "game": "Far Cry 4",
+   "setting": "Vegetation quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-vegetation-quality-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-vegetation-quality-001-ultra.png"
+   ],
+   "look": "Trees gain denser branches and better leaf lighting.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.451,
+    0.181
+   ]
+  },
+  "fc4-tree-relief": {
+   "game": "Far Cry 4",
+   "setting": "Bark relief",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-tree-relief-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-tree-relief-001-on.png"
+   ],
+   "look": "The bark gets real depth, and the shadows bend over it.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.467,
+    0.68
+   ]
+  },
+  "d2-wind-impulse": {
+   "game": "Destiny 2",
+   "setting": "Plants that react",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-wind-impulse-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-wind-impulse-001-on.png"
+   ],
+   "look": "Grass bends away from movement and explosions instead of only swaying.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/destiny-2-pc-graphics-and-performance-guide/",
+   "ratio": 1.797,
+   "focus": [
+    0.204,
+    0.707
+   ],
+   "zoom": 1.8
+  },
+  "fc4-terrain-quality": {
+   "game": "Far Cry 4",
+   "setting": "Terrain quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-terrain-quality-001-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/far-cry-4/far-cry-4-terrain-quality-001-ultra.png"
+   ],
+   "look": "The cliff gains ridges and rock detail that Low smooths away.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/far-cry-4-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.761,
+    0.452
+   ]
+  },
+  "codg-terrain": {
+   "game": "Call of Duty: Ghosts",
+   "setting": "Terrain detail",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/comparisons/call-of-duty-ghosts-gp-guide/terrain%20detail/4/off.png"
+   ],
+   "after": [
+    "Extra",
+    "https://international.download.nvidia.com/geforce-com/international/comparisons/call-of-duty-ghosts-gp-guide/terrain%20detail/4/extra.png"
+   ],
+   "look": "The mossy rock gets real bumps in place of a flat surface.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/call-of-duty-ghosts-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.694,
+    0.357
+   ]
+  },
+  "wd-water": {
+   "game": "Watch Dogs",
+   "setting": "Water quality",
+   "before": [
+    "Low",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-water-01-low.png"
+   ],
+   "after": [
+    "Ultra",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-water-01-ultra.png"
+   ],
+   "look": "Repeating waves become layered ripples that reflect the trees.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.678
+   ]
+  },
+  "jc3-water-tessellation": {
+   "game": "Just Cause 3",
+   "setting": "Water tessellation",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-water-tessellation-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-water-tessellation-001-on.png"
+   ],
+   "look": "Waves become real shapes, so the sun glitters across them.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/just-cause-3-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.581,
+    0.698
+   ]
+  },
+  "jc3-water-quality": {
+   "game": "Just Cause 3",
+   "setting": "Water detail",
+   "before": [
+    "Low",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-water-detail-001-low.png"
+   ],
+   "after": [
+    "Very High",
+    "https://images.nvidia.com/geforce-com/international/images/just-cause-3/just-cause-3-water-detail-001-very-high.png"
+   ],
+   "look": "The shallows gain foam and better transparency near the rocks.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/just-cause-3-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.758,
+    0.724
+   ]
+  },
+  "mgsv-volumetric-clouds": {
+   "game": "Metal Gear Solid V",
+   "setting": "Volumetric clouds",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/metal-gear-solid-v-the-phantom-pain/metal-gear-solid-v-the-phantom-pain-volumetric-clouds-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/metal-gear-solid-v-the-phantom-pain/metal-gear-solid-v-the-phantom-pain-volumetric-clouds-001-on.png"
+   ],
+   "look": "An empty night sky fills with drifting cloud.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/metal-gear-solid-v-the-phantom-pain-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.833,
+    0.47
+   ]
+  },
+  "w3-anti-aliasing": {
+   "game": "The Witcher 3",
+   "setting": "Anti-aliasing",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-anti-aliasing-001-off-1920x1080.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-anti-aliasing-001-on-1920x1080.png"
+   ],
+   "look": "Look at the thin branches and windmill sail. The stair-steps are smoothed.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.395,
+    0.407
+   ],
+   "zoom": 2.5
+  },
+  "div-post-fx-aa": {
+   "game": "The Division",
+   "setting": "SMAA",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-post-fx-aa-001-off.png"
+   ],
+   "after": [
+    "SMAA 1x High",
+    "https://images.nvidia.com/geforce-com/international/images/tom-clancys-the-division/tom-clancys-the-division-post-fx-aa-001-smaa-1x-high.png"
+   ],
+   "look": "The building edges and wires lose their jagged steps.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/tom-clancys-the-division-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.833,
+    0.167
+   ],
+   "zoom": 2.5
+  },
+  "d2-anti-aliasing": {
+   "game": "Destiny 2",
+   "setting": "FXAA",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-anti-aliasing-001-off-1920x1080.png"
+   ],
+   "after": [
+    "FXAA",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-anti-aliasing-001-fxaa-1920x1080.png"
+   ],
+   "look": "Edges soften, and so does the fine detail. That is the price of FXAA.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/destiny-2-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.471,
+    0.585
+   ],
+   "zoom": 2.5
+  },
+  "wd-supersampling": {
+   "game": "Watch Dogs",
+   "setting": "Supersampling",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-supersampling-01-supersampling-off-msaa4x.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/watch-dogs/watch-dogs-supersampling-01-supersampling-on.png"
+   ],
+   "look": "The leaves become fine and stable. It is also the most expensive way to get there.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.417,
+    0.219
+   ],
+   "zoom": 2.5
+  },
+  "d2-render-resolution": {
+   "game": "Destiny 2",
+   "setting": "Render resolution",
+   "before": [
+    "25%",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-render-resolution-002-25-percent-1920x1080.png"
+   ],
+   "after": [
+    "100%",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-render-resolution-002-100-percent-1920x1080.png"
+   ],
+   "look": "At 25% the trees are a blur. This is the main lever for a slow graphics card.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/destiny-2-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.774,
+    0.167
+   ],
+   "zoom": 2.5
+  },
+  "wd2-pixel-density": {
+   "game": "Watch Dogs 2",
+   "setting": "Pixel density",
+   "before": [
+    "0.25",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-pixel-density-001-0.25.png"
+   ],
+   "after": [
+    "0.50",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-pixel-density-001-0.50.png"
+   ],
+   "look": "The flowers sharpen as more pixels are drawn before scaling up.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-2-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.357,
+    0.659
+   ]
+  },
+  "wd2-temporal-filtering": {
+   "game": "Watch Dogs 2",
+   "setting": "Temporal filtering",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-temporal-filtering-1920x1080-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/watch-dogs-2/watch-dogs-2-temporal-filtering-1920x1080-001-on.png"
+   ],
+   "look": "Each frame draws part of the pixels and reuses the rest. Fine detail softens slightly.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/watch-dogs-2-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.409,
+    0.481
+   ],
+   "zoom": 2.5
+  },
+  "w3-sharpen": {
+   "game": "The Witcher 3",
+   "setting": "Sharpening",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-sharpening-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-sharpening-001-on.png"
+   ],
+   "look": "Stone and armour look crisper with no added detail. This one is subtle.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.572,
+    0.659
+   ],
+   "zoom": 2.5
+  },
+  "d2-field-of-view": {
+   "game": "Destiny 2",
+   "setting": "Field of view",
+   "before": [
+    "55 Degrees",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-field-of-view-001-55.png"
+   ],
+   "after": [
+    "105 Degrees",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-field-of-view-001-105.png"
+   ],
+   "look": "The camera hasn't moved. A wider view shows far more, so there is more to draw.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/destiny-2-pc-graphics-and-performance-guide/",
+   "ratio": 1.797,
+   "focus": [
+    0.732,
+    0.167
+   ]
+  },
+  "d2-motion-blur": {
+   "game": "Destiny 2",
+   "setting": "Motion blur",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-motion-blur-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/destiny-2/destiny-2-motion-blur-001-on.png"
+   ],
+   "look": "The edges of the screen streak, which makes the bike feel faster.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/destiny-2-pc-graphics-and-performance-guide/",
+   "ratio": 1.797,
+   "focus": [
+    0.186,
+    0.6
+   ]
+  },
+  "dl-nvidia-depth-of-field": {
+   "game": "Dying Light",
+   "setting": "Depth of field",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/dying-light/dying-light-nvidia-depth-of-field-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/dying-light/dying-light-nvidia-depth-of-field-001-on.png"
+   ],
+   "look": "The city behind falls out of focus, so your eye goes to the character.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/dying-light-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.607,
+    0.167
+   ]
+  },
+  "w3-bloom": {
+   "game": "The Witcher 3",
+   "setting": "Bloom",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-bloom-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-bloom-001-on.png"
+   ],
+   "look": "The sun spreads a glow over the sky and rooftops.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.47,
+    0.167
+   ]
+  },
+  "sottr-lens-flares": {
+   "game": "Shadow of the Tomb Raider",
+   "setting": "Lens flare",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-lens-flares-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-lens-flares-001-on.png"
+   ],
+   "look": "The torch gains a warm flare, as if filmed through a camera.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/shadow-of-the-tomb-raider-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.479,
+    0.485
+   ]
+  },
+  "w3-vignette": {
+   "game": "The Witcher 3",
+   "setting": "Vignette",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-vignette-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-vignette-001-on.png"
+   ],
+   "look": "The corners of the screen darken.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.833,
+    0.167
+   ],
+   "zoom": 1.8
+  },
+  "w3-chromatic-aberration": {
+   "game": "The Witcher 3",
+   "setting": "Chromatic aberration",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-chromatic-aberration-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/the-witcher-3-wild-hunt/the-witcher-3-wild-hunt-chromatic-aberration-001-on.png"
+   ],
+   "look": "Thin colour fringes appear near the edges of the screen. This one is subtle.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/the-witcher-3-wild-hunt-graphics-performance-and-tweaking-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.167,
+    0.833
+   ],
+   "zoom": 2.5
+  },
+  "gta5-post-fx-quality": {
+   "game": "Grand Theft Auto V",
+   "setting": "Post-processing quality",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-post-fx-001-normal.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-post-fx-001-high.png"
+   ],
+   "look": "The glow and haze around the bridge become smoother.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.479,
+    0.807
+   ]
+  },
+  "nw-postprocessing": {
+   "game": "Neverwinter",
+   "setting": "Post-processing",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/post%20process%20off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/post%20process%20on.png"
+   ],
+   "look": "The same scene with a softer, warmer finish.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/neverwinter-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.833,
+    0.75
+   ]
+  },
+  "gta5-particles-quality": {
+   "game": "Grand Theft Auto V",
+   "setting": "Particle quality",
+   "before": [
+    "Normal",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-particles-quality-001-normal.png"
+   ],
+   "after": [
+    "High",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-particles-quality-001-high.png"
+   ],
+   "look": "The explosion throws out more smoke, fire and debris.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.611,
+    0.585
+   ]
+  },
+  "gow4-particle-spawn-rate": {
+   "game": "Gears of War 4",
+   "setting": "Particle spawn rate",
+   "before": [
+    "0",
+    "https://images.nvidia.com/geforce-com/international/images/gears-of-war-4/gears-of-war-4-particle-spawn-rate-001-zero.png"
+   ],
+   "after": [
+    "+15",
+    "https://images.nvidia.com/geforce-com/international/images/gears-of-war-4/gears-of-war-4-particle-spawn-rate-001-plus-fifteen.png"
+   ],
+   "look": "More flames and embers in the same fire.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/gears-of-war-4-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.596,
+    0.833
+   ]
+  },
+  "nw-soft-particles": {
+   "game": "Neverwinter",
+   "setting": "Soft particles",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/soft%20particles%20off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/guides/neverwinter-gp-guide/soft%20particles%20on.png"
+   ],
+   "look": "Flames fade out where they meet the logs instead of being cut off by a hard line.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/neverwinter-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.5,
+    0.435
+   ]
+  },
+  "bao-nvidia-physx": {
+   "game": "Batman: Arkham Origins",
+   "setting": "Physics effects",
+   "before": [
+    "Off",
+    "https://international.download.nvidia.com/geforce-com/international/images/batman-arkham-origins/batman-arkham-origins-nvidia-physx-comparison-1-off.png"
+   ],
+   "after": [
+    "On",
+    "https://international.download.nvidia.com/geforce-com/international/images/batman-arkham-origins/batman-arkham-origins-nvidia-physx-comparison-1-on.png"
+   ],
+   "look": "Falling snow and steam react to the characters.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/batman-arkham-origins-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.346,
+    0.65
+   ],
+   "zoom": 1.8
+  },
+  "gow4-refractions": {
+   "game": "Gears of War 4",
+   "setting": "Refraction",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/gears-of-war-4/gears-of-war-4-refractions-001-off.png"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/gears-of-war-4/gears-of-war-4-refractions-001-on.png"
+   ],
+   "look": "The creature's wet skin bends what is behind it.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/gears-of-war-4-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.542,
+    0.5
+   ]
+  },
+  "control-ray-traced-debris": {
+   "game": "Control",
+   "setting": "Lighting on debris",
+   "before": [
+    "Off",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-debris-001-off.jpg"
+   ],
+   "after": [
+    "On",
+    "https://images.nvidia.com/geforce-com/international/images/control/control-ray-traced-debris-001-on-all-rt-on.jpg"
+   ],
+   "look": "Flying debris is lit and shadowed properly in mid-air.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/control-rtx-ray-tracing-dlss-out-now/",
+   "ratio": 1.778,
+   "focus": [
+    0.503,
+    0.833
+   ],
+   "zoom": 1.8
+  },
+  "gta5-population-density": {
+   "game": "Grand Theft Auto V",
+   "setting": "Population density",
+   "before": [
+    "0%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-population-density-001-0-percent.png"
+   ],
+   "after": [
+    "100%",
+    "https://international.download.nvidia.com/geforce-com/international/images/grand-theft-auto-v/grand-theft-auto-v-pc-population-density-001-100-percent.png"
+   ],
+   "look": "More cars and people share the street.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/",
+   "ratio": 1.778,
+   "focus": [
+    0.662,
+    0.609
+   ]
+  },
+  "fac-batching": {
+   "game": "Factorio",
+   "setting": "Sprite batching",
+   "before": [
+    "Old renderer",
+    "https://cdn.factorio.com/assets/img/blog/fff-251-old-render.gif"
+   ],
+   "after": [
+    "New renderer",
+    "https://cdn.factorio.com/assets/img/blog/fff-251-new-render.gif"
+   ],
+   "look": "The old renderer copied and drew one batch at a time. The new one fills a large buffer, then sends the queued draws together.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-251",
+   "side": true
+  },
+  "fac-dol": {
+   "game": "Factorio",
+   "setting": "Memory layout",
+   "before": [
+    "One mixed list",
+    "https://cdn.factorio.com/assets/img/blog/fff-209-previous-electric-network-organisation.png"
+   ],
+   "after": [
+    "Grouped by type",
+    "https://cdn.factorio.com/assets/img/blog/fff-209-categorizing-electric-energy-sources.png"
+   ],
+   "look": "Each record shrank from 144 to 64 bytes. The team reports the electric network update became more than twice as fast.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-209",
+   "side": true
+  },
+  "fac-threads": {
+   "game": "Factorio",
+   "setting": "Update order",
+   "before": [
+    "One after another",
+    "https://cdn.factorio.com/assets/img/blog/fff-215-update-serial.png"
+   ],
+   "after": [
+    "At the same time",
+    "https://cdn.factorio.com/assets/img/blog/fff-215-update-parallel.png"
+   ],
+   "look": "A useful warning. The parallel version was slower at first, because threads kept touching the same memory.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-215",
+   "side": true
+  },
+  "fac-overdraw": {
+   "game": "Factorio",
+   "setting": "Overdraw view",
+   "before": [
+    "Every pixel counted",
+    "https://cdn.factorio.com/assets/img/blog/fff-264-overdraw.png"
+   ],
+   "after": [
+    "Transparent pixels dropped",
+    "https://cdn.factorio.com/assets/img/blog/fff-264-overdraw-discard.png"
+   ],
+   "look": "Red means a pixel was drawn ten times or more. Dropping empty pixels removes most of it, though the team saw no speed gain on modern graphics cards.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-264",
+   "ratio": 1.659
+  },
+  "fac-particles": {
+   "game": "Factorio",
+   "setting": "Particle system rewrite",
+   "before": [
+    "Old system",
+    "https://cdn.factorio.com/assets/img/blog/fff-322-nuke-left.png"
+   ],
+   "after": [
+    "New system",
+    "https://cdn.factorio.com/assets/img/blog/fff-322-nuke-right.png"
+   ],
+   "look": "Green marks full game entities. They fell from 7,769 to 786, and the slowest update went from 7 ms to 2.4 ms, plus 1.7 ms for the new particles.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-322",
+   "ratio": 1
+  },
+  "fac-tiles": {
+   "game": "Factorio",
+   "setting": "Tile transitions",
+   "before": [
+    "Off",
+    "https://cdn.factorio.com/assets/img/blog/fff-344-tile-transitions-right.png"
+   ],
+   "after": [
+    "On",
+    "https://cdn.factorio.com/assets/img/blog/fff-344-tile-transitions-left.png"
+   ],
+   "look": "The same map data. Matching edge tiles hide the square grid.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-344",
+   "ratio": 1
+  },
+  "fac-tiles-early": {
+   "game": "Factorio",
+   "setting": "Terrain tiles",
+   "before": [
+    "First version",
+    "https://cdn.factorio.com/assets/img/blog/fff-219-factorio-0.png"
+   ],
+   "after": [
+    "Version 0.3",
+    "https://cdn.factorio.com/assets/img/blog/fff-219-factorio-0-3.png"
+   ],
+   "look": "Square blocks of colour become ground with blended edges.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-219",
+   "side": true
+  },
+  "fac-scatter": {
+   "game": "Factorio",
+   "setting": "Scattered decoration",
+   "before": [
+    "Version 0.3",
+    "https://cdn.factorio.com/assets/img/blog/fff-219-factorio-0-3.png"
+   ],
+   "after": [
+    "Version 0.12",
+    "https://cdn.factorio.com/assets/img/blog/fff-219-factorio-0-12.png"
+   ],
+   "look": "Plants and rocks scattered over the ground break up the repeating tiles.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-219",
+   "side": true
+  },
+  "fac-noise": {
+   "game": "Factorio",
+   "setting": "Random and coherent noise",
+   "before": [
+    "White noise",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-white-noise.png"
+   ],
+   "after": [
+    "Perlin-style noise",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-basis-zoomin.png"
+   ],
+   "look": "White noise has no pattern. Coherent noise changes smoothly, so it can be used as hills or coastlines. Shown at three zoom levels.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-390",
+   "side": true
+  },
+  "fac-fbm": {
+   "game": "Factorio",
+   "setting": "Layered noise",
+   "before": [
+    "Single noise",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-basis-zoomin.png"
+   ],
+   "after": [
+    "Layers added together",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-fractal.png"
+   ],
+   "look": "Each step on the right adds a smaller layer, and the coastline gets more natural.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-390",
+   "side": true
+  },
+  "fac-spots": {
+   "game": "Factorio",
+   "setting": "Ore patches",
+   "before": [
+    "Plain circles",
+    "https://cdn.factorio.com/assets/img/blog/fff-258-circular-spots.png"
+   ],
+   "after": [
+    "Edges bent with noise",
+    "https://cdn.factorio.com/assets/img/blog/fff-258-blobby-spots.png"
+   ],
+   "look": "Adding noise to the shape turns neat circles into natural-looking patches.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-258",
+   "ratio": 1
+  },
+  "fac-elevation": {
+   "game": "Factorio",
+   "setting": "From height to map",
+   "before": [
+    "Height values",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-nauvis-elevation.png"
+   ],
+   "after": [
+    "Finished map",
+    "https://cdn.factorio.com/assets/blog-sync/fff-390-nauvis-actual.png"
+   ],
+   "look": "The left is raw height data. The same lakes appear on the right once terrain is placed from it.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-390",
+   "side": true
+  },
+  "fac-moisture": {
+   "game": "Factorio",
+   "setting": "Biome rules",
+   "before": [
+    "Rule chart",
+    "https://cdn.factorio.com/assets/img/blog/fff-282-rectangles.png"
+   ],
+   "after": [
+    "Test map",
+    "https://cdn.factorio.com/assets/img/blog/fff-282-moisture%2Baux-debug-map.png"
+   ],
+   "look": "Each rectangle is a terrain type, chosen by moisture and a second value. The map on the right follows the same chart.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-282",
+   "side": true
+  },
+  "fac-starts": {
+   "game": "Factorio",
+   "setting": "Several starting areas",
+   "before": [
+    "Copied and pasted",
+    "https://cdn.factorio.com/assets/img/blog/fff-215-copy-areas.png"
+   ],
+   "after": [
+    "Built into the generator",
+    "https://cdn.factorio.com/assets/img/blog/fff-215-new-starting-areas.png"
+   ],
+   "look": "Pasted areas leave visible squares. Teaching the generator about them blends them in.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-215",
+   "side": true
+  },
+  "fac-cliffs": {
+   "game": "Factorio",
+   "setting": "Cliff placement",
+   "before": [
+    "Smoothed",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-fulgora-cliffs-before.png"
+   ],
+   "after": [
+    "Not smoothed",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-fulgora-cliffs-after.png"
+   ],
+   "look": "With the smoothing step off, cliffs follow the edge of the plateau exactly.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-401",
+   "ratio": 1.333
+  },
+  "fac-terrain": {
+   "game": "Factorio",
+   "setting": "Map overhaul",
+   "before": [
+    "Version 1.1",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-cliffs-elevation-1.1.png"
+   ],
+   "after": [
+    "During the 2.0 overhaul",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-plateaus-placed.png"
+   ],
+   "look": "Thin cliff lines beside lakes become plateaus, bays and land bridges. These are two different maps.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-401",
+   "side": true
+  },
+  "fac-dunes": {
+   "game": "Factorio",
+   "setting": "Dune decals",
+   "before": [
+    "Old dunes",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-dunes-scene-before.png"
+   ],
+   "after": [
+    "New dunes",
+    "https://cdn.factorio.com/assets/blog-sync/fff-401-dunes-scene-after.png"
+   ],
+   "look": "The old dunes stand out as grey marks. The new ones only lighten or darken the sand below.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-401",
+   "ratio": 1
+  },
+  "fac-colour": {
+   "game": "Factorio",
+   "setting": "Colour correction",
+   "before": [
+    "Before",
+    "https://cdn.factorio.com/assets/img/blog/fff-320-environment-classic.png"
+   ],
+   "after": [
+    "After",
+    "https://cdn.factorio.com/assets/img/blog/fff-320-environment-corrected.png"
+   ],
+   "look": "A little more light and saturation. Trees and ground separate more clearly.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-320",
+   "ratio": 1
+  },
+  "fac-night": {
+   "game": "Factorio",
+   "setting": "Night colours",
+   "before": [
+    "Dark overlay",
+    "https://cdn.factorio.com/assets/img/blog/fff-320-night-classic.png"
+   ],
+   "after": [
+    "Colour lookup table",
+    "https://cdn.factorio.com/assets/img/blog/fff-320-night-lutty.png"
+   ],
+   "look": "Night used to be a black layer. A lookup table now cools and fades the colours instead.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-320",
+   "ratio": 1
+  },
+  "fac-train-gui": {
+   "game": "Factorio",
+   "setting": "Train screen",
+   "before": [
+    "Version 1.1.0",
+    "https://cdn.factorio.com/assets/img/blog/fff-364-train-gui-old-110.png"
+   ],
+   "after": [
+    "Redesign",
+    "https://cdn.factorio.com/assets/img/blog/fff-364-train-gui-new-1.png"
+   ],
+   "look": "A wall of map tiles gains a grouped list, so you can find a train by its route.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-364",
+   "side": true
+  },
+  "fac-path-video": {
+   "game": "Factorio",
+   "setting": "Pathfinding round a lake",
+   "before": [
+    "Plain A*",
+    "https://cdn.factorio.com/assets/img/blog/fff-317-long-pf-before.mp4"
+   ],
+   "after": [
+    "With a rough map first",
+    "https://cdn.factorio.com/assets/img/blog/fff-317-long-pf-after.mp4"
+   ],
+   "look": "The new search plans on a simplified map first (blue circles), so it already knows the way round. The developers slowed the second video down to show this. At normal speed it takes a few ticks.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-317",
+   "video": true,
+   "side": true
+  },
+  "fac-zig-video": {
+   "game": "Factorio",
+   "setting": "Movement on tile edges",
+   "before": [
+    "Before",
+    "https://cdn.factorio.com/assets/img/blog/fff-344-drone-zig-before.mp4"
+   ],
+   "after": [
+    "After",
+    "https://cdn.factorio.com/assets/img/blog/fff-344-drone-zig-after.mp4"
+   ],
+   "look": "The drone used to take an awkward route along the diagonal road. Now the game counts the blended tile edges as road too, so it drives naturally.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-344",
+   "video": true,
+   "side": true
+  },
+  "fac-bc-video": {
+   "game": "Factorio",
+   "setting": "Texture compression",
+   "before": [
+    "Uncompressed",
+    "https://cdn.factorio.com/assets/img/blog/fff-281-017-uncompressed.mp4"
+   ],
+   "after": [
+    "High quality compression",
+    "https://cdn.factorio.com/assets/img/blog/fff-281-017-high-compression.mp4"
+   ],
+   "look": "Hard to tell apart, which is the point. Sprite memory fell from about 3.5 GB to about 1 GB.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-281",
+   "video": true,
+   "side": true
+  },
+  "fac-tail-video": {
+   "game": "Factorio",
+   "setting": "Explosion trails",
+   "before": [
+    "Trail grows slowly",
+    "https://cdn.factorio.com/assets/img/blog/fff-325-no-tail.mp4"
+   ],
+   "after": [
+    "Trail starts at full length",
+    "https://cdn.factorio.com/assets/img/blog/fff-325-instant-tail.mp4"
+   ],
+   "look": "The burst reads as one sharp blast instead of a slow stream.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-325",
+   "video": true,
+   "side": true
+  },
+  "vel-linear": {
+   "game": "Veloren",
+   "setting": "Linear colour",
+   "before": [
+    "Colours used as stored",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/597826574095613962/608159397633589269/screenshot_1565066810815.png"
+   ],
+   "after": [
+    "Converted to linear first",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/597826574095613962/608159646389239819/screenshot_1565066596641.png"
+   ],
+   "look": "Lighting maths on linear colour gives deeper, truer greens. The game's colours were then retuned to suit.",
+   "credit": "Veloren contributors",
+   "source": "https://veloren.net/devblog-27/",
+   "ratio": 1.918
+  },
+  "vel-lod": {
+   "game": "Veloren",
+   "setting": "Distant terrain",
+   "before": [
+    "Before",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/450064928720814081/704810849637892096/unknown.png"
+   ],
+   "after": [
+    "After",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/450064928720814081/704810757274992745/unknown.png"
+   ],
+   "look": "Far mountains gain shadow and texture, so they match the detailed ground in front.",
+   "credit": "Veloren contributors",
+   "source": "https://veloren.net/devblog-65/",
+   "ratio": 1.895
+  },
+  "vel-path": {
+   "game": "Veloren",
+   "setting": "Straighter paths",
+   "before": [
+    "Before",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/597826574095613962/730405683001950338/unknown.png"
+   ],
+   "after": [
+    "After",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/597826574095613962/730405206474489897/unknown.png"
+   ],
+   "look": "Both paths cost the same on a grid. Preferring the straight line makes characters run naturally.",
+   "credit": "Veloren contributors",
+   "source": "https://veloren.net/devblog-75/",
+   "side": true
+  },
+  "vel-ticks": {
+   "game": "Veloren",
+   "setting": "Spreading out updates",
+   "before": [
+    "Before (left)",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/539518074106413056/881614603308630106/unknown.png"
+   ],
+   "after": [
+    "After (right)",
+    "https://s3.eu-central-2.wasabisys.com/veloren-blog/cdn/539518074106413056/881614603308630106/unknown.png"
+   ],
+   "look": "Characters nobody can see now update every 30 ticks. The regular spikes disappear.",
+   "credit": "Veloren contributors",
+   "source": "https://veloren.net/devblog-134/",
+   "single": true
+  },
+  "coi-instancing": {
+   "game": "Captain of Industry",
+   "setting": "Drawing copies in one go",
+   "before": [
+    "Old (left)",
+    "https://dl.coigame.com/content-videos/b05c3467cb054dffe3bf9aa462ecaca0c16526a4e130b60c01b1b6710e466f8b/clip.mp4"
+   ],
+   "after": [
+    "New (right)",
+    "https://dl.coigame.com/content-videos/b05c3467cb054dffe3bf9aa462ecaca0c16526a4e130b60c01b1b6710e466f8b/clip.mp4"
+   ],
+   "look": "One frame, slowed down. On the left the graphics card draws the buildings one by one. On the right it draws large groups at once. The speeds shown aren't to scale.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-31",
+   "single": true,
+   "video": true
+  },
+  "coi-forward": {
+   "game": "Captain of Industry",
+   "setting": "Deferred to forward rendering",
+   "before": [
+    "Deferred with temporal anti-aliasing",
+    "https://dl.coigame.com/content-videos/f35e064e84569a1c816e68cba44483be0354b71ce0422b9bd91be3b8fbb4c16b/clip.mp4"
+   ],
+   "after": [
+    "Forward with 8x MSAA",
+    "https://dl.coigame.com/content-videos/f35e064e84569a1c816e68cba44483be0354b71ce0422b9bd91be3b8fbb4c16b/clip.mp4"
+   ],
+   "look": "The clip switches between the two. Pipes and railings get cleaner edges, and grass stays visible much further away.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-32",
+   "single": true,
+   "video": true
+  },
+  "coi-animation": {
+   "game": "Captain of Industry",
+   "setting": "Animation stored in textures",
+   "before": [
+    "Original (red)",
+    "https://cdn.coigame.com/content-images/78bb2b750bcad6e85dfd557616e9156950f711903264af65d9e22fdbb207bfc3/image8.png?size=5"
+   ],
+   "after": [
+    "After (green)",
+    "https://cdn.coigame.com/content-images/78bb2b750bcad6e85dfd557616e9156950f711903264af65d9e22fdbb207bfc3/image8.png?size=5"
+   ],
+   "look": "Milliseconds for one frame in three real factories, so shorter is better. The gain comes from moving building animation from the processor to the graphics card.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-37",
+   "single": true
+  },
+  "coi-loading": {
+   "game": "Captain of Industry",
+   "setting": "Loading time",
+   "before": [
+    "Original (red)",
+    "https://cdn.coigame.com/content-images/bff183c02ddb2a2366ab0fa9c1ec018666119d55acaf3456d4aae3c484f76162/Gameloaddurationseconds.png?size=5"
+   ],
+   "after": [
+    "After (green)",
+    "https://cdn.coigame.com/content-images/bff183c02ddb2a2366ab0fa9c1ec018666119d55acaf3456d4aae3c484f76162/Gameloaddurationseconds.png?size=5"
+   ],
+   "look": "Seconds to load three players' saves. The largest loads 6.5 times faster.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-31",
+   "single": true
+  },
+  "coi-save-size": {
+   "game": "Captain of Industry",
+   "setting": "Save file size",
+   "before": [
+    "Original (red)",
+    "https://cdn.coigame.com/content-images/25770eb6522447be235ebb32453f0460f06d251b9413416e3240d992c360ac8c/SavefilesizeMB.png?size=5"
+   ],
+   "after": [
+    "After (green)",
+    "https://cdn.coigame.com/content-images/25770eb6522447be235ebb32453f0460f06d251b9413416e3240d992c360ac8c/SavefilesizeMB.png?size=5"
+   ],
+   "look": "Megabytes for the same three saves. Large ones shrink to about a third. Part of the drop came from fixing a leak.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-31",
+   "single": true
+  },
+  "coi-autosave": {
+   "game": "Captain of Industry",
+   "setting": "Autosave freeze",
+   "before": [
+    "Before (light blue)",
+    "https://cdn.coigame.com/content-images/29bd64ccf50ebc39f25fd768405cdb7ab205b5a90b0c12db5c3f6eb579e73514/chart-autosave-freeze.png?size=5"
+   ],
+   "after": [
+    "After (dark blue)",
+    "https://cdn.coigame.com/content-images/29bd64ccf50ebc39f25fd768405cdb7ab205b5a90b0c12db5c3f6eb579e73514/chart-autosave-freeze.png?size=5"
+   ],
+   "look": "How long the game stops while it saves. Writing to a memory buffer, not one byte at a time, cuts the wait by 20 to 46%.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-59",
+   "single": true
+  },
+  "coi-idle": {
+   "game": "Captain of Industry",
+   "setting": "Idle machines",
+   "before": [
+    "Original (red)",
+    "https://cdn.coigame.com/content-images/c7807646b1d6a07fce1e69231afada9682ba08508b6a00491108b0519d922243/Simupdatedurationfor1500idlemachinesms.png?size=5"
+   ],
+   "after": [
+    "After (green)",
+    "https://cdn.coigame.com/content-images/c7807646b1d6a07fce1e69231afada9682ba08508b6a00491108b0519d922243/Simupdatedurationfor1500idlemachinesms.png?size=5"
+   ],
+   "look": "Milliseconds to update 1,500 machines with nothing to do. They used to look for work every time. Now they only look again when their stock changes.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-37",
+   "single": true
+  },
+  "coi-benchmark": {
+   "game": "Captain of Industry",
+   "setting": "The same save, measured twice",
+   "before": [
+    "Before (blue)",
+    "https://cdn.coigame.com/content-images/af72a33534abaa78f64fa4ced07ac5ab6cc0fe2cc1f921f48de63c591623cf2b/BeforeandAfter.png?size=5"
+   ],
+   "after": [
+    "After (green)",
+    "https://cdn.coigame.com/content-images/af72a33534abaa78f64fa4ced07ac5ab6cc0fe2cc1f921f48de63c591623cf2b/BeforeandAfter.png?size=5"
+   ],
+   "look": "One late-game save with 270 vehicles, timed before and after a round of work. Overall it went from 54.8 to 61.5 fps.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-52",
+   "single": true
+  },
+  "coi-terrain-lod": {
+   "game": "Captain of Industry",
+   "setting": "Terrain level of detail",
+   "before": [
+    "Before (left)",
+    "https://cdn.coigame.com/content-images/167b17bcc881f7f32ec01847472be9127cba0cb426dd178ef299c927db466e05/terrain_rendering_optimizations.png?size=5"
+   ],
+   "after": [
+    "After (right)",
+    "https://cdn.coigame.com/content-images/167b17bcc881f7f32ec01847472be9127cba0cb426dd178ef299c927db466e05/terrain_rendering_optimizations.png?size=5"
+   ],
+   "look": "The lines mark pieces of terrain. After the change, far pieces are larger but use the same number of points, so there is less to draw.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-35",
+   "single": true
+  },
+  "rust-culling": {
+   "game": "Rust",
+   "setting": "Skipping hidden objects",
+   "before": [
+    "Culling off",
+    "https://files.facepunch.com/diogo/2017/November/30/8e647/culling-world.gif"
+   ],
+   "after": [
+    "Culling on",
+    "https://files.facepunch.com/diogo/2017/November/30/8e647/culling-world.gif"
+   ],
+   "look": "The picture flips between the two and looks the same, which is the point. Watch the numbers at the top right fall.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-188",
+   "single": true
+  },
+  "rust-imposters": {
+   "game": "Rust",
+   "setting": "Flat stand-ins for far trees",
+   "before": [
+    "Before",
+    "https://files.facepunch.com/s/8eb629790dcc.png"
+   ],
+   "after": [
+    "After",
+    "https://files.facepunch.com/s/d7a40beecf88.png"
+   ],
+   "look": "Look at the far hills. Flat pictures of trees are so cheap that forests now cover the entire map.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-198",
+   "ratio": 1.778
+  },
+  "og-imposters": {
+   "game": "Overgrowth",
+   "setting": "Flat stand-ins for trees",
+   "before": [
+    "3D trees (top)",
+    "https://cdn.wolfire.com/blog/imposter/imposterfpssmall.jpg"
+   ],
+   "after": [
+    "Some replaced (bottom)",
+    "https://cdn.wolfire.com/blog/imposter/imposterfpssmall.jpg"
+   ],
+   "look": "The scene looks almost the same, but the counter at the bottom left goes from 29 to 67 fps.",
+   "credit": "Wolfire Games",
+   "source": "https://gamedeveloper.com/programming/imposters",
+   "single": true
+  },
+  "rust-skins": {
+   "game": "Rust",
+   "setting": "Loading player skins",
+   "before": [
+    "Before (top)",
+    "https://files.facepunch.com/s/6bea792d8315.png"
+   ],
+   "after": [
+    "After (bottom)",
+    "https://files.facepunch.com/s/6bea792d8315.png"
+   ],
+   "look": "Frame time while skins load. The tall spikes go once the work moves to another thread.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-165",
+   "single": true
+  },
+  "rust-texels": {
+   "game": "Rust",
+   "setting": "Texture resolution check",
+   "before": [
+    "Before",
+    "https://files.facepunch.com/damian/1b1911b1/texel_reduction_comparison.gif"
+   ],
+   "after": [
+    "After",
+    "https://files.facepunch.com/damian/1b1911b1/texel_reduction_comparison.gif"
+   ],
+   "look": "Red marks textures far sharper than their surroundings. Blue, green and yellow are about right. Cutting the red ones saves video memory.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-182",
+   "single": true
+  },
+  "wolf-adaptive": {
+   "game": "Wolfenstein: Youngblood",
+   "setting": "Adaptive shading",
+   "before": [
+    "Off",
+    "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/news/wolfenstein-youngblood/wolfenstein-youngblood-nvidia-adaptive-shading-001-off.jpg"
+   ],
+   "after": [
+    "Performance preset",
+    "https://images.nvidia.com/aem-dam/Solutions/geforce/news/wolfenstein-youngblood/wolfenstein-youngblood-nvidia-adaptive-shading-001-performance.jpg"
+   ],
+   "look": "Plain and moving areas are shaded at lower detail. NVIDIA measured up to 15% more speed, and the change is hard to see.",
+   "credit": "NVIDIA",
+   "source": "https://www.nvidia.com/en-us/geforce/news/nvidia-adaptive-shading-a-deep-dive/",
+   "ratio": 1.778
+  },
+  "gears-coarse": {
+   "game": "Gears Tactics",
+   "setting": "Coarse shading gone wrong",
+   "before": [
+    "Off (left)",
+    "https://devblogs.microsoft.com/directx/wp-content/uploads/sites/42/2020/05/word-image-27.png"
+   ],
+   "after": [
+    "On (right)",
+    "https://devblogs.microsoft.com/directx/wp-content/uploads/sites/42/2020/05/word-image-27.png"
+   ],
+   "look": "A test the developers rejected. At one shade for each 4 x 4 block of pixels, the picture turns blocky, so they kept this step at full detail.",
+   "credit": "Microsoft and The Coalition",
+   "source": "https://devblogs.microsoft.com/directx/gears-tactics-vrs/",
+   "single": true
+  },
+  "fac-legs": {
+   "game": "Factorio",
+   "setting": "Checking for obstacles",
+   "before": [
+    "About 1,600 checks",
+    "https://cdn.factorio.com/assets/blog-sync/fff-425-spidertron-optimization-awful.png"
+   ],
+   "after": [
+    "About 70 checks",
+    "https://cdn.factorio.com/assets/blog-sync/fff-425-spidertron-optimization-better.png"
+   ],
+   "look": "A walking machine looks for somewhere to put a foot. It used to test every spot in a spiral. Now it jumps past the whole obstacle it just hit.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-425",
+   "side": true
+  },
+  "fac-robot": {
+   "game": "Factorio",
+   "setting": "Guessing between updates",
+   "before": [
+    "Real position (red)",
+    "https://cdn.factorio.com/assets/blog-sync/fff-421-robot-movement.mp4"
+   ],
+   "after": [
+    "Predicted position (ghost)",
+    "https://cdn.factorio.com/assets/blog-sync/fff-421-robot-movement.mp4"
+   ],
+   "look": "The game only updates the real robot every 20 ticks. The ghost is where it should be by now, and that is what players see.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-421",
+   "single": true,
+   "video": true
+  },
+  "coi-triplanar": {
+   "game": "Captain of Industry",
+   "setting": "Texture on steep cliffs",
+   "before": [
+    "Top-down",
+    "https://dl.coigame.com/content-videos/d8601afacabffbb75d37352f565cd001d97ed882eb0545500d3a0c41a1f47332/clip.mp4"
+   ],
+   "after": [
+    "Triplanar",
+    "https://dl.coigame.com/content-videos/d8601afacabffbb75d37352f565cd001d97ed882eb0545500d3a0c41a1f47332/clip.mp4"
+   ],
+   "look": "The clip switches between the two. Seen from above only, the texture stretches into streaks down the cliff. Projecting it from three sides fixes that.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-35",
+   "single": true,
+   "video": true
+  },
+  "coi-erosion": {
+   "game": "Captain of Industry",
+   "setting": "Simulated rain erosion",
+   "before": [
+    "Before",
+    "https://dl.coigame.com/content-videos/77dae8d9aa242a79ee9750e3948dd5c183d447eebde97caf577f62f835133cdb/clip.mp4"
+   ],
+   "after": [
+    "After",
+    "https://dl.coigame.com/content-videos/77dae8d9aa242a79ee9750e3948dd5c183d447eebde97caf577f62f835133cdb/clip.mp4"
+   ],
+   "look": "The clip switches between the two. Simulated water cuts channels down the slopes and carries loose material to the bottom.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-42",
+   "single": true,
+   "video": true
+  },
+  "coi-nodes": {
+   "game": "Captain of Industry",
+   "setting": "Map made from adjustable pieces",
+   "before": [
+    "One mountain",
+    "https://cdn.coigame.com/content-images/271e41e3292767f436b12bb54c26376057c49d517e7b30d0310e17c449f0e4fd/2024-02-28_21-09.png?size=5"
+   ],
+   "after": [
+    "Mountain copied and resized",
+    "https://cdn.coigame.com/content-images/dff84e6741d1ca54cda9612bc9017f5c23cd6c98af07a326b4d780174f08f5bd/2024-02-28_21-16.png?size=5"
+   ],
+   "look": "The island is three generated pieces: land, mountain and forest. Copy one or change its settings, and the map rebuilds around it.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-42",
+   "side": true
+  },
+  "rust-erosion": {
+   "game": "Rust",
+   "setting": "Erosion without simulation",
+   "before": [
+    "Off",
+    "https://files.facepunch.com/s/7d672c717da2.jpg"
+   ],
+   "after": [
+    "On",
+    "https://files.facepunch.com/s/501fe6eacd07.jpg"
+   ],
+   "look": "Follow the snowy ridge. A formula adds gullies, fast enough to run on every player's computer.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-59",
+   "side": true
+  },
+  "rust-warp": {
+   "game": "Rust",
+   "setting": "Distorted noise",
+   "before": [
+    "Off",
+    "https://files.facepunch.com/s/201acda5be75.jpg"
+   ],
+   "after": [
+    "On",
+    "https://files.facepunch.com/s/3e57e04b72d6.jpg"
+   ],
+   "look": "The edge of the mountain goes from regular to uneven, because the noise that shapes it is pushed around by more noise.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-59",
+   "side": true
+  },
+  "vag-bsp": {
+   "game": "Vagabond",
+   "setting": "Splitting a map into rooms",
+   "before": [
+    "Split anywhere",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/bsp_no_constraint.gif"
+   ],
+   "after": [
+    "Limited shapes",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/bsp.gif"
+   ],
+   "look": "Each cut divides one area in two. Free cuts leave thin strips. A limit on how long a piece can be gives usable rooms.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/06/23/vagabond-dungeon-cave-generation.html",
+   "side": true
+  },
+  "vag-links": {
+   "game": "Vagabond",
+   "setting": "Choosing which rooms connect",
+   "before": [
+    "Every neighbour",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/graphs.gif"
+   ],
+   "after": [
+    "Links that were kept",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/selected_edges.gif"
+   ],
+   "look": "Thin lines join all neighbouring rooms. The bold ones are the few needed to reach every room.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/06/23/vagabond-dungeon-cave-generation.html",
+   "side": true
+  },
+  "vag-caves": {
+   "game": "Vagabond",
+   "setting": "Cave walls",
+   "before": [
+    "Random noise",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/cave_initial_configuration.png"
+   ],
+   "after": [
+    "After smoothing",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation/cellular_automaton.gif"
+   ],
+   "look": "Speckled noise around the rooms clumps together into rounded cave walls after a few passes of a simple rule.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/06/23/vagabond-dungeon-cave-generation.html",
+   "side": true
+  },
+  "vag-dungeon": {
+   "game": "Vagabond",
+   "setting": "Plan to playable dungeon",
+   "before": [
+    "Rooms and links",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation-part3/previous_state.png"
+   ],
+   "after": [
+    "Finished dungeon",
+    "https://pvigier.github.io/media/img/vagabond-dungeon-cave-generation-part3/result.png"
+   ],
+   "look": "The coloured plan knows which room is which and how they join. The game then adds tiles, a door, objects and monsters.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2021/03/20/vagabond-dungeon-cave-generation-part3.html",
+   "side": true
+  },
+  "vag-laboratory": {
+   "game": "Vagabond",
+   "setting": "Furnishing a laboratory",
+   "before": [
+    "Empty",
+    "https://pvigier.github.io/media/img/room-generation-constraint-satisfaction/laboratory_empty.png"
+   ],
+   "after": [
+    "Filled by rules",
+    "https://pvigier.github.io/media/img/room-generation-constraint-satisfaction/laboratory_filled.png"
+   ],
+   "look": "The rules say what must touch a wall, what needs space in front and that every spot can be reached. A solver finds a layout that obeys them all.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2022/11/05/room-generation-using-constraint-satisfaction.html",
+   "side": true
+  },
+  "vag-dungeon-room": {
+   "game": "Vagabond",
+   "setting": "Furnishing a dungeon room",
+   "before": [
+    "Empty",
+    "https://pvigier.github.io/media/img/room-generation-constraint-satisfaction/dungeon_empty.png"
+   ],
+   "after": [
+    "Filled by rules",
+    "https://pvigier.github.io/media/img/room-generation-constraint-satisfaction/dungeon_filled.png"
+   ],
+   "look": "The same solver with a different list of objects and rules.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2022/11/05/room-generation-using-constraint-satisfaction.html",
+   "side": true
+  },
+  "vag-voronoi": {
+   "game": "Vagabond",
+   "setting": "From cells to a world map",
+   "before": [
+    "Voronoi cells",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/0/Voronoi.png"
+   ],
+   "after": [
+    "Finished map",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/0/Biome.png"
+   ],
+   "look": "Every point owns the area closest to it. The cells are evened out, then each one becomes sea, snow, forest or desert.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/12/vagabond-map-generation.html",
+   "side": true
+  },
+  "vag-relax": {
+   "game": "Vagabond",
+   "setting": "Evening out random points",
+   "before": [
+    "Random",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/0/Voronoi.png"
+   ],
+   "after": [
+    "After two passes",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/0/Voronoi_relaxed.png"
+   ],
+   "look": "Random points clump and leave gaps. After two rounds of moving each point to the middle of its cell, they are evenly spread.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/12/vagabond-map-generation.html",
+   "side": true
+  },
+  "vag-seeds": {
+   "game": "Vagabond",
+   "setting": "Two seeds",
+   "before": [
+    "One seed",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/0/Biome.png"
+   ],
+   "after": [
+    "Another seed",
+    "https://pvigier.github.io/media/img/vagabond-map-generation/3/Biome.png"
+   ],
+   "look": "The same generator with the same rules. Only the starting number changed. Cold stays in the north and warm in the south.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/12/vagabond-map-generation.html",
+   "side": true,
+   "plain": true
+  },
+  "vag-rivers": {
+   "game": "Vagabond",
+   "setting": "Adding rivers",
+   "before": [
+    "Regions only",
+    "https://pvigier.github.io/media/img/vagabond-borders-rivers-cities-roads/regions/Biome_0.png"
+   ],
+   "after": [
+    "With rivers",
+    "https://pvigier.github.io/media/img/vagabond-borders-rivers-cities-roads/rivers/Biome_0.png"
+   ],
+   "look": "Water runs from high ground to low along the edges of the cells, and small rivers join into larger ones.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/19/vagabond-borders-rivers-cities-roads.html",
+   "side": true
+  },
+  "vag-roads": {
+   "game": "Vagabond",
+   "setting": "Roads between cities",
+   "before": [
+    "One city first",
+    "https://pvigier.github.io/media/img/vagabond-borders-rivers-cities-roads/roads_star_network.png"
+   ],
+   "after": [
+    "Nearest pairs first",
+    "https://pvigier.github.io/media/img/vagabond-borders-rivers-cities-roads/roads/Biome_0.png"
+   ],
+   "look": "Only the order changed. Starting from one city makes every road lead there. Joining the closest pairs first gives a more natural network.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/19/vagabond-borders-rivers-cities-roads.html",
+   "side": true
+  },
+  "vag-streets": {
+   "game": "Vagabond",
+   "setting": "Straighter streets",
+   "before": [
+    "Shortest paths",
+    "https://pvigier.github.io/media/img/vagabond-city-generation/road_network.png"
+   ],
+   "after": [
+    "Turns cost extra",
+    "https://pvigier.github.io/media/img/vagabond-city-generation/road_network_turn_penalty.png"
+   ],
+   "look": "White shapes are buildings. Making each turn cost a little removes the wobbly corners.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2020/03/15/vagabond-city-generation.html",
+   "side": true
+  },
+  "vag-delaunay": {
+   "game": "Vagabond",
+   "setting": "Linking buildings to streets",
+   "before": [
+    "Links between neighbours",
+    "https://pvigier.github.io/media/img/vagabond-city-generation/delaunay_graph.png"
+   ],
+   "after": [
+    "Streets",
+    "https://pvigier.github.io/media/img/vagabond-city-generation/road_network_turn_penalty.png"
+   ],
+   "look": "Looking for paths only along the red links, not between every pair of buildings, cut the time from 200 ms to 20 ms.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2020/03/15/vagabond-city-generation.html",
+   "side": true
+  },
+  "vag-borders": {
+   "game": "Vagabond",
+   "setting": "Natural borders",
+   "before": [
+    "Straight edges",
+    "https://pvigier.github.io/media/img/vagabond-generating-tiles/World_borders.png"
+   ],
+   "after": [
+    "Distorted edges",
+    "https://pvigier.github.io/media/img/vagabond-generating-tiles/World_nice_borders.png"
+   ],
+   "look": "Pushing each border around with noise hides the straight sides of the cells.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/05/26/vagabond-generating-tiles.html",
+   "side": true
+  },
+  "vag-scatter": {
+   "game": "Vagabond",
+   "setting": "Placing desert objects",
+   "before": [
+    "Evenly spaced points",
+    "https://pvigier.github.io/media/img/vagabond-rasterizing-roads-rivers/poisson_disk_sampling.png"
+   ],
+   "after": [
+    "Objects on the points",
+    "https://pvigier.github.io/media/img/vagabond-rasterizing-roads-rivers/Desert.gif"
+   ],
+   "look": "The points are random, but no two are too close. Each becomes a plant, rock or bone. The right side shows several places in turn.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/06/02/vagabond-rasterizing-roads-rivers.html",
+   "side": true
+  },
+  "unx-cycle": {
+   "game": "Unexplored",
+   "setting": "Starting from a loop",
+   "before": [
+    "Empty grid",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_1.png"
+   ],
+   "after": [
+    "Main loop",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_2.png"
+   ],
+   "look": "The level begins as a ring of rooms, so there are two ways between the start and the goal. Nothing has been drawn yet.",
+   "credit": "BorisTheBrave.com",
+   "source": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "side": true
+  },
+  "unx-grammar": {
+   "game": "Unexplored",
+   "setting": "Turning ideas into rooms",
+   "before": [
+    "Abstract plan",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_5.png"
+   ],
+   "after": [
+    "Specific contents",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_6.png"
+   ],
+   "look": "Rules swap general notes such as lock or danger for real things, one spot at a time. The level still has no shape.",
+   "credit": "BorisTheBrave.com",
+   "source": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "side": true
+  },
+  "unx-level": {
+   "game": "Unexplored",
+   "setting": "From plan to level",
+   "before": [
+    "Main loop",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_2.png"
+   ],
+   "after": [
+    "Finished level",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/01/ludoscope_unexplored_12.png"
+   ],
+   "look": "The route is decided first. Walls, water and plants are added around it later.",
+   "credit": "BorisTheBrave.com",
+   "source": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "side": true
+  },
+  "unx-walk": {
+   "game": "Unexplored",
+   "setting": "A short random walk",
+   "before": [
+    "Starting point",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/03/ludoscope_unexplored_cycle_2.png"
+   ],
+   "after": [
+    "After a few random steps",
+    "https://www.boristhebrave.com/wp-content/uploads/2021/03/ludoscope_unexplored_cycle_3.png"
+   ],
+   "look": "From the green start, the generator takes a few random steps. They become the first part of the loop.",
+   "credit": "BorisTheBrave.com",
+   "source": "https://www.boristhebrave.com/2021/04/10/dungeon-generation-in-unexplored/",
+   "side": true
+  },
+  "run-templates": {
+   "game": "Runner",
+   "setting": "Filling rooms from patterns",
+   "before": [
+    "Bare rooms",
+    "https://img.itch.zone/aW1nLzE1NDMxMDU1LnBuZw==/original/9KvGU0.png"
+   ],
+   "after": [
+    "Filled from patterns",
+    "https://img.itch.zone/aW1nLzE1NDMxMTM3LmdpZg==/original/uamVsn.gif"
+   ],
+   "look": "Hand-made patterns for entrances, exits and debris are placed wherever they fit. The developer later moved on, because many of these maps had no way through.",
+   "credit": "Drew Harry, the game's developer",
+   "source": "https://drewww.itch.io/runner/devlog/699642/partition-filler-map-generation-in-runner",
+   "side": true
+  },
+  "rust-car": {
+   "game": "Rust",
+   "setting": "Network delay on a car",
+   "before": [
+    "Before",
+    "https://files.facepunch.com/s/639d35c0e130.png"
+   ],
+   "after": [
+    "After",
+    "https://files.facepunch.com/s/632f5578a8bc.png"
+   ],
+   "look": "The solid car is where the server says it is. The ghost behind it is what the player sees. After the rewrite, the two almost line up.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-196",
+   "ratio": 1.778
+  },
+  "rust-states": {
+   "game": "Rust",
+   "setting": "Animation states",
+   "before": [
+    "Before",
+    "https://files.facepunch.com/s/ac90ae1014f2.png"
+   ],
+   "after": [
+    "After",
+    "https://files.facepunch.com/s/7cdcdd48e6e9.png"
+   ],
+   "look": "Each box is a state and each line a way to switch. Sharing one set of movement clips clears most of the tangle. The new chart still had a few states to come.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-106",
+   "side": true
+  },
+  "rust-arrows": {
+   "game": "Rust",
+   "setting": "Bullet and arrow size",
+   "before": [
+    "Bullet (left)",
+    "https://files.facepunch.com/helk/2015/October/08/2015-10-08_10-12-49.png"
+   ],
+   "after": [
+    "Arrow (right)",
+    "https://files.facepunch.com/helk/2015/October/08/2015-10-08_10-12-49.png"
+   ],
+   "look": "The red shapes are the area that counts as a hit. The arrow was made generous on purpose, so a near miss still lands.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-81",
+   "single": true
+  },
+  "val-shot": {
+   "game": "VALORANT",
+   "setting": "When a shot counts",
+   "before": [
+    "Frame the shot is judged",
+    "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/048691524e9d015dfe5283cab8d4adf89766411a-963x603.jpg"
+   ],
+   "after": [
+    "Next frame, when it shows",
+    "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/66dfd55f6ebfb9e37604a84db50196c8f44d187f-963x603.jpg"
+   ],
+   "look": "The aim is on the head in the first frame. By the time the bullet trail appears, it no longer is, so the hit can look wrong.",
+   "credit": "Riot Games",
+   "source": "https://playvalorant.com/en-us/news/dev/the-state-of-hit-registration/",
+   "side": true,
+   "plain": true
+  },
+  "fac-crowd": {
+   "game": "Factorio",
+   "setting": "Crowds blocking each other",
+   "before": [
+    "Collisions on",
+    "https://cdn.factorio.com/assets/img/blog/fff-316-biters-collide.mp4"
+   ],
+   "after": [
+    "Collisions off",
+    "https://cdn.factorio.com/assets/img/blog/fff-316-biters-no-collide.mp4"
+   ],
+   "look": "The creatures used to jam behind one another. Without collisions between them they flow, and a gentle push still keeps them apart.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-316",
+   "side": true,
+   "video": true
+  },
+  "fac-spider": {
+   "game": "Factorio",
+   "setting": "Legs that find their own place",
+   "before": [
+    "Fixed legs",
+    "https://cdn.factorio.com/assets/img/blog/fff-362-spider-placement-before.mp4"
+   ],
+   "after": [
+    "Legs move to fit",
+    "https://cdn.factorio.com/assets/img/blog/fff-362-spider-placement-after.mp4"
+   ],
+   "look": "Red means it can't be placed. When each leg looks for free ground, it fits almost anywhere.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-362",
+   "side": true,
+   "video": true
+  },
+  "fac-sync": {
+   "game": "Factorio",
+   "setting": "A bug that broke multiplayer sync",
+   "before": [
+    "Sound counted",
+    "https://cdn.factorio.com/assets/img/blog/fff-54-diagram2.png"
+   ],
+   "after": [
+    "Sound left out",
+    "https://cdn.factorio.com/assets/img/blog/fff-54-diagram3.png"
+   ],
+   "look": "Look at the chest: 4 on one side, 3 on the other. Players hear different machines, so counting the sound gave them different numbers for the same object.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-54",
+   "side": true
+  },
+  "fac-smooth": {
+   "game": "Factorio",
+   "setting": "Smoothing a graph",
+   "before": [
+    "No smoothing",
+    "https://cdn.factorio.com/assets/img/blog/fff-286-graph-no-smoothing.png"
+   ],
+   "after": [
+    "Smoothed",
+    "https://cdn.factorio.com/assets/img/blog/fff-286-graph-smoothing.png"
+   ],
+   "look": "Averaging over a short time turns a wall of spikes into lines you can read.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-286",
+   "side": true
+  },
+  "fac-greybox": {
+   "game": "Factorio",
+   "setting": "Grey shapes to final art",
+   "before": [
+    "Grey test model",
+    "https://cdn.factorio.com/assets/blog-sync/fff-378-elevated-rail-idea.png"
+   ],
+   "after": [
+    "Final art",
+    "https://cdn.factorio.com/assets/blog-sync/fff-378-ramp.png"
+   ],
+   "look": "Plain shapes were enough to test how the ramp plays. The detailed art came afterwards.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-378",
+   "side": true
+  },
+  "fac-tips": {
+   "game": "Factorio",
+   "setting": "Tips for new players",
+   "before": [
+    "Version 0.6.4",
+    "https://cdn.factorio.com/assets/img/blog/fff-361-tips-0.13.png"
+   ],
+   "after": [
+    "Version 1.1",
+    "https://cdn.factorio.com/assets/img/blog/fff-361-tips-110.png"
+   ],
+   "look": "One pop-up that couldn't go back became a list you can search and open at any time.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-361",
+   "side": true
+  },
+  "fac-quickbar": {
+   "game": "Factorio",
+   "setting": "Quick access bar",
+   "before": [
+    "Fills up by itself",
+    "https://cdn.factorio.com/assets/img/blog/fff-191-bad-quickbar.png"
+   ],
+   "after": [
+    "Shortcuts only",
+    "https://cdn.factorio.com/assets/img/blog/fff-191-good-quickbar.png"
+   ],
+   "look": "Red arrows point at items the game put there by itself. In the proposed design, every slot is one the player chose.",
+   "credit": "Wube Software",
+   "source": "https://factorio.com/blog/post/fff-191",
+   "side": true
+  },
+  "coi-rail": {
+   "game": "Captain of Industry",
+   "setting": "Track pieces or free curves",
+   "before": [
+    "Fixed pieces (left)",
+    "https://cdn.coigame.com/content-images/64e2e983b6a51f94600aa5d3021d02acd955ac0aee1820d76b8fd75f05099a23/Discretevscontinuousrail.png?size=5"
+   ],
+   "after": [
+    "Free curve (right)",
+    "https://cdn.coigame.com/content-images/64e2e983b6a51f94600aa5d3021d02acd955ac0aee1820d76b8fd75f05099a23/Discretevscontinuousrail.png?size=5"
+   ],
+   "look": "On the left, ready-made pieces click together. On the right, one curve is shaped by the blue handles.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-45",
+   "single": true
+  },
+  "coi-products": {
+   "game": "Captain of Industry",
+   "setting": "Simpler models that look better",
+   "before": [
+    "Old model (bottom row)",
+    "https://cdn.coigame.com/content-images/6ab51eb77d73d53e138831a5898520621869c9f37581a8931e5c1e35fa6b6c93/Pastedimage20260710222314.png?size=5"
+   ],
+   "after": [
+    "Final model (top row)",
+    "https://cdn.coigame.com/content-images/6ab51eb77d73d53e138831a5898520621869c9f37581a8931e5c1e35fa6b6c93/Pastedimage20260710222314.png?size=5"
+   ],
+   "look": "The numbers are triangle counts. Most models drop to a small part of the old count and still look cleaner.",
+   "credit": "MaFi Games",
+   "source": "https://www.captain-of-industry.com/post/cd-56",
+   "single": true
+  },
+  "rust-sleeves": {
+   "game": "Rust",
+   "setting": "Stretching at the shoulder",
+   "before": [
+    "Old (left)",
+    "https://files.facepunch.com/taylor/2016/01/Comparison.jpg"
+   ],
+   "after": [
+    "New (right)",
+    "https://files.facepunch.com/taylor/2016/01/Comparison.jpg"
+   ],
+   "look": "Look at the raised shoulder. The stretched streaks are reduced after the bone weights were reworked.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-95",
+   "single": true
+  },
+  "rust-head": {
+   "game": "Rust",
+   "setting": "Resculpting a head",
+   "before": [
+    "Old head (right)",
+    "https://files.facepunch.com/taylor/2015/10/Devblog83_HeadUpdate.png"
+   ],
+   "after": [
+    "New head (left and centre)",
+    "https://files.facepunch.com/taylor/2015/10/Devblog83_HeadUpdate.png"
+   ],
+   "look": "The new sculpt stays smooth on purpose, so the large shapes are easy to change. Pores and wrinkles come last.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-83",
+   "single": true
+  },
+  "rust-filter": {
+   "game": "Rust",
+   "setting": "Scaling up the screen",
+   "before": [
+    "No filter (left)",
+    "https://files.facepunch.com/diogo/2017/September/14/34cdd/upscaling-issues.png"
+   ],
+   "after": [
+    "Bilinear filter (right)",
+    "https://files.facepunch.com/diogo/2017/September/14/34cdd/upscaling-issues.png"
+   ],
+   "look": "Small text breaks up when pixels are copied as they are. Blending neighbouring pixels keeps it readable.",
+   "credit": "Facepunch Studios",
+   "source": "https://rust.facepunch.com/news/devblog-177",
+   "single": true
+  },
+  "vag-light": {
+   "game": "Vagabond",
+   "setting": "How a light fades",
+   "before": [
+    "Straight line",
+    "https://pvigier.github.io/media/img/vagabond-2d-light-system/linear.png"
+   ],
+   "after": [
+    "Squared",
+    "https://pvigier.github.io/media/img/vagabond-2d-light-system/quadratic.png"
+   ],
+   "look": "A straight fade leaves a visible rim. Squaring it lets the light melt into the dark.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2019/07/28/vagabond-2d-light-system.html",
+   "side": true
+  },
+  "vag-crumble": {
+   "game": "Vagabond",
+   "setting": "A monster falling apart",
+   "before": [
+    "Falls as one layer",
+    "https://pvigier.github.io/media/img/procedural-death-animation-with-falling-sand-automata/death_animation.gif"
+   ],
+   "after": [
+    "Three layers, faster",
+    "https://pvigier.github.io/media/img/procedural-death-animation-with-falling-sand-automata/death_animation_3d_speed.gif"
+   ],
+   "look": "Each pixel falls like a grain of sand. With more layers and speed, holes open up as the body collapses.",
+   "credit": "Pierre Vigier, the game's developer",
+   "source": "https://pvigier.github.io/2020/12/12/procedural-death-animation-with-falling-sand-automata.html",
+   "side": true
+  }
+ },
+ "groups": [
+  {
+   "name": "Textures and surfaces",
+   "items": [
+    "w3-texture-quality",
+    "fo4-anisotropic-filtering",
+    "tf2-texture-filtering",
+    "w3-texture-quality-mip-map-bias",
+    "div-parallax-mapping",
+    "codg-normal",
+    "gta5-tessellation",
+    "acu-nvidia-advanced-tessellation",
+    "gta5-shader-quality",
+    "wd-shader",
+    "metro-skin-shading",
+    "metro-light-material-interaction",
+    "w3-nvidia-hairworks",
+    "codg-fur",
+    "fo4-wetness"
+   ]
+  },
+  {
+   "name": "Light and shadow",
+   "items": [
+    "w3-ambient-occlusion",
+    "acu-ambient-occlusion",
+    "jc3-global-illumination",
+    "sottr-volumetric-lighting",
+    "wd2-san-francisco-fog",
+    "w3-light-shafts",
+    "fc4-godrays",
+    "fc4-lighting-quality",
+    "ac-syndicate-shadow-quality",
+    "gta5-soft-shadows",
+    "div-contact-shadows",
+    "gta5-extended-shadow-distance",
+    "div-spot-shadow-count",
+    "wd2-headlight-shadows",
+    "w3-shadow-quality"
+   ]
+  },
+  {
+   "name": "Reflections",
+   "items": [
+    "wd2-screen-space-reflections",
+    "jc3-screen-space-reflections",
+    "gta5-reflection-quality",
+    "gta5-reflection-msaa",
+    "control-ray-traced-reflections",
+    "control-ray-traced-transparent-reflections"
+   ]
+  },
+  {
+   "name": "Ray tracing",
+   "items": [
+    "cp-cardboard",
+    "cp-shadows2",
+    "cp-porschedof",
+    "aw2-diner",
+    "aw2-multi-bounce-ray-lighting",
+    "control-ray-traced-indirect-diffuse-lighting",
+    "control-ray-traced-contact-shadows",
+    "mc-crystal-palace-global-illumination",
+    "mc-razzleberries-texture-showcase",
+    "mc-crystal-palace-emissive-blocks",
+    "mc-crystal-palace-atmospheric-effects"
+   ]
+  },
+  {
+   "name": "Detail and distance",
+   "items": [
+    "sottr-level-of-detail",
+    "r6-lod-quality",
+    "nw-world-detail-distance",
+    "fo4-distant-object-detail",
+    "tf2-model-detail",
+    "bo3-mesh-quality",
+    "fc4-geometry-quality",
+    "gta5-extended-distance-scaling",
+    "fo4-ugridstoload-tweak",
+    "gta5-high-detail-streaming-while-flying",
+    "div-extra-streaming-distance",
+    "fo4-item-fade"
+   ]
+  },
+  {
+   "name": "Plants and terrain",
+   "items": [
+    "gta5-grass-quality",
+    "w3-foliage-visibility",
+    "fc4-vegetation-quality",
+    "fc4-tree-relief",
+    "d2-wind-impulse",
+    "fc4-terrain-quality",
+    "codg-terrain"
+   ]
+  },
+  {
+   "name": "Water and sky",
+   "items": [
+    "wd-water",
+    "jc3-water-tessellation",
+    "jc3-water-quality",
+    "mgsv-volumetric-clouds"
+   ]
+  },
+  {
+   "name": "Sharpness and resolution",
+   "items": [
+    "w3-anti-aliasing",
+    "div-post-fx-aa",
+    "d2-anti-aliasing",
+    "wd-supersampling",
+    "d2-render-resolution",
+    "wd2-pixel-density",
+    "wd2-temporal-filtering",
+    "w3-sharpen"
+   ]
+  },
+  {
+   "name": "Camera",
+   "items": [
+    "d2-field-of-view",
+    "d2-motion-blur",
+    "dl-nvidia-depth-of-field",
+    "w3-bloom",
+    "sottr-lens-flares",
+    "w3-vignette",
+    "w3-chromatic-aberration",
+    "gta5-post-fx-quality",
+    "nw-postprocessing"
+   ]
+  },
+  {
+   "name": "Effects and crowds",
+   "items": [
+    "gta5-particles-quality",
+    "gow4-particle-spawn-rate",
+    "nw-soft-particles",
+    "bao-nvidia-physx",
+    "gow4-refractions",
+    "control-ray-traced-debris",
+    "gta5-population-density"
+   ]
+  },
+  {
+   "name": "Developer blogs: speed",
+   "items": [
+    "fac-batching",
+    "fac-dol",
+    "fac-threads",
+    "fac-overdraw",
+    "fac-particles",
+    "fac-bc-video",
+    "vel-lod",
+    "vel-ticks",
+    "coi-instancing",
+    "coi-forward",
+    "coi-animation",
+    "coi-loading",
+    "coi-save-size",
+    "coi-autosave",
+    "coi-idle",
+    "coi-benchmark",
+    "coi-terrain-lod",
+    "rust-culling",
+    "rust-imposters",
+    "og-imposters",
+    "rust-skins",
+    "rust-texels",
+    "wolf-adaptive",
+    "gears-coarse",
+    "fac-legs",
+    "fac-robot"
+   ]
+  },
+  {
+   "name": "Developer blogs: worlds",
+   "items": [
+    "fac-tiles",
+    "fac-tiles-early",
+    "fac-scatter",
+    "fac-noise",
+    "fac-fbm",
+    "fac-spots",
+    "fac-elevation",
+    "fac-moisture",
+    "fac-starts",
+    "fac-cliffs",
+    "fac-terrain",
+    "fac-dunes",
+    "coi-triplanar",
+    "coi-erosion",
+    "coi-nodes",
+    "rust-erosion",
+    "rust-warp",
+    "vag-bsp",
+    "vag-links",
+    "vag-caves",
+    "vag-dungeon",
+    "vag-laboratory",
+    "vag-dungeon-room",
+    "vag-voronoi",
+    "vag-relax",
+    "vag-seeds",
+    "vag-rivers",
+    "vag-roads",
+    "vag-streets",
+    "vag-delaunay",
+    "vag-borders",
+    "vag-scatter",
+    "unx-cycle",
+    "unx-grammar",
+    "unx-level",
+    "unx-walk",
+    "run-templates"
+   ]
+  },
+  {
+   "name": "Developer blogs: play",
+   "items": [
+    "fac-colour",
+    "fac-night",
+    "fac-train-gui",
+    "fac-path-video",
+    "fac-zig-video",
+    "fac-tail-video",
+    "vel-linear",
+    "vel-path",
+    "rust-car",
+    "rust-states",
+    "rust-arrows",
+    "val-shot",
+    "fac-crowd",
+    "fac-spider",
+    "fac-sync",
+    "fac-smooth",
+    "fac-greybox",
+    "fac-tips",
+    "fac-quickbar",
+    "coi-rail",
+    "coi-products",
+    "rust-sleeves",
+    "rust-head",
+    "rust-filter",
+    "vag-light",
+    "vag-crumble"
+   ]
+  }
+ ],
+ "terms": {
+  "Frame budget": {
+   "pairs": [
+    {
+     "id": "fac-particles",
+     "related": true
+    }
+   ],
+   "note": "One system measured against its slice of the frame."
+  },
+  "Optimisation plan": {
+   "pairs": [
+    {
+     "id": "fac-particles",
+     "related": true
+    }
+   ],
+   "note": "What a good result looks like: one change, with a number before and after."
+  },
+  "Performance profiling": {
+   "pairs": [
+    {
+     "id": "fac-overdraw"
+    }
+   ],
+   "note": "A profiler view turns a guess into a picture."
+  },
+  "CPU bound or GPU bound": {
+   "pairs": [
+    {
+     "id": "d2-render-resolution"
+    }
+   ],
+   "note": "This is the quick test. If the low version runs much faster, the graphics card was the limit."
+  },
+  "Draw call batching": {
+   "pairs": [
+    {
+     "id": "fac-batching"
+    }
+   ]
+  },
+  "Overdraw": {
+   "pairs": [
+    {
+     "id": "fac-overdraw"
+    }
+   ]
+  },
+  "Shader optimisation": {
+   "pairs": [
+    {
+     "id": "gta5-shader-quality"
+    },
+    {
+     "id": "wd-shader"
+    }
+   ],
+   "note": "What you give up when you choose the cheaper shader."
+  },
+  "Texture streaming and mipmaps": {
+   "pairs": [
+    {
+     "id": "div-extra-streaming-distance"
+    },
+    {
+     "id": "w3-texture-quality-mip-map-bias"
+    }
+   ]
+  },
+  "Texture compression": {
+   "pairs": [
+    {
+     "id": "fac-bc-video"
+    }
+   ]
+  },
+  "Mesh optimisation": {
+   "pairs": [
+    {
+     "id": "bo3-mesh-quality"
+    },
+    {
+     "id": "tf2-model-detail"
+    }
+   ]
+  },
+  "Hierarchical LOD": {
+   "pairs": [
+    {
+     "id": "fo4-distant-object-detail"
+    },
+    {
+     "id": "nw-world-detail-distance"
+    }
+   ]
+  },
+  "Dynamic resolution": {
+   "pairs": [
+    {
+     "id": "d2-render-resolution"
+    }
+   ],
+   "note": "Two fixed resolutions, one tiny and one full. Dynamic resolution moves between milder steps."
+  },
+  "Temporal upscaling": {
+   "pairs": [
+    {
+     "id": "wd2-temporal-filtering"
+    }
+   ],
+   "note": "An early relative of today's upscalers, built on the same idea."
+  },
+  "Half-resolution effects": {
+   "pairs": [
+    {
+     "id": "wd2-pixel-density",
+     "related": true
+    }
+   ],
+   "note": "Here the whole frame is reduced. The technique does this only for soft effects, where nobody notices."
+  },
+  "Shadow cost": {
+   "pairs": [
+    {
+     "id": "w3-shadow-quality"
+    },
+    {
+     "id": "div-spot-shadow-count"
+    },
+    {
+     "id": "gta5-extended-shadow-distance"
+    }
+   ]
+  },
+  "Data-oriented design": {
+   "pairs": [
+    {
+     "id": "fac-dol"
+    }
+   ]
+  },
+  "SIMD": {
+   "pairs": [
+    {
+     "id": "fac-dol",
+     "related": true
+    }
+   ],
+   "note": "Grouping the same type together is the layout SIMD needs."
+  },
+  "Frame allocator": {
+   "pairs": [
+    {
+     "id": "fac-particles",
+     "related": true
+    }
+   ],
+   "note": "A related memory fix: particle memory is recycled instead of allocated each time."
+  },
+  "Particle cost": {
+   "pairs": [
+    {
+     "id": "fac-particles"
+    },
+    {
+     "id": "gta5-particles-quality"
+    }
+   ]
+  },
+  "Level streaming": {
+   "pairs": [
+    {
+     "id": "fo4-ugridstoload-tweak"
+    },
+    {
+     "id": "gta5-high-detail-streaming-while-flying"
+    }
+   ]
+  },
+  "Memory budget": {
+   "pairs": [
+    {
+     "id": "w3-texture-quality"
+    }
+   ],
+   "note": "Textures are often the largest part of video memory."
+  },
+  "Build size": {
+   "pairs": [
+    {
+     "id": "fac-bc-video",
+     "related": true
+    }
+   ],
+   "note": "Smaller textures usually shrink the download too."
+  },
+  "Object pooling": {
+   "pairs": [
+    {
+     "id": "fac-particles"
+    }
+   ],
+   "note": "The rewrite also recycles blocks of particle memory instead of allocating new ones."
+  },
+  "Generation pipeline": {
+   "pairs": [
+    {
+     "id": "fac-elevation"
+    },
+    {
+     "id": "fac-starts"
+    }
+   ]
+  },
+  "Biome map": {
+   "pairs": [
+    {
+     "id": "fac-moisture"
+    }
+   ]
+  },
+  "Infinite chunked world": {
+   "pairs": [
+    {
+     "id": "fo4-ugridstoload-tweak",
+     "related": true
+    }
+   ],
+   "note": "The same idea of loading a grid of cells around the player, in a hand-made world."
+  },
+  "Autotiling": {
+   "pairs": [
+    {
+     "id": "fac-tiles"
+    },
+    {
+     "id": "fac-tiles-early"
+    }
+   ]
+  },
+  "Hex tiling for textures": {
+   "pairs": [
+    {
+     "id": "fac-scatter",
+     "related": true
+    }
+   ],
+   "note": "A different fix for the same problem of visible repetition."
+  },
+  "Generator validation": {
+   "pairs": [
+    {
+     "id": "fac-cliffs",
+     "related": true
+    }
+   ],
+   "note": "A flaw found by looking at the generator's output, then fixed at its source."
+  },
+  "Perceptual variety": {
+   "pairs": [
+    {
+     "id": "fac-scatter"
+    }
+   ]
+  },
+  "Colour interpolation": {
+   "pairs": [
+    {
+     "id": "vel-linear",
+     "related": true
+    }
+   ],
+   "note": "The same cause: colour maths goes wrong unless values are linear."
+  },
+  "Pathfinding": {
+   "pairs": [
+    {
+     "id": "fac-path-video"
+    },
+    {
+     "id": "vel-path"
+    }
+   ]
+  },
+  "Entity component system (ECS)": {
+   "pairs": [
+    {
+     "id": "fac-dol",
+     "related": true
+    }
+   ],
+   "note": "The memory layout an ECS gives you."
+  },
+  "Game feel": {
+   "pairs": [
+    {
+     "id": "fac-tail-video"
+    },
+    {
+     "id": "d2-motion-blur"
+    }
+   ]
+  },
+  "Camera system": {
+   "pairs": [
+    {
+     "id": "d2-field-of-view"
+    },
+    {
+     "id": "dl-nvidia-depth-of-field"
+    },
+    {
+     "id": "d2-motion-blur"
+    }
+   ]
+  },
+  "Virtualised geometry": {
+   "pairs": [
+    {
+     "id": "nw-world-detail-distance",
+     "related": true
+    }
+   ],
+   "note": "The distance cut-off that virtualised geometry sets out to remove."
+  },
+  "High-to-low baking": {
+   "pairs": [
+    {
+     "id": "codg-normal"
+    }
+   ],
+   "note": "Baked detail at low and high quality."
+  },
+  "Decimation": {
+   "pairs": [
+    {
+     "id": "tf2-model-detail"
+    }
+   ]
+  },
+  "Collision mesh": {
+   "pairs": [
+    {
+     "id": "fac-zig-video",
+     "related": true
+    }
+   ],
+   "note": "The same idea on flat tiles: movement follows the shape you see, not the square grid."
+  },
+  "PBR metallic-roughness": {
+   "pairs": [
+    {
+     "id": "mc-razzleberries-texture-showcase"
+    },
+    {
+     "id": "metro-light-material-interaction"
+    }
+   ]
+  },
+  "BRDF (Cook-Torrance GGX)": {
+   "pairs": [
+    {
+     "id": "metro-light-material-interaction",
+     "related": true
+    }
+   ],
+   "note": "A better model of how a surface reflects light. The game may not use GGX itself."
+  },
+  "Fresnel": {
+   "pairs": [
+    {
+     "id": "control-ray-traced-transparent-reflections",
+     "related": true
+    }
+   ],
+   "note": "Glass reflecting its surroundings, which is where Fresnel shows most."
+  },
+  "Normal mapping": {
+   "pairs": [
+    {
+     "id": "codg-normal"
+    }
+   ]
+  },
+  "Image-based lighting": {
+   "pairs": [
+    {
+     "id": "control-ray-traced-reflections",
+     "related": true
+    }
+   ],
+   "note": "Pre-made reflections on the left, traced ones on the right."
+  },
+  "Subsurface scattering": {
+   "pairs": [
+    {
+     "id": "metro-skin-shading"
+    }
+   ]
+  },
+  "Parallax occlusion mapping": {
+   "pairs": [
+    {
+     "id": "div-parallax-mapping"
+    },
+    {
+     "id": "fc4-tree-relief"
+    }
+   ]
+  },
+  "Vertex animation": {
+   "pairs": [
+    {
+     "id": "d2-wind-impulse"
+    }
+   ]
+  },
+  "Water shader": {
+   "pairs": [
+    {
+     "id": "wd-water"
+    },
+    {
+     "id": "jc3-water-quality"
+    },
+    {
+     "id": "jc3-water-tessellation"
+    }
+   ]
+  },
+  "Compute shader": {
+   "pairs": [
+    {
+     "id": "bao-nvidia-physx",
+     "related": true
+    }
+   ],
+   "note": "Thousands of particles simulated on the graphics card."
+  },
+  "Linear workflow and tone mapping": {
+   "pairs": [
+    {
+     "id": "vel-linear"
+    },
+    {
+     "id": "fac-night"
+    }
+   ]
+  },
+  "Volumetric lighting": {
+   "pairs": [
+    {
+     "id": "sottr-volumetric-lighting"
+    },
+    {
+     "id": "w3-light-shafts"
+    }
+   ]
+  },
+  "Ray marching": {
+   "pairs": [
+    {
+     "id": "mgsv-volumetric-clouds",
+     "related": true
+    }
+   ],
+   "note": "Clouds are a classic use of ray marching. The game's own method isn't stated."
+  },
+  "Beer-Lambert law": {
+   "pairs": [
+    {
+     "id": "mc-crystal-palace-atmospheric-effects",
+     "related": true
+    }
+   ],
+   "note": "Distance fading through haze is the effect this law describes."
+  },
+  "Phase function (Henyey-Greenstein)": {
+   "pairs": [
+    {
+     "id": "w3-light-shafts",
+     "related": true
+    }
+   ],
+   "note": "Haze glows most when you look towards the sun. A phase function controls that."
+  },
+  "Froxel fog": {
+   "pairs": [
+    {
+     "id": "sottr-volumetric-lighting",
+     "related": true
+    }
+   ],
+   "note": "The look froxel fog gives. The game's own method isn't stated."
+  },
+  "Screen-space god rays": {
+   "pairs": [
+    {
+     "id": "fc4-godrays",
+     "related": true
+    }
+   ],
+   "note": "God rays off and on. This game uses a more advanced method than the screen-space one."
+  },
+  "Volumetric clouds": {
+   "pairs": [
+    {
+     "id": "mgsv-volumetric-clouds"
+    }
+   ]
+  },
+  "Global illumination": {
+   "pairs": [
+    {
+     "id": "mc-crystal-palace-global-illumination"
+    },
+    {
+     "id": "jc3-global-illumination"
+    },
+    {
+     "id": "control-ray-traced-indirect-diffuse-lighting"
+    }
+   ]
+  },
+  "Ray and path tracing": {
+   "pairs": [
+    {
+     "id": "cp-cardboard"
+    },
+    {
+     "id": "cp-shadows2"
+    },
+    {
+     "id": "aw2-diner"
+    }
+   ]
+  },
+  "Shadow mapping": {
+   "pairs": [
+    {
+     "id": "ac-syndicate-shadow-quality"
+    },
+    {
+     "id": "gta5-soft-shadows"
+    },
+    {
+     "id": "div-contact-shadows"
+    }
+   ]
+  },
+  "Ambient occlusion": {
+   "pairs": [
+    {
+     "id": "acu-ambient-occlusion"
+    },
+    {
+     "id": "w3-ambient-occlusion"
+    }
+   ]
+  },
+  "Temporal anti-aliasing": {
+   "pairs": [
+    {
+     "id": "w3-anti-aliasing",
+     "related": true
+    },
+    {
+     "id": "wd2-temporal-filtering"
+    }
+   ],
+   "note": "Anti-aliasing off and on, then a filter that reuses earlier frames."
+  },
+  "Cinematic lighting": {
+   "pairs": [
+    {
+     "id": "cp-porschedof",
+     "related": true
+    },
+    {
+     "id": "sottr-lens-flares",
+     "related": true
+    }
+   ]
+  },
+  "Reflections": {
+   "pairs": [
+    {
+     "id": "wd2-screen-space-reflections"
+    },
+    {
+     "id": "control-ray-traced-reflections"
+    },
+    {
+     "id": "aw2-diner"
+    }
+   ]
+  },
+  "Many lights": {
+   "pairs": [
+    {
+     "id": "div-spot-shadow-count"
+    },
+    {
+     "id": "cp-porschedof"
+    }
+   ]
+  },
+  "Exposure and bloom": {
+   "pairs": [
+    {
+     "id": "w3-bloom"
+    }
+   ]
+  },
+  "Particle system": {
+   "pairs": [
+    {
+     "id": "gta5-particles-quality"
+    },
+    {
+     "id": "gow4-particle-spawn-rate"
+    }
+   ]
+  },
+  "Impact effect": {
+   "pairs": [
+    {
+     "id": "fac-tail-video"
+    },
+    {
+     "id": "control-ray-traced-debris"
+    }
+   ]
+  },
+  "Flipbook animation": {
+   "pairs": [
+    {
+     "id": "nw-soft-particles",
+     "related": true
+    }
+   ],
+   "note": "Fire sprites, with the soft edge that flipbooks need."
+  },
+  "Decals": {
+   "pairs": [
+    {
+     "id": "fac-dunes"
+    }
+   ]
+  },
+  "Screen distortion": {
+   "pairs": [
+    {
+     "id": "gow4-refractions"
+    }
+   ]
+  },
+  "Real-time fluid": {
+   "pairs": [
+    {
+     "id": "bao-nvidia-physx",
+     "related": true
+    }
+   ],
+   "note": "Steam that reacts to characters, a small relative of a full fluid simulation."
+  },
+  "Perlin and simplex noise": {
+   "pairs": [
+    {
+     "id": "fac-noise"
+    }
+   ]
+  },
+  "Foliage scattering": {
+   "pairs": [
+    {
+     "id": "gta5-grass-quality"
+    },
+    {
+     "id": "w3-foliage-visibility"
+    },
+    {
+     "id": "fac-scatter"
+    }
+   ]
+  },
+  "Fractal Brownian motion (fBm)": {
+   "pairs": [
+    {
+     "id": "fac-fbm"
+    }
+   ]
+  },
+  "Heightmap terrain": {
+   "pairs": [
+    {
+     "id": "fac-elevation"
+    },
+    {
+     "id": "fc4-terrain-quality"
+    }
+   ]
+  },
+  "Instancing and culling": {
+   "pairs": [
+    {
+     "id": "coi-instancing"
+    },
+    {
+     "id": "rust-culling"
+    }
+   ]
+  },
+  "Deferred and forward+ rendering": {
+   "pairs": [
+    {
+     "id": "coi-forward"
+    }
+   ],
+   "note": "One game's choice. It has few lights, so clean edges mattered more."
+  },
+  "Vertex animation textures": {
+   "pairs": [
+    {
+     "id": "coi-animation"
+    }
+   ]
+  },
+  "Animation cost": {
+   "pairs": [
+    {
+     "id": "coi-animation",
+     "related": true
+    }
+   ],
+   "note": "Machines here, not characters. The saving comes from the same move to the graphics card."
+  },
+  "Loading time": {
+   "pairs": [
+    {
+     "id": "coi-loading"
+    }
+   ]
+  },
+  "Save system": {
+   "pairs": [
+    {
+     "id": "coi-save-size"
+    },
+    {
+     "id": "coi-autosave"
+    }
+   ]
+  },
+  "Events instead of polling": {
+   "pairs": [
+    {
+     "id": "coi-idle"
+    }
+   ]
+  },
+  "Performance regression testing": {
+   "pairs": [
+    {
+     "id": "coi-benchmark",
+     "related": true
+    }
+   ],
+   "note": "A single comparison. Regression testing repeats this automatically."
+  },
+  "Level of detail (LOD)": {
+   "pairs": [
+    {
+     "id": "sottr-level-of-detail"
+    },
+    {
+     "id": "r6-lod-quality"
+    },
+    {
+     "id": "vel-lod"
+    },
+    {
+     "id": "coi-terrain-lod"
+    }
+   ]
+  },
+  "Two-pass occlusion culling": {
+   "pairs": [
+    {
+     "id": "rust-culling",
+     "related": true
+    }
+   ],
+   "note": "The same aim of skipping hidden objects, with a different method."
+  },
+  "Impostor": {
+   "pairs": [
+    {
+     "id": "og-imposters"
+    },
+    {
+     "id": "rust-imposters"
+    }
+   ]
+  },
+  "Frame pacing and 1% lows": {
+   "pairs": [
+    {
+     "id": "vel-ticks"
+    },
+    {
+     "id": "rust-skins"
+    }
+   ],
+   "note": "The average barely moves, but the spikes players feel are gone."
+  },
+  "Multithreading and jobs": {
+   "pairs": [
+    {
+     "id": "fac-threads"
+    },
+    {
+     "id": "rust-skins"
+    }
+   ]
+  },
+  "Texel density": {
+   "pairs": [
+    {
+     "id": "rust-texels"
+    },
+    {
+     "id": "w3-texture-quality",
+     "related": true
+    }
+   ]
+  },
+  "Variable rate shading": {
+   "pairs": [
+    {
+     "id": "wolf-adaptive"
+    },
+    {
+     "id": "gears-coarse"
+    }
+   ]
+  },
+  "Physics cost": {
+   "pairs": [
+    {
+     "id": "fac-legs"
+    },
+    {
+     "id": "bao-nvidia-physx",
+     "related": true
+    }
+   ]
+  },
+  "Broad and narrow phase": {
+   "pairs": [
+    {
+     "id": "fac-legs",
+     "related": true
+    }
+   ],
+   "note": "The same goal of testing less, by skipping ahead and not by sorting into pairs."
+  },
+  "Raycasts and shape casts": {
+   "pairs": [
+    {
+     "id": "fac-legs",
+     "related": true
+    }
+   ],
+   "note": "Another way of asking the world what is in the way."
+  },
+  "Extrapolation and dead reckoning": {
+   "pairs": [
+    {
+     "id": "fac-robot"
+    },
+    {
+     "id": "rust-car"
+    }
+   ]
+  },
+  "Snapshot interpolation": {
+   "pairs": [
+    {
+     "id": "rust-car"
+    }
+   ]
+  },
+  "Multiplayer netcode": {
+   "pairs": [
+    {
+     "id": "rust-car"
+    }
+   ]
+  },
+  "Time slicing": {
+   "pairs": [
+    {
+     "id": "vel-ticks"
+    },
+    {
+     "id": "fac-robot"
+    }
+   ]
+  },
+  "Triplanar mapping": {
+   "pairs": [
+    {
+     "id": "coi-triplanar"
+    }
+   ]
+  },
+  "Hydraulic erosion": {
+   "pairs": [
+    {
+     "id": "coi-erosion"
+    }
+   ]
+  },
+  "Node-based generation tools": {
+   "pairs": [
+    {
+     "id": "coi-nodes",
+     "related": true
+    }
+   ],
+   "note": "Pieces with settings, placed on a map. Not a graph with wires."
+  },
+  "Erosion filter without simulation": {
+   "pairs": [
+    {
+     "id": "rust-erosion"
+    }
+   ]
+  },
+  "Domain warping": {
+   "pairs": [
+    {
+     "id": "rust-warp"
+    },
+    {
+     "id": "vag-borders"
+    }
+   ]
+  },
+  "Binary space partitioning": {
+   "pairs": [
+    {
+     "id": "vag-bsp"
+    }
+   ]
+  },
+  "Delaunay and spanning tree links": {
+   "pairs": [
+    {
+     "id": "vag-links"
+    },
+    {
+     "id": "vag-delaunay"
+    }
+   ]
+  },
+  "Cellular automata caves": {
+   "pairs": [
+    {
+     "id": "vag-caves"
+    }
+   ]
+  },
+  "Dungeon generation": {
+   "pairs": [
+    {
+     "id": "vag-dungeon"
+    },
+    {
+     "id": "unx-level"
+    }
+   ]
+  },
+  "Constraint solving": {
+   "pairs": [
+    {
+     "id": "vag-laboratory"
+    },
+    {
+     "id": "vag-dungeon-room"
+    }
+   ]
+  },
+  "Voronoi regions": {
+   "pairs": [
+    {
+     "id": "vag-voronoi"
+    }
+   ]
+  },
+  "Blue noise": {
+   "pairs": [
+    {
+     "id": "vag-relax",
+     "related": true
+    }
+   ],
+   "note": "Evenly spread points, the quality blue noise is prized for."
+  },
+  "Low-discrepancy sequence": {
+   "pairs": [
+    {
+     "id": "vag-relax",
+     "related": true
+    }
+   ],
+   "note": "A different way to spread points evenly."
+  },
+  "Seeded random": {
+   "pairs": [
+    {
+     "id": "vag-seeds"
+    }
+   ]
+  },
+  "Curated seeds": {
+   "pairs": [
+    {
+     "id": "vag-seeds",
+     "related": true
+    }
+   ],
+   "note": "Picking favourites starts with comparing results like these."
+  },
+  "River networks": {
+   "pairs": [
+    {
+     "id": "vag-rivers"
+    },
+    {
+     "id": "fac-terrain",
+     "related": true
+    }
+   ]
+  },
+  "Road networks": {
+   "pairs": [
+    {
+     "id": "vag-roads"
+    },
+    {
+     "id": "vag-streets"
+    }
+   ]
+  },
+  "Poisson-disk sampling": {
+   "pairs": [
+    {
+     "id": "vag-scatter"
+    }
+   ]
+  },
+  "Cyclic dungeon": {
+   "pairs": [
+    {
+     "id": "unx-cycle"
+    }
+   ]
+  },
+  "Graph grammar": {
+   "pairs": [
+    {
+     "id": "unx-grammar"
+    }
+   ]
+  },
+  "Critical path first": {
+   "pairs": [
+    {
+     "id": "unx-level",
+     "related": true
+    }
+   ],
+   "note": "This one starts from a loop, not a single route."
+  },
+  "Random walk tunnels": {
+   "pairs": [
+    {
+     "id": "unx-walk",
+     "related": true
+    }
+   ],
+   "note": "The walk plans a route here. It doesn't dig tunnels."
+  },
+  "Room templates": {
+   "pairs": [
+    {
+     "id": "run-templates",
+     "related": true
+    }
+   ],
+   "note": "Small patterns inside rooms, not whole rooms."
+  },
+  "Finite state machine": {
+   "pairs": [
+    {
+     "id": "rust-states"
+    }
+   ]
+  },
+  "Hit detection": {
+   "pairs": [
+    {
+     "id": "rust-arrows"
+    },
+    {
+     "id": "val-shot"
+    }
+   ]
+  },
+  "Boids and steering": {
+   "pairs": [
+    {
+     "id": "fac-crowd",
+     "related": true
+    }
+   ],
+   "note": "Only the separation rule, not full flocking."
+  },
+  "Procedural animation": {
+   "pairs": [
+    {
+     "id": "fac-spider"
+    }
+   ]
+  },
+  "Determinism": {
+   "pairs": [
+    {
+     "id": "fac-sync"
+    }
+   ]
+  },
+  "Frame-rate independent smoothing": {
+   "pairs": [
+    {
+     "id": "fac-smooth",
+     "related": true
+    }
+   ],
+   "note": "Smoothing over time, shown on a graph and not on movement."
+  },
+  "Blockout": {
+   "pairs": [
+    {
+     "id": "fac-greybox"
+    }
+   ]
+  },
+  "Onboarding": {
+   "pairs": [
+    {
+     "id": "fac-tips",
+     "related": true
+    }
+   ],
+   "note": "A help window. Good onboarding also teaches through play."
+  },
+  "Inventory system": {
+   "pairs": [
+    {
+     "id": "fac-quickbar",
+     "related": true
+    }
+   ],
+   "note": "The shortcut bar, one part of an inventory."
+  },
+  "Bézier curve": {
+   "pairs": [
+    {
+     "id": "coi-rail",
+     "related": true
+    }
+   ],
+   "note": "The handles work like a Bézier curve's. The developers don't name the exact type."
+  },
+  "Retopology": {
+   "pairs": [
+    {
+     "id": "coi-products",
+     "related": true
+    }
+   ],
+   "note": "Models remade with fewer triangles, not rebuilt from a sculpt."
+  },
+  "Skin weights": {
+   "pairs": [
+    {
+     "id": "rust-sleeves"
+    }
+   ]
+  },
+  "Digital sculpting": {
+   "pairs": [
+    {
+     "id": "rust-head"
+    }
+   ]
+  },
+  "Bilinear and trilinear filtering": {
+   "pairs": [
+    {
+     "id": "rust-filter"
+    },
+    {
+     "id": "tf2-texture-filtering",
+     "related": true
+    },
+    {
+     "id": "fo4-anisotropic-filtering",
+     "related": true
+    }
+   ]
+  },
+  "Easing functions": {
+   "pairs": [
+    {
+     "id": "vag-light",
+     "related": true
+    }
+   ],
+   "note": "The same idea of bending a straight line, applied to light and not time."
+  },
+  "Dissolve effect": {
+   "pairs": [
+    {
+     "id": "vag-crumble",
+     "related": true
+    }
+   ],
+   "note": "The body breaks up by falling, not through a noise threshold."
+  },
+  "Hierarchical pathfinding": {
+   "pairs": [
+    {
+     "id": "fac-path-video"
+    }
+   ],
+   "note": "The right side plans on a rough map first. That is this technique."
+  },
+  "Lookup textures": {
+   "pairs": [
+    {
+     "id": "fac-night"
+    }
+   ],
+   "note": "The night look on the right comes from a colour lookup table."
+  },
+  "Grass rendering at scale": {
+   "pairs": [
+    {
+     "id": "gta5-grass-quality"
+    },
+    {
+     "id": "w3-foliage-visibility"
+    }
+   ],
+   "note": "How much grass, and how far it reaches, are the two costs to balance."
+  },
+  "AI level of detail": {
+   "pairs": [
+    {
+     "id": "vel-ticks"
+    }
+   ],
+   "note": "Characters nobody can see update far less often, and the spikes go."
+  },
+  "Temporal accumulation": {
+   "pairs": [
+    {
+     "id": "wd2-temporal-filtering"
+    }
+   ],
+   "note": "Each frame does part of the work and borrows the rest from earlier frames."
+  },
+  "Scalability settings": {
+   "pairs": [
+    {
+     "id": "d2-render-resolution"
+    },
+    {
+     "id": "w3-texture-quality"
+    },
+    {
+     "id": "gta5-population-density"
+    }
+   ],
+   "note": "Three options that cost very different things: pixels, memory and the processor."
+  },
+  "Device tiers": {
+   "pairs": [
+    {
+     "id": "d2-render-resolution",
+     "related": true
+    }
+   ],
+   "note": "A low and a high setting of the same scene. Tiers decide which one a device starts with."
+  },
+  "Checkerboard rendering": {
+   "pairs": [
+    {
+     "id": "wd2-temporal-filtering",
+     "related": true
+    }
+   ],
+   "note": "This also shades part of the pixels and fills in the rest from earlier frames."
+  },
+  "False sharing": {
+   "pairs": [
+    {
+     "id": "fac-threads",
+     "related": true
+    }
+   ],
+   "note": "Threads touching the same memory made the parallel version slower at first."
+  },
+  "Struct padding": {
+   "pairs": [
+    {
+     "id": "fac-dol",
+     "related": true
+    }
+   ],
+   "note": "Smaller records are the goal here too. This team went from 144 to 64 bytes."
+  },
+  "Archetype storage": {
+   "pairs": [
+    {
+     "id": "fac-dol",
+     "related": true
+    }
+   ],
+   "note": "Grouping the same kind of data together, as archetypes do."
+  },
+  "Quad overdraw": {
+   "pairs": [
+    {
+     "id": "fac-overdraw",
+     "related": true
+    }
+   ],
+   "note": "A view of wasted pixel work. Quad overdraw has a similar one in most engines."
+  },
+  "Potentially visible set": {
+   "pairs": [
+    {
+     "id": "rust-culling",
+     "related": true
+    }
+   ],
+   "note": "The goal is the same: skip what can't be seen without changing the picture."
+  },
+  "Software occlusion culling": {
+   "pairs": [
+    {
+     "id": "rust-culling",
+     "related": true
+    }
+   ],
+   "note": "The goal is the same: skip what can't be seen without changing the picture."
+  },
+  "Multi-draw indirect": {
+   "pairs": [
+    {
+     "id": "coi-instancing",
+     "related": true
+    }
+   ],
+   "note": "Many objects drawn with few commands."
+  },
+  "Draw sorting and sort keys": {
+   "pairs": [
+    {
+     "id": "fac-batching",
+     "related": true
+    }
+   ],
+   "note": "Queued draws sent together, which good sorting makes possible."
+  },
+  "Foveated rendering": {
+   "pairs": [
+    {
+     "id": "gears-coarse",
+     "related": true
+    },
+    {
+     "id": "wolf-adaptive",
+     "related": true
+    }
+   ],
+   "note": "Fewer shades for some pixels. Foveated rendering does this towards the edges of the lens."
+  },
+  "Virtual shadow maps": {
+   "pairs": [
+    {
+     "id": "w3-shadow-quality",
+     "related": true
+    }
+   ],
+   "note": "Finer shadow detail is what virtual shadow maps are for."
+  },
+  "Rate-distortion texture compression": {
+   "pairs": [
+    {
+     "id": "fac-bc-video",
+     "related": true
+    }
+   ],
+   "note": "Compressed textures that are hard to tell from the originals."
+  },
+  "Spread-out activation": {
+   "pairs": [
+    {
+     "id": "rust-skins",
+     "related": true
+    }
+   ],
+   "note": "Loading spikes that go away once the work leaves the main thread."
+  },
+  "Streaming prediction": {
+   "pairs": [
+    {
+     "id": "gta5-high-detail-streaming-while-flying",
+     "related": true
+    }
+   ],
+   "note": "What fast travel needs: detail that arrives before you do."
+  },
+  "Lag compensation": {
+   "pairs": [
+    {
+     "id": "val-shot",
+     "related": true
+    }
+   ],
+   "note": "Why a shot can count even though the picture seems to disagree."
+  },
+  "Client-side prediction": {
+   "pairs": [
+    {
+     "id": "rust-car",
+     "related": true
+    }
+   ],
+   "note": "The gap between what the server knows and what the player sees."
+  },
+  "Alpha-tested foliage": {
+   "pairs": [
+    {
+     "id": "fc4-vegetation-quality",
+     "related": true
+    }
+   ],
+   "note": "Denser leaves look better, and each layer costs more."
+  },
+  "ReSTIR": {
+   "pairs": [
+    {
+     "id": "cp-shadows2",
+     "related": true
+    }
+   ],
+   "note": "A scene where many lights are sampled with only a few rays for each pixel."
+  }
+ }
+}
