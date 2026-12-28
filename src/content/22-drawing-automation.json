@@ -1,0 +1,187 @@
+{
+ "name": "Drawing automation",
+ "color": "#b7c6f7",
+ "note": "Scripts and checks that make drawings, schedules and models faster and safer to produce.",
+ "kind": "arch",
+ "items": [
+  {
+   "term": "CAD scripting",
+   "meaning": "Small programs that draw, tidy or check inside your CAD program.",
+   "words": [
+    "AutoLISP",
+    "transaction",
+    "add-in",
+    "headless run",
+    "API"
+   ],
+   "prompt": "Write a script for {T} that [renames layers to our standard, deletes empty ones and reports anything it could not match]. State the language and version, work on a copy, group changes so one undo reverses them, print a summary, and include a dry-run option that changes nothing. Explain how to load and test it.",
+   "shortcut": "Write the report first and the change second. You see mistakes before they happen.",
+   "studio": "Keep scripts in Git with a test drawing and its expected result, and sign add-ins you share.",
+   "pitfall": "Running a new script on the live project. Always test on a copy.",
+   "native": {
+    "cad": "AutoLISP, .NET and scripts through accoreconsole",
+    "bc": "LISP, BRX and .NET, mostly shared with AutoCAD",
+    "rv": "Dynamo, the C# API and Python through pyRevit",
+    "ac": "the Python JSON API and the C++ kit",
+    "lo": "the LayOut Ruby and C APIs"
+   }
+  },
+  {
+   "term": "DXF generation from code",
+   "meaning": "Making 2D CAD drawings straight from a program, with no CAD software open.",
+   "words": [
+    "ezdxf",
+    "entity",
+    "modelspace",
+    "paperspace",
+    "kerf"
+   ],
+   "prompt": "Write a Python program with ezdxf that draws [a parametric floor plan from a JSON list of walls, doors and windows]. Use millimetres, layers from {L}, real blocks for doors, dimensions and a title block page. Check the input, refuse shapes that don't close, and add tests that reopen the file and measure it.",
+   "shortcut": "Set the drawing units in the file header. Without them the plan may open 25.4 times too large.",
+   "studio": "Separate the geometry from the drawing code, so you can test sizes without opening a file.",
+   "pitfall": "Drawing walls as loose lines. Use closed polylines so areas and hatches work.",
+   "see": [
+    "CAD file exchange"
+   ]
+  },
+  {
+   "term": "Model scripting",
+   "meaning": "Code that reads or changes a building model.",
+   "words": [
+    "IfcOpenShell",
+    "element ID",
+    "filter",
+    "pyRevit",
+    "batch"
+   ],
+   "prompt": "Write a script for {M} that [numbers all doors by room and writes the result to a parameter]. Say which API and version you use, how you select parts, what happens with missing rooms or duplicates, and how to undo it. Preview the changes in a table before applying them, and list API calls I should verify.",
+   "shortcut": "Ask for the list of parts first and count them. If the count is wrong, the edit would be too.",
+   "studio": "Log each change with element ID, old value and new value, so any run can be reversed.",
+   "pitfall": "Assuming AI knows your version. Building APIs change yearly, so check each call in the official docs.",
+   "native": {
+    "rv": "Dynamo, pyRevit and the C# API",
+    "ac": "the Python JSON API and Grasshopper connection",
+    "rh": "Python 3 and C# in the ScriptEditor, with RhinoCommon",
+    "sk": "the Ruby API",
+    "bl": "Python with IfcOpenShell and Bonsai"
+   }
+  },
+  {
+   "term": "Automated model checking",
+   "meaning": "Rules that test a model for missing data and mistakes.",
+   "words": [
+    "rule set",
+    "IDS",
+    "false alarm",
+    "health score",
+    "audit"
+   ],
+   "prompt": "Create an automated check for models from {M} before each issue on [a housing project]. List [15] rules with severity, such as rooms without area, doors without fire rating, duplicates and wrong levels. Write them for IfcOpenShell in Python, output an HTML report with element IDs, and say what still needs human eyes.",
+   "shortcut": "Start with five rules that have really cost you money. Add more only when people act on them.",
+   "studio": "Run checks on a schedule, show the trend, and block an issue only on serious rules.",
+   "pitfall": "Calling a passed check code approval. Software finds missing data, not poor judgement.",
+   "native": {
+    "rv": "Model Checker in the BIM Interoperability Tools",
+    "ac": "Model Check and Graphic Override rules",
+    "rh": "custom Grasshopper checks",
+    "sk": "Solid Inspector and custom reports",
+    "bl": "IfcTester, which reads IDS files"
+   },
+   "see": [
+    "IFC exchange",
+    "Testing strategy"
+   ]
+  },
+  {
+   "term": "Quantity take-off",
+   "meaning": "Counting and measuring materials from the drawings or model.",
+   "words": [
+    "net and gross",
+    "waste factor",
+    "unit rate",
+    "bill of quantities",
+    "measurement rules"
+   ],
+   "prompt": "Produce a quantity take-off for [the external walls of a two-storey house, from this schedule: paste it here]. Give net and gross areas, openings, volumes, brick or block counts and waste, with each formula shown. State the measurement rules used, and check the total by a second method.",
+   "shortcut": "Check one wall by hand against the model. If they differ, find out why before trusting the rest.",
+   "studio": "Tag quantities with the model version, and compare versions to explain each cost change.",
+   "pitfall": "Counting things the model leaves out as zero. Skirting, fixings and mortar are rarely modelled.",
+   "native": {
+    "rv": "material take-off schedules",
+    "ac": "Interactive Schedule by building material",
+    "rh": "Grasshopper volumes and areas to a table",
+    "sk": "Generate Report on grouped components",
+    "bl": "quantity sets and cost schedules in Bonsai"
+   },
+   "see": [
+    "Door and window schedule"
+   ]
+  },
+  {
+   "term": "Batch publishing",
+   "meaning": "Printing and exporting the whole drawing set in one step.",
+   "words": [
+    "PDF/A",
+    "naming rule",
+    "publisher set",
+    "page setup",
+    "checksum"
+   ],
+   "prompt": "Set up one-step publishing from {T} for [60 sheets as PDF, DWG and a combined set]. Give the page setups, the file naming rule with number, revision and status, the folder layout, checks before and after export, and a script or saved set that repeats it. Add a transmittal list in CSV.",
+   "shortcut": "Compare the number of files with the sheet index each time. A missing sheet is the usual fault.",
+   "studio": "Publish from a clean, saved copy, and store the exact files you sent as read-only.",
+   "pitfall": "Letting each person export with their own settings. Line weights and names drift within weeks.",
+   "native": {
+    "cad": "PUBLISH with DSD files and saved page setups",
+    "bc": "PUBLISH and sheet set output",
+    "rv": "PDF export with naming rules, and print sets",
+    "ac": "Publisher Sets",
+    "lo": "PDF export for each file, or Ruby scripts"
+   },
+   "see": [
+    "Drawing set and title block",
+    "Revision control for drawings"
+   ]
+  },
+  {
+   "term": "Digital fabrication output",
+   "meaning": "Turning a design into files that a cutter, router or printer can use.",
+   "words": [
+    "nesting",
+    "toolpath",
+    "G-code",
+    "watertight mesh",
+    "tab"
+   ],
+   "prompt": "Prepare [a 1:100 physical model of a house, laser cut from 2 mm board] for fabrication from {M}. List parts with numbers, joints and thickness allowances, kerf compensation, line colours for cut, score and engrave, sheet nesting, and the assembly order. Include a small test piece to cut first.",
+   "shortcut": "Cut one test joint in the real material before the full sheet. Thickness and kerf always differ.",
+   "studio": "Get the shop's template and limits before drawing, and number every part on its hidden face.",
+   "pitfall": "Sending overlapping lines. The laser cuts them twice and burns the edge.",
+   "native": {
+    "rv": "DWG or STL export, usually cleaned elsewhere",
+    "ac": "DXF and STL export",
+    "rh": "UnrollSrf, ShrinkWrap and nesting add-ons",
+    "sk": "STL export after Solid Inspector",
+    "bl": "the 3D Print Toolbox and STL export"
+   }
+  },
+  {
+   "term": "AI-assisted drafting check",
+   "meaning": "Using AI to review drawings and notes without trusting it blindly.",
+   "words": [
+    "source reference",
+    "human sign-off",
+    "redline",
+    "professional liability"
+   ],
+   "prompt": "Review [the attached ground floor plan and door schedule] as a careful checker under {N} and {L}. List mismatches between plan, section and schedule, missing dimensions and unclear notes. For every finding give the sheet, location, what you see and how sure you are. Say what you can't read, and don't guess sizes from the image.",
+   "shortcut": "Give it the drawing and the schedule together. Comparing two sources finds more than reading one.",
+   "studio": "Remove client details before uploading, keep a record of findings, and let a qualified person decide.",
+   "pitfall": "Accepting a size the AI read from a picture. Check it against the written dimension.",
+   "see": [
+    "Grounded answer",
+    "Fresh-eyes review"
+   ]
+  }
+ ]
+}

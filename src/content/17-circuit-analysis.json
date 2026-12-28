@@ -1,0 +1,348 @@
+{
+ "name": "Circuit analysis",
+ "color": "#8fd3a0",
+ "note": "Work out voltages, currents and timing on paper, then prove them in a simulator before building.",
+ "kind": "ee",
+ "items": [
+  {
+   "term": "Ohm's law and power",
+   "meaning": "How voltage, current and resistance relate, and how much heat a part must lose.",
+   "words": [
+    "voltage drop",
+    "power rating",
+    "derating",
+    "RMS"
+   ],
+   "prompt": "Work out voltage, current and power for every part in [a 12 V supply driving three white LEDs in series through one resistor]. Show each step with units, pick standard resistor values, choose a power rating with a safety margin, and list the worst case when the supply is 10% high.",
+   "shortcut": "Check power as well as value. A correct resistor in too small a package still burns.",
+   "studio": "Run each resistor at half its rated power or less at the highest temperature, and write that rule in the design notes.",
+   "pitfall": "Using average current for heat. Pulsed loads heat by RMS current, which is higher.",
+   "formula": "V = I * R\nP = V * I = I^2 * R = V^2 / R",
+   "see": [
+    "Thermal design"
+   ]
+  },
+  {
+   "term": "Kirchhoff's laws",
+   "meaning": "Currents into a point add to zero, and so do voltages around any closed loop.",
+   "words": [
+    "KCL",
+    "KVL",
+    "node",
+    "loop"
+   ],
+   "prompt": "Use Kirchhoff's current and voltage laws to solve [two batteries, 9 V and 6 V, feeding one 100 ohm load through 10 ohm and 5 ohm resistors]. Label every node and current direction first, write the equations, solve them, then check that the total power supplied equals the total power used.",
+   "shortcut": "Guess any current direction. A negative answer only means it flows the other way.",
+   "studio": "Finish every hand calculation with a power balance. It catches sign errors that a second read misses.",
+   "pitfall": "Mixing sign conventions halfway through. Mark plus and minus on the drawing and keep them.",
+   "formula": "Sum of currents into a node = 0\nSum of voltages around a loop = 0"
+  },
+  {
+   "term": "Nodal and mesh analysis",
+   "meaning": "Two orderly ways to turn any circuit into equations you can solve.",
+   "words": [
+    "reference node",
+    "supernode",
+    "mesh current",
+    "conductance"
+   ],
+   "prompt": "Solve [this circuit: paste the netlist or describe each part and the nodes it joins] with nodal analysis. Choose the reference node, write the equations in matrix form, solve them, and give every node voltage and branch current. Then give me a {C} netlist or schematic description so I can confirm the numbers.",
+   "shortcut": "Count first. Fewer unknown nodes means nodal, fewer loops means mesh.",
+   "studio": "Write the matrix by inspection and solve it in a script, so the answer updates when a value changes.",
+   "pitfall": "Writing a current equation at a node held by a voltage source. Use a supernode there."
+  },
+  {
+   "term": "Thevenin and Norton equivalents",
+   "meaning": "Replacing a whole network with one source and one resistor, as seen from two terminals.",
+   "words": [
+    "open-circuit voltage",
+    "short-circuit current",
+    "source resistance",
+    "maximum power transfer",
+    "loading"
+   ],
+   "prompt": "Find the Thevenin and Norton equivalents of [a 5 V supply feeding a 10k and 20k divider], seen from the divider output. Show the open-circuit voltage, the source resistance and the short-circuit current. Then tell me how far the output drops when I connect [a 50k ADC input].",
+   "shortcut": "For the resistance, replace voltage sources with wires and current sources with gaps, then look in from the terminals.",
+   "studio": "Keep the source resistance at each block boundary in the design notes, so loading errors are seen before boards are built.",
+   "pitfall": "Switching off dependent sources. They must stay, so use a test source to find the resistance.",
+   "formula": "Rth = Voc / Isc\nVload = Vth * RL / (Rth + RL)"
+  },
+  {
+   "term": "Voltage divider",
+   "meaning": "Two resistors that give a fixed fraction of a voltage.",
+   "words": [
+    "ratio",
+    "tolerance",
+    "E96 series",
+    "input impedance"
+   ],
+   "prompt": "Design a voltage divider that scales [0 to 24 V] down to [0 to 3.3 V] for [a microcontroller ADC]. Choose E96 values, include the ADC input current and sampling capacitor, calculate the worst-case error from 1% parts, and protect the pin if the input goes to [40 V].",
+   "shortcut": "Keep divider current at least ten times the load current, and the load barely moves the output.",
+   "studio": "Add a small capacitor at the ADC pin and work out the settling time against the sample rate.",
+   "pitfall": "Powering a load from a divider. The voltage falls as soon as current flows. Use a regulator.",
+   "formula": "Vout = Vin * R2 / (R1 + R2)",
+   "see": [
+    "Tolerance and worst-case analysis"
+   ]
+  },
+  {
+   "term": "RC and RL transients",
+   "meaning": "How fast a voltage or current settles when a capacitor or inductor is involved.",
+   "words": [
+    "time constant",
+    "settling time",
+    "inrush current",
+    "flyback diode"
+   ],
+   "prompt": "Analyse the switching behaviour of [a 24 V relay coil, 200 mH and 480 ohm, driven by a MOSFET]. Give the time constant, the current over time at switch-on, and the voltage spike at switch-off with and without a flyback diode. Set up a transient run in {C} with a sensible time step and tell me what the plot should show.",
+   "shortcut": "After five time constants, treat it as settled. It is within 1%.",
+   "studio": "Limit inrush and check the energy each switch absorbs against its safe operating area, not only its voltage rating.",
+   "pitfall": "Leaving out the flyback path. The coil makes its own voltage until something breaks down.",
+   "formula": "tau = R * C   or   tau = L / R\nv(t) = Vfinal + (Vstart - Vfinal) * e^(-t / tau)",
+   "native": {
+    "lt": ".tran with a maximum time step, and .ic for the starting state",
+    "ng": "tran with uic, and meas tran for rise time",
+    "ps": "time domain analysis with a maximum step size",
+    "sm": "the Solver Configuration block, with a solver such as daessc or ode23t"
+   }
+  },
+  {
+   "term": "AC analysis with phasors",
+   "meaning": "Treating sine waves as complex numbers, so AC circuits solve like DC ones.",
+   "words": [
+    "impedance",
+    "reactance",
+    "phase angle",
+    "power factor",
+    "reactive power"
+   ],
+   "prompt": "Use phasors to find the current, phase angle, real power, reactive power and power factor for [a 230 V, 50 Hz supply feeding a 40 ohm resistor in series with a 100 mH inductor]. Draw the phasor diagram in text, then size a capacitor that raises the power factor to [0.95].",
+   "shortcut": "Remember it as: in a capacitor current leads, in an inductor voltage leads.",
+   "studio": "State RMS or peak beside every AC number. Half of all disagreements over AC results come from this.",
+   "pitfall": "Adding AC voltages as plain numbers. They have phase, so add them as complex values.",
+   "formula": "ZR = R    ZL = j * 2*pi*f*L    ZC = 1 / (j * 2*pi*f*C)\nP = Vrms * Irms * cos(phi)"
+  },
+  {
+   "term": "Frequency response and Bode plot",
+   "meaning": "How gain and phase change as the signal frequency changes.",
+   "words": [
+    "Bode plot",
+    "decibel",
+    "cutoff frequency",
+    "pole",
+    "zero"
+   ],
+   "prompt": "Find the frequency response of [an RC low-pass, 1k and 100 nF, feeding an amplifier with a gain of 10]. Derive the transfer function, list poles and zeros, sketch the Bode plot in words, and give the gain and phase at [1 kHz]. Then give the exact AC sweep to run in {C} and the values I should read from it.",
+   "shortcut": "Each pole costs 20 dB per decade and up to 90 degrees. Count them to sketch the plot by hand.",
+   "studio": "Measure the real board with a network or frequency response analyser and lay it over the simulation.",
+   "pitfall": "Trusting an AC sweep for large signals. It assumes tiny ones around the operating point.",
+   "formula": "fc = 1 / (2*pi*R*C)\nGain in dB = 20 * log10(|Vout / Vin|)",
+   "native": {
+    "lt": ".ac dec 100 1 10Meg with an AC 1 source",
+    "ng": "ac dec, then plot vdb(out) and phase",
+    "ps": "AC sweep with a VAC source and dB and phase markers",
+    "sm": "linearize from Simulink Control Design on an averaged model, then bodeplot"
+   }
+  },
+  {
+   "term": "Filter design",
+   "meaning": "Passing the frequencies you want and holding back the rest.",
+   "words": [
+    "passband",
+    "stopband",
+    "Butterworth",
+    "Chebyshev",
+    "Sallen-Key"
+   ],
+   "prompt": "Design [a second-order low-pass filter with a 1 kHz cutoff] for [an ADC sampling at 10 kHz]. Compare passive and active versions, choose Butterworth or Chebyshev and say why, calculate standard part values, and show the attenuation at half the sample rate. Include a {C} simulation with part tolerances.",
+   "shortcut": "Choose capacitor values first. They come in fewer sizes, and resistors can be tuned to fit.",
+   "studio": "Pick an op-amp with a bandwidth around 100 times the cutoff times the gain, and use C0G capacitors in the signal path.",
+   "pitfall": "Using X7R capacitors in a precise filter. Their value moves with voltage and temperature.",
+   "see": [
+    "Frequency response and Bode plot",
+    "Component choice"
+   ]
+  },
+  {
+   "term": "Resonance and damping",
+   "meaning": "Energy bouncing between a capacitor and an inductor at one natural frequency.",
+   "words": [
+    "Q factor",
+    "ringing",
+    "snubber",
+    "parasitic inductance"
+   ],
+   "prompt": "Explain the ringing on [the switch node of a 12 V buck converter at about 80 MHz]. Estimate the parasitic inductance and capacitance from the ringing frequency, design an RC snubber, calculate the power it wastes, and tell me how to measure the result with a short ground spring on the probe.",
+   "shortcut": "Add a known capacitor until the ringing frequency halves. The parasitic capacitance is one third of what you added.",
+   "studio": "Shrink the current loop first, then snub what is left. Layout is free and a snubber costs power.",
+   "pitfall": "Measuring with a long ground lead. The lead rings by itself and you chase a fault that is not there.",
+   "formula": "f0 = 1 / (2*pi*sqrt(L*C))\nQ (series) = (1/R) * sqrt(L / C)",
+   "see": [
+    "Switching regulator layout"
+   ]
+  },
+  {
+   "term": "Diode circuits",
+   "meaning": "One-way parts that rectify, clamp and protect.",
+   "words": [
+    "forward voltage",
+    "reverse recovery",
+    "Schottky",
+    "TVS",
+    "bridge rectifier"
+   ],
+   "prompt": "Design the input protection and rectifier for [a 12 V AC adapter feeding a 500 mA load]. Choose the diodes, size the smoothing capacitor for [1 V] of ripple, calculate the peak current and heat in each diode, and add protection against reversed polarity and surges.",
+   "shortcut": "For low voltages, use a Schottky or a MOSFET as an ideal diode. A normal diode wastes 0.7 V.",
+   "studio": "Check repetitive peak current and junction temperature at the highest mains voltage and hottest room.",
+   "pitfall": "Choosing a TVS by its working voltage only. Its clamping voltage must stay below what the next part survives.",
+   "formula": "Full-wave ripple: dV = I / (2 * f * C)"
+  },
+  {
+   "term": "Transistor biasing",
+   "meaning": "Setting the resting voltages and currents so an amplifier stage behaves.",
+   "words": [
+    "operating point",
+    "small-signal model",
+    "transconductance",
+    "saturation"
+   ],
+   "prompt": "Bias [a 2N3904 common-emitter amplifier from a 9 V supply] for a gain of about [20]. Choose the collector current, calculate every resistor, check the operating point when current gain varies from 100 to 300, and find the input and output impedance. Verify with an operating point and a transient run in {C}.",
+   "shortcut": "Put about a tenth of the supply across the emitter resistor. It steadies the stage against part spread.",
+   "studio": "Bias for the lowest and highest gain in the datasheet, across temperature, never the typical value.",
+   "pitfall": "Relying on one exact value of current gain. It changes between parts, with heat and with current.",
+   "native": {
+    "lt": ".op for resting values and .step over model parameters",
+    "ng": "op, then show to print device details",
+    "ps": "Bias Point analysis with values shown on the schematic",
+    "sm": "Simscape Electrical transistor blocks with a steady-state start"
+   }
+  },
+  {
+   "term": "MOSFET switch",
+   "meaning": "Using a MOSFET as a fast, low-loss switch.",
+   "words": [
+    "gate charge",
+    "on-resistance",
+    "gate driver",
+    "safe operating area",
+    "logic-level"
+   ],
+   "prompt": "Choose a MOSFET and drive circuit to switch [a 24 V, 3 A motor from a 3.3 V microcontroller at 20 kHz PWM]. Compare low-side and high-side, calculate conduction and switching loss, choose the gate resistor and pull-down, add the freewheel diode, and estimate the junction temperature with no heatsink.",
+   "shortcut": "Read on-resistance at your actual gate voltage. The threshold voltage is where it only starts to turn on.",
+   "studio": "Balance conduction loss against gate charge at your switching frequency. The lowest resistance is rarely the best part.",
+   "pitfall": "Leaving the gate floating at power-up. Add a pull-down so the load stays off during reset.",
+   "formula": "Pcond = Irms^2 * Rds(on)\nPsw = 0.5 * V * I * (trise + tfall) * f",
+   "see": [
+    "Thermal design"
+   ]
+  },
+  {
+   "term": "Op-amp circuits",
+   "meaning": "Amplifiers whose gain is set by a few resistors.",
+   "words": [
+    "negative feedback",
+    "gain-bandwidth product",
+    "slew rate",
+    "offset voltage",
+    "rail-to-rail"
+   ],
+   "prompt": "Design an op-amp circuit that turns [a 0 to 50 mV sensor signal] into [0.1 to 3.2 V] on a single [3.3 V] supply. Choose the topology, calculate resistor values, list the op-amp specifications that matter with the limits I need, and add up the error from offset, drift, noise and resistor tolerance.",
+   "shortcut": "Assume the two inputs sit at the same voltage and take no current. Most circuits then solve in two lines.",
+   "studio": "Make an error budget in microvolts at the input before choosing the part, and test stability with the real load capacitance.",
+   "pitfall": "Driving a long cable or large capacitor directly. The delay can turn the amplifier into an oscillator.",
+   "formula": "Non-inverting gain = 1 + Rf / Rg\nInverting gain = -Rf / Rin",
+   "see": [
+    "Feedback stability",
+    "Noise analysis"
+   ]
+  },
+  {
+   "term": "Feedback stability",
+   "meaning": "Making sure a loop settles instead of oscillating.",
+   "words": [
+    "loop gain",
+    "phase margin",
+    "crossover frequency",
+    "compensation",
+    "load step"
+   ],
+   "prompt": "Check the stability of [a 5 V to 3.3 V buck converter with voltage-mode control]. Break the loop correctly, plot loop gain in {C}, report crossover frequency and phase margin, design the compensation for at least [55] degrees, and show the response to a load step from [10% to 90%].",
+   "shortcut": "Look at the load step. One small overshoot is fine. Several rings mean a low phase margin.",
+   "studio": "Aim for 60 degrees at nominal and 45 at the worst corner, including capacitor ageing and DC bias loss.",
+   "pitfall": "Checking only at full load. Many supplies turn unstable at light load or with low-ESR capacitors.",
+   "native": {
+    "lt": "the .fra analysis, or a Middlebrook probe in the loop",
+    "ng": "a voltage source in the loop with ac and vecmax",
+    "ps": "AC sweep with a large inductor and capacitor to open the loop",
+    "sm": "Frequency Response Estimation and Control System Tuner"
+   }
+  },
+  {
+   "term": "Noise analysis",
+   "meaning": "Finding the smallest signal a circuit can tell apart from its own noise.",
+   "words": [
+    "thermal noise",
+    "noise density",
+    "SNR",
+    "1/f noise",
+    "noise bandwidth"
+   ],
+   "prompt": "Make a noise budget for [a strain gauge amplifier with a gain of 200 and 100 Hz bandwidth]. Include resistor, op-amp voltage, op-amp current and ADC noise. Refer everything to the input, find the biggest contributor, and tell me which single change helps most. Give the {C} noise run that confirms it.",
+   "shortcut": "Noise adds as squares, so only the largest source matters. Fix that one first.",
+   "studio": "Compare the simulated total with a bench reading taken with the input shorted, over the same bandwidth.",
+   "pitfall": "Using large resistors in a low-noise stage. A 1M resistor alone makes about 130 nV per root hertz.",
+   "formula": "Vn = sqrt(4 * k * T * R * B)\nTotal = sqrt(Vn1^2 + Vn2^2 + ...)",
+   "native": {
+    "lt": ".noise V(out) Vin dec 100 1 100k, then integrate with Ctrl and click on the trace name",
+    "ng": "noise v(out) vin dec, then print onoise_total",
+    "ps": "Noise Analysis inside an AC sweep",
+    "sm": "noise sources in Simscape Electrical blocks"
+   }
+  },
+  {
+   "term": "Circuit simulation",
+   "meaning": "Running a circuit on the computer before you build it.",
+   "words": [
+    "SPICE",
+    "operating point analysis",
+    "transient analysis",
+    "convergence",
+    "vendor model"
+   ],
+   "prompt": "Build a {C} simulation of [a 12 V to 5 V, 2 A buck converter]. List each source, part and model with its value, include capacitor ESR and inductor resistance, set the analysis and time step, and measure efficiency, ripple and start-up overshoot. Tell me what the model leaves out compared with a real board.",
+   "shortcut": "Run the operating point first. If the resting voltages are wrong, every later plot is wrong too.",
+   "studio": "Keep the simulation beside the schematic in version control, with measured results next to each prediction.",
+   "pitfall": "Believing perfect parts. Without ESR, leakage and track inductance, bad designs look excellent.",
+   "native": {
+    "lt": ".tran, .meas and .step, plus a large library of Analog Devices parts",
+    "ng": "control blocks for scripted runs, also built into KiCad",
+    "ps": "thousands of vendor models and direct use from OrCAD schematics",
+    "sm": "circuits joined to control and mechanical models"
+   },
+   "see": [
+    "Tolerance and worst-case analysis"
+   ]
+  },
+  {
+   "term": "Tolerance and worst-case analysis",
+   "meaning": "Proving a circuit still works when every part is slightly wrong.",
+   "words": [
+    "Monte Carlo",
+    "corner",
+    "sensitivity",
+    "temperature coefficient",
+    "yield"
+   ],
+   "prompt": "Run a worst-case analysis on [an undervoltage lockout that must trip between 9.0 and 9.6 V]. List each part with tolerance, drift and ageing, rank them by sensitivity, give the extreme limits and a Monte Carlo result over [1,000] runs in {C}, and say which part to tighten first.",
+   "shortcut": "Find the two most sensitive parts and buy those at 0.1%. Leave the rest at 1%.",
+   "studio": "Use extreme-value limits for safety functions and Monte Carlo for everything else, and record the assumed yield.",
+   "pitfall": "Testing one prototype and calling it proven. One board says nothing about the next thousand.",
+   "native": {
+    "lt": "mc(value, tolerance) with .step param run 1 1000 1",
+    "ng": "a control loop, with agauss or aunif defined inside it from sgauss or sunif",
+    "ps": "Advanced Analysis with Sensitivity, Monte Carlo and Smoke",
+    "sm": "fault and tolerance settings on parts, run in parallel with parsim"
+   }
+  }
+ ]
+}

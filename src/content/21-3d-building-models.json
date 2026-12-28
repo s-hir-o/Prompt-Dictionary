@@ -1,0 +1,331 @@
+{
+ "name": "3D building models",
+ "color": "#7fa0ee",
+ "note": "From a rough mass to a detailed model that produces the drawings, the quantities and the pictures.",
+ "kind": "arch",
+ "items": [
+  {
+   "term": "Massing study",
+   "meaning": "Simple blocks that test size, shape and sunlight before any detail.",
+   "words": [
+    "floor area ratio",
+    "building envelope",
+    "footprint",
+    "setback",
+    "orientation"
+   ],
+   "prompt": "Develop three massing options in {M} for [a 2,000 square metre library on a 40 x 50 m corner site with a 15 m height limit]. For each give block sizes, floors, total area, floor area ratio, daylight and entrance logic, and one clear weakness. Compare them in a table and recommend one.",
+   "shortcut": "Keep each option to one idea you can say in a sentence. If you can't, simplify the mass.",
+   "studio": "Link live area totals to the mass, so every change shows its effect on the brief.",
+   "pitfall": "Adding windows too early. People then judge the facade and miss the poor layout.",
+   "native": {
+    "rv": "conceptual masses with mass floors, and Forma for early studies",
+    "ac": "the Morph tool and Zones",
+    "rh": "solids with Grasshopper area totals",
+    "sk": "Push/Pull blocks with area in Entity Info",
+    "bl": "simple meshes with Geometry Nodes"
+   },
+   "see": [
+    "Blockout"
+   ]
+  },
+  {
+   "term": "Building information model (BIM)",
+   "meaning": "A 3D model where each part knows what it is, not only its shape.",
+   "words": [
+    "BIM",
+    "property set",
+    "BIM execution plan",
+    "ISO 19650",
+    "federated model"
+   ],
+   "prompt": "Write a short BIM execution plan for [a three-storey school with an architect, a structural engineer and a services engineer] using {M}. Cover model uses, who owns which elements, naming, shared coordinates, detail at each stage, exchange dates and formats, and quality checks. Keep it to [two] pages.",
+   "shortcut": "Decide what the model is for before modelling. Quantities, pictures and clash checks need different things.",
+   "studio": "Model only what someone will use, and write down who relies on each piece of data.",
+   "pitfall": "Modelling everything to the last screw. The file slows down and nobody uses the detail.",
+   "native": {
+    "rv": "worksharing with worksets, or cloud models",
+    "ac": "Teamwork on BIMcloud, with Hotlinks",
+    "rh": "VisualARQ, or Rhino.Inside.Revit",
+    "sk": "classification with IFC types and Trimble Connect",
+    "bl": "Bonsai, which edits IFC files directly"
+   },
+   "see": [
+    "Level of development",
+    "IFC exchange"
+   ]
+  },
+  {
+   "term": "Level of development",
+   "meaning": "How far each model part can be trusted at a given stage.",
+   "words": [
+    "LOD 200",
+    "LOD 300",
+    "LOD 400",
+    "LOIN",
+    "responsibility matrix"
+   ],
+   "prompt": "Create a level of development table for [a mid-rise housing project] covering structure, walls, windows, stairs, kitchens and services at concept, planning, tender and construction. For each cell give the level, who owns it, what it may be used for and what it must not be used for.",
+   "shortcut": "Say what a part is not good for. That sentence prevents most arguments.",
+   "studio": "Set the level per element and stage, never one number for the whole model.",
+   "pitfall": "Reading precise geometry as a firm decision. A detailed library window may only be a placeholder.",
+   "see": [
+    "Level of detail (LOD)"
+   ]
+  },
+  {
+   "term": "Structural grid and levels",
+   "meaning": "The numbered lines and heights that everything in a building hangs from.",
+   "words": [
+    "bay",
+    "structural slab level",
+    "project base point",
+    "shared coordinates",
+    "module"
+   ],
+   "prompt": "Set up grids and levels in {M} for [a four-storey office, 36 x 18 m, with parking below]. Choose a column spacing that suits both desks and parking, name the grids, list structural and finished levels with floor build-up, set the origin and coordinates, and explain what breaks if they change later.",
+   "shortcut": "Put grid A-1 at a corner everyone can find on site, and pin it.",
+   "studio": "Agree the grid with the structural engineer first, then lock it and control changes formally.",
+   "pitfall": "Drawing walls first and adding a grid afterwards. Odd sizes then appear everywhere.",
+   "native": {
+    "rv": "Grids and Levels, pinned and monitored between models",
+    "ac": "Grid tool and Story Settings",
+    "rh": "locked reference layers, or VisualARQ levels",
+    "sk": "guides and tagged reference groups",
+    "bl": "Bonsai grids and building storeys"
+   }
+  },
+  {
+   "term": "Parametric components",
+   "meaning": "Building parts that change size by editing numbers, not redrawing.",
+   "words": [
+    "family",
+    "GDL object",
+    "constraint",
+    "type and instance",
+    "reference plane"
+   ],
+   "prompt": "Design a parametric [casement window] for {M}. List each parameter with its type, default and allowed range, the reference planes or guides, the rules that link them, what shows in plan, section and 3D at each detail level, and the data fields for the schedule. Finish with tests at the smallest and largest sizes.",
+   "shortcut": "Flex it before adding detail: try the smallest, largest and an odd size, and see if it breaks.",
+   "studio": "Keep components light. Show fine detail only at large scale and draw 2D symbols for plans.",
+   "pitfall": "Importing a manufacturer's full 3D model. Hundreds of copies can bring the project to a halt.",
+   "native": {
+    "rv": "loadable families with shared parameters",
+    "ac": "PARAM-O and GDL scripting",
+    "rh": "Grasshopper definitions and block instances",
+    "sk": "Dynamic Components and Live Components",
+    "bl": "Geometry Nodes and Bonsai types"
+   },
+   "see": [
+    "Parametric design"
+   ]
+  },
+  {
+   "term": "Parametric design",
+   "meaning": "Driving the shape of a building with rules and inputs.",
+   "words": [
+    "definition",
+    "slider",
+    "attractor",
+    "panelisation",
+    "fitness"
+   ],
+   "prompt": "Plan a parametric definition in {M} for [a shading facade of 200 fins that open more towards the north]. List inputs with ranges, the steps in order, the data structure, how fins respond to the sun, limits from fabrication, and outputs for drawings and a cutting list. Point out where it could fail.",
+   "shortcut": "Get one panel fully right, then repeat it across the surface.",
+   "studio": "Group and label each stage, limit the number of different parts, and output numbered pieces with sizes.",
+   "pitfall": "Making every panel unique. Cost climbs fast, so sort them into a few types.",
+   "native": {
+    "rv": "Dynamo and adaptive components",
+    "ac": "the Grasshopper Live Connection, and PARAM-O",
+    "rh": "Grasshopper, with Kangaroo for form finding",
+    "sk": "extensions and the Ruby API",
+    "bl": "Geometry Nodes"
+   },
+   "see": [
+    "Procedural modelling",
+    "Shape grammar"
+   ]
+  },
+  {
+   "term": "Walls, floors and roofs",
+   "meaning": "Layered parts that carry real thickness and materials.",
+   "words": [
+    "build-up",
+    "core layer",
+    "layer priority",
+    "wall join",
+    "roof pitch"
+   ],
+   "prompt": "Define the wall, floor and roof types for [a timber-framed house in a cold, wet climate] in {M}. For each give the layers with thickness and purpose, total size, an estimated U-value, how the layers join at corners and edges, and a clear type name. Mark what an engineer or supplier must confirm.",
+   "shortcut": "Name types by what they are, such as EXT-300-Brick-Timber, so schedules read well.",
+   "studio": "Fix the joins in the types, not by drawing over them in each view.",
+   "pitfall": "Modelling a wall as one tall piece through all floors. Quantities and phases then go wrong.",
+   "native": {
+    "rv": "compound structures with layer functions and wrapping",
+    "ac": "Composites, Complex Profiles and building material priority",
+    "rh": "VisualARQ walls and slabs",
+    "sk": "grouped solids for each layer",
+    "bl": "Bonsai layered material sets"
+   }
+  },
+  {
+   "term": "Stairs and ramps",
+   "meaning": "Safe, comfortable ways between levels, checked against the rules.",
+   "words": [
+    "riser",
+    "going",
+    "landing",
+    "stringer",
+    "nosing"
+   ],
+   "prompt": "Design a stair for [a floor height of 3,000 mm in a space of 1,000 x 4,200 mm] under {N}. Calculate the number of risers, the riser and going, the pitch, total length, landings, headroom and handrail height. Show at least two layouts, say which fits, and mark each limit I must confirm in the code.",
+   "shortcut": "Start with 2 risers plus 1 going at about 600 to 640 mm. It matches a normal step.",
+   "studio": "Allow for floor finishes top and bottom, so the first and last steps match the others.",
+   "pitfall": "Uneven risers. Even a small difference in one step makes people trip.",
+   "formula": "risers = floor height / target riser, rounded up\nriser = floor height / risers\n600 <= 2 * riser + going <= 640 (mm, rule of thumb)"
+  },
+  {
+   "term": "Clash detection",
+   "meaning": "Finding places where two parts take up the same space.",
+   "words": [
+    "hard clash",
+    "soft clash",
+    "BCF",
+    "MEP",
+    "federated model"
+   ],
+   "prompt": "Write a clash detection process for [a hospital floor with structure, ducts, pipes and cable trays]. Give the pairs to test in order of importance with tolerances, how to group results, who moves for whom, the meeting rhythm, and a report template. Name suitable tools and formats that work with {M}.",
+   "shortcut": "Test structure against large ducts first. Those clashes cost the most to fix.",
+   "studio": "Track issues as BCF with an owner and a date, and measure open issues each week.",
+   "pitfall": "Reporting 5,000 raw clashes. Group them by cause, because one low duct can make hundreds.",
+   "native": {
+    "rv": "Interference Check, with Navisworks for full projects",
+    "ac": "Collision Detection and the Issue Manager with BCF",
+    "rh": "the Clash command",
+    "sk": "clash checks in Trimble Connect",
+    "bl": "IfcClash inside Bonsai"
+   }
+  },
+  {
+   "term": "IFC exchange",
+   "meaning": "Sharing building models between different programs through an open format.",
+   "words": [
+    "IFC",
+    "IFC4",
+    "MVD",
+    "IDS",
+    "class mapping"
+   ],
+   "prompt": "Set up IFC export from {M} for [sending an architectural model to a structural engineer who uses another program]. Choose the IFC version and view, map object types, list the properties to include, set the origin and units, and give a checklist for opening and testing the file in a separate viewer.",
+   "shortcut": "Open your own export in a free viewer before you send it. Missing parts are obvious there.",
+   "studio": "Agree the needed data as an IDS file, and check each delivery against it automatically.",
+   "pitfall": "Expecting to edit an IFC like a native file. Treat it as a reference and send changes to its author.",
+   "native": {
+    "rv": "the open-source IFC exporter with saved setups and mapping",
+    "ac": "IFC Translators",
+    "rh": "IFC through VisualARQ",
+    "sk": "IFC import and export with classifications",
+    "bl": "Bonsai, where IFC is the native file"
+   }
+  },
+  {
+   "term": "Scan to BIM",
+   "meaning": "Turning a laser scan of an existing building into a clean model.",
+   "words": [
+    "point cloud",
+    "registration",
+    "E57",
+    "deviation",
+    "as-built"
+   ],
+   "prompt": "Plan a scan-to-BIM job for [a 1930s three-storey brick school]. Cover the scan brief and accuracy, registration check, file format and size, what to model and to which tolerance in {M}, how to treat leaning walls, a deviation check, and what the scan can't show. Give a list of deliverables.",
+   "shortcut": "Cut thin slices through the cloud and trace those. The full cloud is too busy to work from.",
+   "studio": "State the tolerance in the brief, such as 15 mm, and prove it with a deviation map.",
+   "pitfall": "Straightening everything without saying so. Record where the model differs from the building.",
+   "native": {
+    "rv": "linked point clouds prepared in Autodesk ReCap",
+    "ac": "point cloud import as an object",
+    "rh": "point cloud objects with clipping planes",
+    "sk": "Scan Essentials",
+    "bl": "point cloud add-ons, or a mesh made from the scan"
+   },
+   "see": [
+    "Photogrammetry"
+   ]
+  },
+  {
+   "term": "Drawings from the model",
+   "meaning": "Plans, sections and elevations cut live from the 3D model.",
+   "words": [
+    "view template",
+    "crop region",
+    "graphic override",
+    "detail level",
+    "2D overlay"
+   ],
+   "prompt": "Set up {M} to produce [plans at 1:100, sections at 1:50 and details at 1:5] from one model to {L}. List the views and naming, the view settings for each type, what is modelled and what is drawn in 2D, how references stay linked, and the checks before export to PDF and DWG.",
+   "shortcut": "Fix the view template, not the view. One change then corrects every sheet.",
+   "studio": "Model down to about 1:50 and add 2D detail over the model for larger scales.",
+   "pitfall": "Hiding a model error with a drawn line. The section and the schedule still show the truth.",
+   "native": {
+    "rv": "View Templates and filters",
+    "ac": "the View Map, Model View Options and Graphic Overrides",
+    "rh": "Layouts, section styles and Make2D",
+    "sk": "scenes sent to LayOut",
+    "bl": "Bonsai drawings exported as SVG"
+   },
+   "see": [
+    "Section drawing",
+    "Drawing set and title block"
+   ]
+  },
+  {
+   "term": "Daylight and energy study",
+   "meaning": "Testing sun, light and heat while the shape can still change.",
+   "words": [
+    "daylight factor",
+    "spatial daylight autonomy",
+    "solar gain",
+    "EPW file",
+    "glare"
+   ],
+   "prompt": "Plan a daylight and energy study for [a classroom block with large west windows in a hot climate]. List the model simplifications, weather file, material values, dates and hours to test, the measures to report with targets, and three design changes to compare. Name tools that work with {M}, and say what this early study can't prove.",
+   "shortcut": "Run a shadow study at 9, 12 and 15 hours on the longest, shortest and equal days before anything complex.",
+   "studio": "Test one change at a time against a baseline, and show the difference instead of raw totals.",
+   "pitfall": "Reporting exact energy bills from an early model. Use it to compare options, not to promise figures.",
+   "native": {
+    "rv": "Forma Carbon Insights (formerly Insight) and solar studies",
+    "ac": "Energy Evaluation and Sun Study",
+    "rh": "Ladybug, Honeybee and ClimateStudio",
+    "sk": "shadows, and Sefaira",
+    "bl": "Sun Position and add-ons that use Radiance"
+   }
+  },
+  {
+   "term": "Architectural visualisation",
+   "meaning": "Pictures and walkthroughs that show how a building will feel.",
+   "words": [
+    "eye level",
+    "two-point perspective",
+    "entourage",
+    "HDRI",
+    "clay render"
+   ],
+   "prompt": "Write a visualisation brief for [the entrance hall of a small museum in late afternoon] from {M}. Give camera position, height and lens, sun direction and time, material notes, people and planting, the mood in plain words, output size, and the order of drafts. Say what must stay true to the drawings.",
+   "shortcut": "Get the clay render right first. If light and view are weak, materials won't save them.",
+   "studio": "Agree the camera views on simple grey models, and get them signed off before any texture work.",
+   "pitfall": "Showing trees, sun or neighbours that don't exist. Clients and planners remember the promise.",
+   "native": {
+    "rv": "Twinmotion, Enscape or D5 Render through live links",
+    "ac": "Twinmotion link and the built-in Cineware renderer",
+    "rh": "Rhino Render with Cycles, V-Ray or Enscape",
+    "sk": "V-Ray, Enscape or D5 Render",
+    "bl": "Cycles for quality and Eevee for speed"
+   },
+   "see": [
+    "Cinematic lighting",
+    "Global illumination"
+   ]
+  }
+ ]
+}

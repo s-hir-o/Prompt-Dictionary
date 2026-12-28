@@ -1,0 +1,336 @@
+{
+ "name": "2D drawings",
+ "color": "#9db8f2",
+ "note": "Plans, sections and details that a builder can read, price and build from.",
+ "kind": "arch",
+ "items": [
+  {
+   "term": "Floor plan",
+   "meaning": "A view from above, as if the building were cut about 1.2 m over the floor.",
+   "words": [
+    "cut plane",
+    "poche",
+    "circulation",
+    "door swing",
+    "room tag"
+   ],
+   "prompt": "Draft a floor plan for [a two-bedroom, 75 square metre apartment on a 10 x 7.5 m footprint] to {L}. Give a room schedule with sizes and areas, wall thicknesses, door and window positions measured from a named corner, and furniture clearances. Check that the sizes add up, then list the steps to draw it in {T}.",
+   "shortcut": "Draw the furniture. A bedroom that fits on paper may not fit a bed and an open door.",
+   "studio": "Set out from structural grid lines, so every trade measures from the same place.",
+   "pitfall": "Adding room sizes without wall thickness. The plan then doesn't fit its own footprint.",
+   "native": {
+    "cad": "polylines, dynamic blocks for doors, and fields for live areas",
+    "bc": "2D commands close to AutoCAD, plus BIM tools in the same DWG",
+    "rv": "plan views with a view range, and Room objects",
+    "ac": "Stories, with Zones for rooms and areas",
+    "lo": "scaled viewports linked to SketchUp scenes"
+   },
+   "see": [
+    "Dimensioning",
+    "Structural grid and levels"
+   ]
+  },
+  {
+   "term": "Section drawing",
+   "meaning": "A vertical cut that shows heights, floors and how parts join.",
+   "words": [
+    "section line",
+    "floor-to-floor height",
+    "headroom",
+    "datum",
+    "beyond"
+   ],
+   "prompt": "Plan the section drawings for [a two-storey house with a pitched roof and an open stair]. Choose where to cut and why, list every level from the datum, give floor, wall and roof build-ups with thicknesses, check stair headroom, and say what to show beyond the cut and in which line weight. Use {L}.",
+   "shortcut": "Cut through the stair and the tallest space. One good section there explains most of the building.",
+   "studio": "Check each level against the structural and services drawings before issue. Clashes usually hide in ceilings.",
+   "pitfall": "Cutting where it is easy to draw. Cut where it is hard to build.",
+   "native": {
+    "cad": "drawn by hand, or SECTIONPLANE on a 3D model",
+    "bc": "BIMSECTION from a 3D model",
+    "rv": "live section views with crop and far clip",
+    "ac": "live Section tool with marked distant area",
+    "lo": "SketchUp section planes placed as viewports"
+   },
+   "see": [
+    "Line weights"
+   ]
+  },
+  {
+   "term": "Elevation drawing",
+   "meaning": "A flat, straight-on view of one face of the building.",
+   "words": [
+    "facade",
+    "finished floor level",
+    "ridge height",
+    "material key",
+    "opening"
+   ],
+   "prompt": "Specify four elevations for [a two-storey brick house with a timber upper floor]. For each face list openings with sill and head heights, floor and ridge levels, materials with a key, rainwater pipes and ground line. Note what a planning officer would look for and which facts must match the plan and section.",
+   "shortcut": "Line up window heads across a face unless you have a reason not to. It calms the whole view.",
+   "studio": "Show the neighbouring buildings and the real sloping ground on planning elevations.",
+   "pitfall": "Drawing flat ground. A sloping site changes steps, damp-proofing and the height you applied for.",
+   "native": {
+    "cad": "projected from plans, or FLATSHOT on a 3D model",
+    "bc": "BIM sections placed as elevations",
+    "rv": "elevation markers that make live views",
+    "ac": "the Elevation tool with surface fills",
+    "lo": "parallel projection scenes from SketchUp"
+   }
+  },
+  {
+   "term": "Site plan",
+   "meaning": "The building on its land, with boundaries, access and services.",
+   "words": [
+    "setback",
+    "contour line",
+    "easement",
+    "plot coverage",
+    "north point"
+   ],
+   "prompt": "Prepare a site plan checklist and drafting order for [a new house on a sloping 20 x 40 m corner plot]. Cover boundaries, setbacks, levels, access, parking, drainage, trees, services and north point to {L}. Calculate plot coverage and list the facts I must get from the survey and the local authority.",
+   "shortcut": "Move the survey near the drawing origin but record the offset. Huge coordinates cause drawing errors.",
+   "studio": "Agree shared coordinates with the surveyor and engineers before anyone starts drawing.",
+   "pitfall": "Building the plan on an online map. Boundaries need a measured survey.",
+   "native": {
+    "cad": "GEOGRAPHICLOCATION, xrefs and named UCS",
+    "bc": "geolocation and civil surface tools",
+    "rv": "shared coordinates, survey point and Toposolid",
+    "ac": "Survey Point and the Mesh tool",
+    "lo": "SketchUp geolocation and Sandbox terrain"
+   }
+  },
+  {
+   "term": "Reflected ceiling plan",
+   "meaning": "The ceiling drawn as if mirrored in the floor.",
+   "words": [
+    "RCP",
+    "luminaire",
+    "bulkhead",
+    "access panel",
+    "ceiling grid"
+   ],
+   "prompt": "Create a reflected ceiling plan brief for [an open office of 12 x 18 m with a 600 mm tile grid]. Set out the grid to avoid thin edge tiles, place lights, air grilles, sprinklers, detectors and speakers, give ceiling heights and a symbol key, and list the clashes to check with services.",
+   "shortcut": "Centre the grid on the room, then shift by half a tile if the edge pieces are under half a tile.",
+   "studio": "Make this the drawing where every ceiling trade agrees, and get each one to sign it off.",
+   "pitfall": "Drawing it as seen from below. It is a mirror view, so it lines up with the floor plan.",
+   "native": {
+    "cad": "the plan as an xref with its own layers",
+    "bc": "the plan as an xref with its own layers",
+    "rv": "ceiling plan views with a hosted ceiling grid",
+    "ac": "a layer combination with a ceiling cut plane",
+    "lo": "a SketchUp scene from above with a section cut"
+   }
+  },
+  {
+   "term": "Construction detail",
+   "meaning": "A large-scale drawing of exactly how parts meet.",
+   "words": [
+    "thermal bridge",
+    "vapour control layer",
+    "flashing",
+    "damp-proof course",
+    "tolerance gap"
+   ],
+   "prompt": "Design the detail for [a timber window sill in an insulated brick cavity wall] at 1:5. List each layer from outside to inside with thickness, show the continuous line of water, air, heat and vapour control, give fixing sizes and the order of work on site, and state what a specialist or manufacturer must confirm.",
+   "shortcut": "Trace four lines with a finger: rain, air, vapour and insulation. Any break is a future defect.",
+   "studio": "Start from tested manufacturer details, and note who is responsible for each part.",
+   "pitfall": "Drawing perfect parts with no gaps. Real openings are never square, so show the tolerance.",
+   "see": [
+    "Section drawing"
+   ]
+  },
+  {
+   "term": "Dimensioning",
+   "meaning": "Putting sizes on a drawing so nobody has to guess or measure the paper.",
+   "words": [
+    "dimension string",
+    "overall dimension",
+    "gridline",
+    "setting out",
+    "clear opening"
+   ],
+   "prompt": "Write a dimensioning plan for [a ground floor plan at 1:50] to {L}. Say what goes in each string: overall, grid, openings and internal. Choose face or centre of wall and apply it throughout, mark critical and checked-on-site sizes, and give the dimension style settings for {T}.",
+   "shortcut": "Use three strings outside: overall, grid lines, then openings. Builders expect that order.",
+   "studio": "Give each size once. If it is written twice, one of them will be wrong after the next change.",
+   "pitfall": "Typing over a dimension to make it look right. The drawing then lies to everyone after you.",
+   "native": {
+    "cad": "DIMSTYLE with annotative scale, and associative dimensions",
+    "bc": "dimension styles that read AutoCAD settings",
+    "rv": "live dimensions that can lock or drive the model",
+    "ac": "associative dimensions and automatic exterior strings",
+    "lo": "dimensions that stay linked to the model viewport"
+   }
+  },
+  {
+   "term": "Line weights",
+   "meaning": "Thick and thin lines that show what is cut, near or far.",
+   "words": [
+    "cut line",
+    "hidden line",
+    "plot style",
+    "lineweight",
+    "line type"
+   ],
+   "prompt": "Set up line weights for [plans, sections and details at 1:100, 1:50 and 1:5] in {T} following {L}. Give a table of element, line type and thickness in millimetres for each scale, explain the order of importance, and write a print test I can check at arm's length.",
+   "shortcut": "Use four thicknesses at most, each clearly different from the next, such as 0.13, 0.25, 0.35 and 0.5 mm.",
+   "studio": "Set weights in the template by layer or category, so nobody chooses them line by line.",
+   "pitfall": "Judging on screen. Print at real size, because zooming hides weak contrast.",
+   "native": {
+    "cad": "CTB or STB plot styles, set by layer",
+    "bc": "the same CTB and STB plot styles",
+    "rv": "Object Styles and the Line Weights table by scale",
+    "ac": "pen sets for each view and scale",
+    "lo": "stroke width for each viewport and layer"
+   }
+  },
+  {
+   "term": "Layer standard",
+   "meaning": "Agreed names that sort drawing content into groups.",
+   "words": [
+    "discipline code",
+    "layer state",
+    "xref",
+    "freeze",
+    "CAD template"
+   ],
+   "prompt": "Create a layer standard for [a small practice working with outside engineers] in {T}, based on {L}. Give a naming pattern, a table of about [30] layers with colour, line type and weight, layer states for each drawing type, and a way to check incoming files. Explain how to map another firm's layers onto ours.",
+   "shortcut": "Draw everything by layer. Colours or weights set on single objects can't be managed later.",
+   "studio": "Keep the standard in the template and check files automatically before issue.",
+   "pitfall": "Inventing layers as you go. After a year nobody knows what Layer 7 holds.",
+   "native": {
+    "cad": "Layer States, LAYTRANS and CHECKSTANDARDS",
+    "bc": "layer states and drawing standards",
+    "rv": "categories instead of layers, with DWG export mapping",
+    "ac": "Layer Combinations and the DXF-DWG Translator",
+    "lo": "layers per page, with SketchUp tags in the model"
+   }
+  },
+  {
+   "term": "Drawing set and title block",
+   "meaning": "The full, numbered pack of sheets, each with its identity panel.",
+   "words": [
+    "title block",
+    "sheet index",
+    "status code",
+    "key plan",
+    "sheet number"
+   ],
+   "prompt": "Plan the drawing set for [a two-storey house going out to tender] to {L}. List every sheet with number, title, scale and paper size, design the title block fields, set the status and revision codes, and show how plans, sections and details refer to each other. Then give the setup steps for {T}.",
+   "shortcut": "Make an empty set first, with a titled box for every drawing. You see the workload on day one.",
+   "studio": "Fill title blocks from project data, never by typing on each sheet.",
+   "pitfall": "Squeezing drawings onto a page at an odd scale. Use standard scales so a scale ruler works.",
+   "native": {
+    "cad": "Sheet Set Manager with fields and PUBLISH",
+    "bc": "the Sheet Sets panel and batch publish",
+    "rv": "sheets, title block families and project parameters",
+    "ac": "Layout Book, Master Layouts and autotext",
+    "lo": "multi-page files with auto-text tags"
+   },
+   "see": [
+    "Revision control for drawings"
+   ]
+  },
+  {
+   "term": "Door and window schedule",
+   "meaning": "A table listing each door and window with its size and specification.",
+   "words": [
+    "type mark",
+    "structural opening",
+    "ironmongery",
+    "fire rating",
+    "U-value"
+   ],
+   "prompt": "Build a door and window schedule for [a small clinic with 14 doors and 10 windows]. Choose the columns, group identical items into types, separate structural opening, frame and clear width, and flag doors that need fire rating, access width or vision panels under {N}. Mark the values I must confirm.",
+   "shortcut": "Count the tags on the plan and the rows in the table. They must match before you issue.",
+   "studio": "Generate the schedule from the model, so moving a door updates both at once.",
+   "pitfall": "Giving only the door leaf size. The builder needs the hole in the wall.",
+   "native": {
+    "cad": "block attributes with DATAEXTRACTION to a table",
+    "bc": "data extraction, or BIM schedules",
+    "rv": "schedules tied to door and window families",
+    "ac": "Interactive Schedule",
+    "lo": "tables linked to a spreadsheet, or SketchUp reports"
+   }
+  },
+  {
+   "term": "Symbols and annotation",
+   "meaning": "Notes, tags and symbols that say what lines alone cannot.",
+   "words": [
+    "callout",
+    "leader",
+    "keynote",
+    "hatch",
+    "legend"
+   ],
+   "prompt": "Write the general notes, legend and abbreviations for [a ground floor construction plan] to {L}. Separate notes for the whole project from notes for this sheet, use one term for each material, and rewrite these notes so that they can't be misread: [paste your notes here].",
+   "shortcut": "Say it once, in the right place. Repeated notes go out of date at different times.",
+   "studio": "Use keynotes tied to the specification, so words on the drawing match the contract.",
+   "pitfall": "Writing \"as required\" or \"to suit\". The builder prices the cheapest reading."
+  },
+  {
+   "term": "Escape and access plan",
+   "meaning": "A plan that proves people can get in, move around and get out safely.",
+   "words": [
+    "travel distance",
+    "occupant load",
+    "fire compartment",
+    "turning circle",
+    "protected route"
+   ],
+   "prompt": "Draft an escape and access check for [a 300 square metre restaurant on the ground floor] under {N}. Work out the likely number of people, the exits and widths needed, travel distances, door swing directions, accessible route and toilets. Name the clause behind each rule and mark it to be verified, because I'll confirm with the local authority.",
+   "shortcut": "Draw the longest walking route around the furniture, not a straight line through it.",
+   "studio": "Meet the fire and access officers at concept stage, and record what was agreed.",
+   "pitfall": "Trusting a code number from memory or from AI. Editions and local changes differ, so look it up.",
+   "see": [
+    "Floor plan"
+   ]
+  },
+  {
+   "term": "Revision control for drawings",
+   "meaning": "Making sure everyone builds from the latest approved drawing.",
+   "words": [
+    "revision cloud",
+    "transmittal",
+    "common data environment",
+    "superseded",
+    "RFI"
+   ],
+   "prompt": "Set up revision control for [a small practice issuing drawings to a builder and two engineers]. Define file naming, status and revision codes to {L}, how to mark changes, the issue record, where superseded files go, and what to do when the builder has an old print. Give a one-page checklist.",
+   "shortcut": "Cloud only the changes since the last issue, and remove the older clouds.",
+   "studio": "Issue PDFs from one shared place with a register. Keep the editable files separate.",
+   "pitfall": "Naming a file final_v2_new. Use a code that says status and order.",
+   "native": {
+    "cad": "DWG Compare, ETRANSMIT and sheet set revisions",
+    "bc": "DWG Compare and eTransmit",
+    "rv": "revision clouds and schedules in the title block",
+    "ac": "Change Manager and Issue History",
+    "lo": "title block text and saved file versions"
+   },
+   "see": [
+    "Drawing set and title block"
+   ]
+  },
+  {
+   "term": "CAD file exchange",
+   "meaning": "Sending and receiving drawings without losing scale, fonts or links.",
+   "words": [
+    "DWG",
+    "DXF",
+    "insertion units",
+    "proxy object",
+    "bind"
+   ],
+   "prompt": "Write a file exchange procedure for [sending plans to a structural engineer and a laser-cutting shop] from {T}. Cover format and version, units, origin, linked files, fonts, cleaning, and a test measurement the receiver should check. Give a message I can send with the files.",
+   "shortcut": "Include one line of known length in every file. The receiver measures it and knows the scale is right.",
+   "studio": "Agree units, origin and format in writing at the start, and test with a sample file.",
+   "pitfall": "Sending a file with missing links. Pack everything together first.",
+   "native": {
+    "cad": "ETRANSMIT, AUDIT, PURGE and OVERKILL",
+    "bc": "eTransmit, AUDIT and PURGE",
+    "rv": "DWG export setups with layer mapping",
+    "ac": "the DXF-DWG Translator",
+    "lo": "DWG and DXF export for each page"
+   }
+  }
+ ]
+}

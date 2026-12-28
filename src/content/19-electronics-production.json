@@ -1,0 +1,177 @@
+{
+ "name": "Electronics production",
+ "color": "#c3dc7a",
+ "note": "Files, checks and tests that turn a working prototype into a product a factory can repeat.",
+ "kind": "ee",
+ "items": [
+  {
+   "term": "Design for manufacture",
+   "meaning": "Shaping a board so a factory can build it cheaply and well.",
+   "words": [
+    "DFM",
+    "DFA",
+    "tombstoning",
+    "panelisation",
+    "tooling hole"
+   ],
+   "prompt": "Review [a 4-layer board with 0402 parts, one BGA and parts on both sides] for manufacture at [1,000] units to {Q}. Cover part spacing, soldering order, test access, panel layout, fiducials and features that raise the price. Rank findings by cost and risk, and write the questions to send the factory.",
+   "shortcut": "Put every surface-mount part on one side if you can. It removes a whole soldering pass.",
+   "studio": "Send the design to the factory for a DFM report before the prototype, not after it.",
+   "pitfall": "Designing at the factory's limits everywhere. Use the smallest sizes only where you must.",
+   "native": {
+    "ki": "DRC limits plus a factory plug-in",
+    "al": "manufacturing rules and the design review in Altium 365",
+    "cd": "DesignTrue DFM checks while you route",
+    "ez": "DRC in the editor, then JLCPCB's separate DFM tool"
+   }
+  },
+  {
+   "term": "Fabrication outputs",
+   "meaning": "The set of files a board factory needs to make your board.",
+   "words": [
+    "Gerber X2",
+    "drill file",
+    "IPC-2581",
+    "ODB++",
+    "fabrication drawing"
+   ],
+   "prompt": "Write a release checklist and export settings for {B} for [a 4-layer board with controlled impedance]. List every file with its format and purpose, the text for the fabrication drawing, and how to check the files in a separate viewer. Include finish, copper weight, solder mask, tolerance and {Q}.",
+   "shortcut": "Open the exported files in a different viewer before sending. It catches missing layers in a minute.",
+   "studio": "Create all outputs from one saved job, so each release is made the same way with no hand steps.",
+   "pitfall": "Exporting before refilling copper areas. The factory builds the old shape.",
+   "native": {
+    "ki": "Plot, kicad-cli and jobsets, with Gerber, IPC-2581 and ODB++",
+    "al": "OutJob files and the Project Releaser",
+    "cd": "IPC-2581, ODB++ and Gerber artwork from one setup",
+    "ez": "Gerber export or direct order"
+   }
+  },
+  {
+   "term": "Bill of materials",
+   "meaning": "The full list of parts, with enough detail to buy the right ones.",
+   "words": [
+    "BOM",
+    "manufacturer part number",
+    "reference designator",
+    "DNP",
+    "alternate part"
+   ],
+   "prompt": "Turn [this parts export: paste it here] into a production bill of materials for [500] units. Group equal parts, add manufacturer part number, supplier code, package, rating, alternates and spare quantity. Mark missing data, parts with one source, and lines I should merge to cut the number of different parts.",
+   "shortcut": "Merge values. If a 9.1k can be a 10k, that is one less reel to buy and load.",
+   "studio": "Keep part numbers in the library, not in a spreadsheet, so each export is complete by itself.",
+   "pitfall": "Listing only 100 nF, 0402. The buyer will pick any voltage and dielectric.",
+   "native": {
+    "ki": "the Export tab in the Symbol Fields Table",
+    "al": "ActiveBOM with live supply data",
+    "cd": "OrCAD Capture CIS and Live BOM",
+    "ez": "BOM export with LCSC part codes"
+   },
+   "see": [
+    "Component choice"
+   ]
+  },
+  {
+   "term": "Assembly data",
+   "meaning": "What a factory needs to place and solder every part.",
+   "words": [
+    "pick-and-place file",
+    "solder stencil",
+    "reflow profile",
+    "assembly drawing",
+    "AOI"
+   ],
+   "prompt": "Prepare the assembly package from {B} for [a two-sided board with a BGA and through-hole connectors]. List the files, the position file columns and origin, how to check part rotation, stencil notes, the soldering order and the inspection points for {Q}. Add a first-article checklist.",
+   "shortcut": "Ask the factory for a placement preview, and check pin 1 on every chip and diode yourself.",
+   "studio": "Approve a first article with photos and measurements before the rest of the batch is built.",
+   "pitfall": "Assuming part rotation matches. Each library and factory can use a different zero angle."
+  },
+  {
+   "term": "Design for test",
+   "meaning": "Adding access so each finished board can be proven good.",
+   "words": [
+    "test point",
+    "bed of nails",
+    "JTAG",
+    "in-circuit test",
+    "test coverage"
+   ],
+   "prompt": "Write a production test plan for [a Wi-Fi sensor board with an ESP32, a charger and three sensors]. List test points, the order of power-up checks with limits, how firmware is loaded, what to measure and record for each serial number, and the target of [60] seconds per board. Say which faults it can't find.",
+   "shortcut": "Add a test point to each supply rail, reset, programming line and ground. They are free.",
+   "studio": "Set limits from measured prototypes and tolerances, and log every result by serial number.",
+   "pitfall": "Testing only that it turns on. A missing capacitor often passes, then fails with the customer."
+  },
+  {
+   "term": "Board bring-up",
+   "meaning": "The careful first power-on of a new board.",
+   "words": [
+    "current limit",
+    "smoke test",
+    "golden board",
+    "rework"
+   ],
+   "prompt": "Write a bring-up plan for [a new board with USB-C input, a 5 V and a 3.3 V rail, and an STM32]. Start before power with visual and resistance checks. Then give each step with the expected reading, the limit to stop at, and the most likely causes if it fails. Leave a column for my results.",
+   "shortcut": "Set the bench supply to a low current limit. A short then costs you a minute, not a board.",
+   "studio": "Bring rails up one at a time through links you planned in, and log the reading of every rail.",
+   "pitfall": "Loading firmware before checking the rails. You end up debugging code on a board with bad power."
+  },
+  {
+   "term": "Failure mode analysis",
+   "meaning": "Listing how each part can fail, and what happens when it does.",
+   "words": [
+    "FMEA",
+    "severity",
+    "detection",
+    "single point of failure",
+    "fail-safe"
+   ],
+   "prompt": "Make a failure mode table for [the charging circuit of a lithium battery product]. For each part consider open, short and drift. Give the effect, severity, likelihood, how it is detected and the change that lowers the risk. Put anything that could cause fire or shock first, and mark what a safety engineer must review.",
+   "shortcut": "Ask of every part: what happens if it shorts, and what happens if it goes open?",
+   "studio": "Run the review before layout, and prove the worst cases by forcing the fault on a real board.",
+   "pitfall": "Filling in the table after the design is finished, when nobody will change anything."
+  },
+  {
+   "term": "Revision and variant control",
+   "meaning": "Knowing exactly which files made which board.",
+   "words": [
+    "board revision",
+    "assembly variant",
+    "ECO",
+    "traceability"
+   ],
+   "prompt": "Set up revision and variant control for [one board sold in a basic and a Wi-Fi version] designed in {B}. Define the numbering, the folder and Git layout, what is locked at release, the change request form, and how the label on the board links to the files. Include how to compare two revisions.",
+   "shortcut": "Print the revision on the board itself, in copper or silkscreen, and change it every time you order.",
+   "studio": "Tag each release and store the outputs with it. Never rebuild old files with a newer tool.",
+   "pitfall": "Sending the factory a fix with the same revision name. Nobody can tell the boards apart later.",
+   "native": {
+    "ki": "text files that work with Git, plus text variables for the revision",
+    "al": "Altium 365 history, releases and the Variant Manager",
+    "cd": "OrCAD variants and Pulse data management",
+    "ez": "version snapshots inside the project"
+   }
+  },
+  {
+   "term": "Automated board release",
+   "meaning": "Checks and production files made by a script on every change.",
+   "words": [
+    "headless",
+    "pipeline",
+    "exit code",
+    "render"
+   ],
+   "prompt": "Write a GitHub Actions workflow that, on each push to [a KiCad project], runs the schematic and board checks with kicad-cli, fails on any error, and exports the schematic PDF, Gerber and drill files, BOM, position file and a 3D picture. On a version tag, zip everything with the revision in the name. Pin the KiCad version.",
+   "shortcut": "Start with the two checks only. Even that stops broken boards reaching the main branch.",
+   "studio": "Order boards only from files the release job made, never from someone's laptop.",
+   "pitfall": "Letting the tool version float. A new release can change outputs without telling you.",
+   "native": {
+    "ki": "kicad-cli sch erc and kicad-cli pcb drc, both with --exit-code-violations so errors stop the run, and jobsets",
+    "al": "the Project Releaser in Altium 365",
+    "cd": "Tcl and SKILL scripts run in batch",
+    "ez": "the extension API, with checks run inside the editor"
+   },
+   "see": [
+    "CI/CD and containers",
+    "Design rule check"
+   ]
+  }
+ ]
+}

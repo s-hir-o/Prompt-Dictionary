@@ -1,0 +1,354 @@
+{
+ "name": "PCB design",
+ "color": "#5fc98a",
+ "note": "From schematic to a routed board that works the first time, in the tool you already use.",
+ "kind": "ee",
+ "items": [
+  {
+   "term": "Schematic capture",
+   "meaning": "Drawing the circuit so people and tools both understand it.",
+   "words": [
+    "net label",
+    "ERC",
+    "hierarchical sheet",
+    "power flag",
+    "netlist"
+   ],
+   "prompt": "Plan the schematic in {B} for [a battery-powered temperature logger with USB-C charging]. Split it into sheets, name every power net and signal, list the parts with values, and add notes for layout such as current, impedance and placement. Then give a review checklist to run before layout starts.",
+   "shortcut": "Copy the maker's reference circuit first, then change it on purpose, one part at a time.",
+   "studio": "Pass ERC with no unexplained warnings and hold a second-person review with datasheets open before layout.",
+   "pitfall": "Trusting symbol pin numbers from the internet. Check each one against the datasheet drawing.",
+   "native": {
+    "ki": "ERC, hierarchical sheets and net class directives on the schematic",
+    "al": "multi-channel sheets, ERC settings in Project Options and design reuse blocks",
+    "cd": "OrCAD Capture design rules check and constraint entry from the schematic",
+    "ez": "parts linked to LCSC stock, with a built-in DRC"
+   }
+  },
+  {
+   "term": "Component choice",
+   "meaning": "Picking parts that work, can be bought and will still exist next year.",
+   "words": [
+    "lifecycle status",
+    "second source",
+    "DC bias effect",
+    "MOQ",
+    "lead time"
+   ],
+   "prompt": "Choose parts for [a 3.3 V, 1 A supply from a 5 to 17 V input]. Give three candidates in a table with key ratings, package, price band, lifecycle status and a second source. Mark which facts I must confirm on the distributor's page today, and explain your pick.",
+   "shortcut": "Filter by in stock and active first. The best chip you can't buy is no use.",
+   "studio": "Approve at least two sources for every passive and connector, and check lifecycle status at every release.",
+   "pitfall": "Reading ceramic capacitors at face value. A 10 uF part in a small case can lose over half its value at working voltage.",
+   "see": [
+    "Bill of materials"
+   ]
+  },
+  {
+   "term": "Footprint and land pattern",
+   "meaning": "The copper pads and outlines a part is soldered to.",
+   "words": [
+    "courtyard",
+    "solder paste layer",
+    "thermal pad",
+    "pin 1 marker",
+    "IPC-7352"
+   ],
+   "prompt": "Write the footprint specification for [a QFN-32, 5 x 5 mm, 0.5 mm pitch] in {B}. Give pad sizes, thermal pad with vias, paste openings, courtyard, silkscreen and pin 1 marker, following IPC-7352. List the datasheet dimensions you need from me before you calculate anything.",
+   "shortcut": "Print the footprint at full size on paper and place the real part on it.",
+   "studio": "Keep one checked library with a reviewer and a datasheet link on each part, and block unchecked parts from release.",
+   "pitfall": "Mixing top and bottom views from the datasheet. The board comes back mirrored.",
+   "native": {
+    "ki": "the Footprint Editor wizards and a 3D viewer to check the fit",
+    "al": "the IPC Compliant Footprint Wizard",
+    "cd": "Library Creator with IPC-based package rules",
+    "ez": "the shared library, plus a footprint wizard for common packages"
+   }
+  },
+  {
+   "term": "Component placement",
+   "meaning": "Where parts sit, which decides most of how a board performs.",
+   "words": [
+    "ratsnest",
+    "keep-out",
+    "current loop",
+    "fiducial",
+    "zoning"
+   ],
+   "prompt": "Plan the placement for [a 60 x 40 mm board with a buck converter, a Bluetooth module, a sensor and USB-C]. Give the order to place parts in, the zones for power, digital, radio and analogue, the parts that must touch each other, connector and mounting positions, and which parts to keep apart.",
+   "shortcut": "Place connectors, then the parts tied to them, then the power loop. Leave resistors until last.",
+   "studio": "Freeze the outline and connector positions with the mechanical team first, and check the fit in 3D.",
+   "pitfall": "Routing to rescue poor placement. If tracks cross everywhere, move the parts instead.",
+   "see": [
+    "Decoupling capacitors",
+    "Switching regulator layout"
+   ]
+  },
+  {
+   "term": "Layer stackup",
+   "meaning": "The order and thickness of copper and insulation in the board.",
+   "words": [
+    "prepreg",
+    "core",
+    "dielectric constant",
+    "copper weight",
+    "FR-4"
+   ],
+   "prompt": "Propose a layer stackup for [a 4-layer, 1.6 mm board with USB 2.0 and a 2.4 GHz antenna]. Give each layer's job, thickness and copper weight, show which plane every signal layer refers to, and calculate track widths for 50 ohm single-ended and 90 ohm differential. Mark the values I must confirm with the board maker.",
+   "shortcut": "On four layers use signal, ground, ground, signal, and run power as wide tracks or areas.",
+   "studio": "Ask the maker for their real stackup before routing, and put it on the fabrication drawing.",
+   "pitfall": "Leaving a signal layer without a ground plane beside it. Return current then wanders and radiates.",
+   "native": {
+    "ki": "Board Setup, Physical Stackup",
+    "al": "the Layer Stack Manager with impedance profiles",
+    "cd": "the Cross Section Editor with impedance calculation",
+    "ez": "the physical stacking settings in the Layer Manager"
+   }
+  },
+  {
+   "term": "Ground plane and return path",
+   "meaning": "Solid copper that gives every signal a short way back.",
+   "words": [
+    "return current",
+    "split plane",
+    "stitching via",
+    "ground bounce"
+   ],
+   "prompt": "Review the grounding of [a mixed-signal board with a 16-bit ADC and a motor driver]. Say whether to use one plane or partition the parts, trace the return path of the five fastest or strongest currents, find any that cross a gap, and tell me where to add stitching vias.",
+   "shortcut": "Never let a fast track cross a gap in the plane under it. Go around, or close the gap.",
+   "studio": "Use one solid ground, keep noisy and quiet parts in separate areas, and add a ground via beside each signal via.",
+   "pitfall": "Cutting the ground into analogue and digital halves, then routing signals over the cut.",
+   "see": [
+    "EMC design"
+   ]
+  },
+  {
+   "term": "Decoupling capacitors",
+   "meaning": "Small local energy stores that keep each chip's supply steady.",
+   "words": [
+    "ESL",
+    "ESR",
+    "bulk capacitor",
+    "power rail",
+    "X7R"
+   ],
+   "prompt": "Specify decoupling for [an STM32 microcontroller with four 3.3 V pins and an analogue supply pin] in {B}. Give value, dielectric, voltage rating and package for each capacitor, the exact placement and via pattern, and the bulk capacitance for the board. Explain which rule comes from the datasheet and which is general practice.",
+   "shortcut": "One 100 nF beside each supply pin, with its own via to ground, is a sound start for most chips.",
+   "studio": "Choose the smallest package you can assemble. Inductance from size and vias matters more than exact value.",
+   "pitfall": "Placing the capacitor on the far side of a long thin track. Its inductance cancels the benefit.",
+   "see": [
+    "Power integrity"
+   ]
+  },
+  {
+   "term": "Track width and current",
+   "meaning": "Making copper wide enough to carry current without overheating.",
+   "words": [
+    "temperature rise",
+    "IPC-2221",
+    "IPC-2152",
+    "via current",
+    "voltage drop"
+   ],
+   "prompt": "Calculate track and via sizes for [a 5 A, 12 V input on outer layers with 1 oz copper], allowing a [10] degree temperature rise. Show the IPC-2221 formula, say how IPC-2152 changes the answer, give the voltage drop over [40 mm], and set the rule in {B}.",
+   "shortcut": "Use a copper area for power instead of a track. It costs nothing and runs cooler.",
+   "studio": "Size by voltage drop as well as heat. On low-voltage rails the drop usually fails first.",
+   "pitfall": "Forgetting the vias. A wide area that changes layer through one via has one weak point.",
+   "formula": "IPC-2221: I = k * dT^0.44 * A^0.725\nA in square mils, k = 0.048 outer, 0.024 inner",
+   "native": {
+    "ki": "the Calculator Tools for track and via current",
+    "al": "width rules per net class, and Power Analyzer for voltage drop",
+    "cd": "Constraint Manager width rules and IR drop analysis",
+    "ez": "net class width rules"
+   },
+   "see": [
+    "Ohm's law and power"
+   ]
+  },
+  {
+   "term": "Controlled impedance",
+   "meaning": "Shaping a track so fast signals travel without reflecting.",
+   "words": [
+    "characteristic impedance",
+    "microstrip",
+    "stripline",
+    "field solver",
+    "test coupon"
+   ],
+   "prompt": "Calculate track geometry for [50 ohm single-ended and 100 ohm differential on the outer layer, 0.2 mm above ground, FR-4]. Give width and gap, show how much the impedance moves with each fabrication tolerance, and write the note to put on the fabrication drawing for [10%] control.",
+   "shortcut": "Take the width from the board maker's own calculator. It uses their real materials.",
+   "studio": "State the target, tolerance, layer and reference plane, and let the maker adjust the width to hit it.",
+   "pitfall": "Using the closed formula for a final design. It can be several ohms out, so use a field solver.",
+   "formula": "Microstrip estimate: Z0 = 87 / sqrt(er + 1.41) * ln(5.98*h / (0.8*w + t))",
+   "native": {
+    "ki": "the Transmission Lines calculator and net classes",
+    "al": "impedance profiles that set track width by layer",
+    "cd": "impedance constraints, with Sigrity for checks",
+    "ez": "track width rules, with widths taken from JLCPCB's online impedance calculator"
+   },
+   "see": [
+    "Layer stackup"
+   ]
+  },
+  {
+   "term": "Differential pair routing",
+   "meaning": "Two tracks carrying opposite signals that the receiver subtracts.",
+   "words": [
+    "skew",
+    "coupling",
+    "common mode",
+    "length matching",
+    "serpentine"
+   ],
+   "prompt": "Write the routing rules for [USB 2.0 high speed and 100 Mbit Ethernet] in {B}. For each pair give impedance, width, gap, longest length, allowed skew, via limit, spacing to other nets and where to place termination and ESD parts. Finish with a checklist for reviewing the routed pair.",
+   "shortcut": "Fix a length mismatch right where it happens, at the bend or the pins, not at the far end.",
+   "studio": "Keep both tracks over one unbroken plane, with ground vias beside every layer change.",
+   "pitfall": "Obsessing over tiny length errors while the pair crosses a gap in the ground plane.",
+   "native": {
+    "ki": "the differential pair router with length and skew tuning",
+    "al": "differential pair rules and xSignals for matching",
+    "cd": "Constraint Manager phase tolerance rules",
+    "ez": "differential pair routing and length tuning"
+   }
+  },
+  {
+   "term": "Signal integrity",
+   "meaning": "Keeping digital signals clean enough to be read correctly.",
+   "words": [
+    "reflection",
+    "termination",
+    "crosstalk",
+    "eye diagram",
+    "rise time"
+   ],
+   "prompt": "Check signal integrity for [an SPI flash at 80 MHz over 120 mm of track]. Decide from the rise time whether it acts as a transmission line, choose the termination type, value and position, set the spacing against crosstalk, and tell me what to look for on the oscilloscope.",
+   "shortcut": "Put 22 to 33 ohms in series at the driver pin of clocks and fast outputs. It removes most ringing.",
+   "studio": "Simulate with the maker's IBIS models before layout is fixed, then confirm on the board at the receiver pin.",
+   "pitfall": "Judging by clock speed. Rise time decides, and modern chips switch fast even at 1 MHz.",
+   "formula": "Treat as a transmission line when length > (rise time * signal speed) / 6",
+   "see": [
+    "Controlled impedance",
+    "Resonance and damping"
+   ]
+  },
+  {
+   "term": "Power integrity",
+   "meaning": "Keeping supply voltage inside limits at every chip, at every frequency.",
+   "words": [
+    "PDN",
+    "target impedance",
+    "IR drop",
+    "VRM"
+   ],
+   "prompt": "Plan the power delivery network for [a processor core at 1.0 V, 6 A, with 3% ripple allowed]. Calculate the target impedance, choose bulk and ceramic capacitors that meet it up to [20 MHz], check the DC voltage drop through planes and vias, and list the measurements to take on the first board.",
+   "shortcut": "Place the regulator's sense line at the chip, not at the regulator.",
+   "studio": "Plot supply impedance against the target, with real capacitor values under bias, and look for sharp peaks.",
+   "pitfall": "Mixing many capacitor values without checking. They can resonate and make a peak worse than before.",
+   "formula": "Ztarget = (Vdd * allowed ripple) / current step",
+   "native": {
+    "ki": "export to an outside solver, since there is no full analysis inside",
+    "al": "Power Analyzer for DC drop",
+    "cd": "Sigrity PowerDC and OptimizePI",
+    "ez": "export to an outside solver"
+   }
+  },
+  {
+   "term": "Switching regulator layout",
+   "meaning": "Laying out a DC to DC converter so it runs quietly and cool.",
+   "words": [
+    "hot loop",
+    "switch node",
+    "inductor ripple",
+    "feedback trace"
+   ],
+   "prompt": "Lay out [a 12 V to 3.3 V, 3 A buck converter] in {B}. Calculate the inductor and capacitor values, then give the placement order, the hot loop, the size of the switch node, the feedback route and the thermal vias. Finish with five things to check against the maker's evaluation board.",
+   "shortcut": "Copy the evaluation board layout, distances included. The maker already did the hard work.",
+   "studio": "Put the input capacitor right at the pins on the same layer, with solid ground on the next layer down.",
+   "pitfall": "Making the switch node large for cooling. It is an antenna. Cool through ground instead.",
+   "formula": "L = Vout * (Vin - Vout) / (Vin * fsw * dIL)",
+   "see": [
+    "Resonance and damping",
+    "Feedback stability"
+   ]
+  },
+  {
+   "term": "Thermal design",
+   "meaning": "Getting heat out of parts before they fail.",
+   "words": [
+    "junction temperature",
+    "thermal resistance",
+    "thermal via",
+    "heatsink",
+    "thermal relief"
+   ],
+   "prompt": "Estimate the temperature of [a linear regulator dropping 12 V to 5 V at 300 mA in a SOT-223 package] inside a closed case at [50] degrees. Calculate the loss, the junction temperature and the margin. If it fails, compare more copper, thermal vias, another package and a switching regulator.",
+   "shortcut": "Multiply watts by thermal resistance before anything else. It takes ten seconds and rules out bad ideas.",
+   "studio": "Measure with a thermal camera or thermocouple at full load, in the case, at the highest room temperature.",
+   "pitfall": "Trusting the datasheet junction-to-air figure. It assumes a test board with more copper than yours.",
+   "formula": "Tj = Tambient + P * RthJA"
+  },
+  {
+   "term": "EMC design",
+   "meaning": "Making a product that neither causes nor suffers interference.",
+   "words": [
+    "radiated emissions",
+    "conducted emissions",
+    "common-mode choke",
+    "shielding",
+    "ESD",
+    "pre-compliance"
+   ],
+   "prompt": "Review [a plastic-cased USB sensor with a buck converter and a 1 m cable] for EMC before layout is final. List likely emission sources by frequency, the filter and protection at every connector, the layout rules that matter most, and a pre-compliance test plan. Name the standards I should confirm for sale in [the EU and the US].",
+   "shortcut": "Filter and protect at the connector. Cables are the antennas, so stop noise before it reaches them.",
+   "studio": "Book a pre-compliance day on the first prototype, and leave empty places for filters you may need.",
+   "pitfall": "Leaving EMC until certification. A failure then means a new board and months of delay.",
+   "see": [
+    "Ground plane and return path"
+   ]
+  },
+  {
+   "term": "Creepage and clearance",
+   "meaning": "Safe distances between high and low voltage.",
+   "words": [
+    "creepage",
+    "clearance",
+    "reinforced insulation",
+    "pollution degree",
+    "isolation slot"
+   ],
+   "prompt": "List the creepage and clearance rules for [a 230 V mains power supply with a 5 V output a person can touch]. State the standard, insulation type, pollution degree and material group you assume, show where slots help, and write the rules for {B}. Mark every distance I must confirm in the standard, and what a qualified engineer must approve.",
+   "shortcut": "Draw a line between mains and low voltage first, and let only rated isolation parts cross it.",
+   "studio": "Agree the standard and insulation class with the test lab before layout, and keep the evidence in the safety file.",
+   "pitfall": "Relying on solder mask as insulation. Safety standards normally don't count it.",
+   "native": {
+    "ki": "custom rules with creepage and clearance limits",
+    "al": "the Creepage Distance rule and net class clearances",
+    "cd": "Constraint Manager spacing sets by net class",
+    "ez": "clearance rules by net class"
+   }
+  },
+  {
+   "term": "Design rule check",
+   "meaning": "An automatic test that the layout follows every rule you set.",
+   "words": [
+    "net class",
+    "annular ring",
+    "waiver",
+    "custom rule",
+    "solder mask sliver"
+   ],
+   "prompt": "Set up design rules in {B} for [a 4-layer board made at a standard-cost factory with 0.15 mm tracks]. Give limits for width, spacing, drill, annular ring, solder mask and copper to edge, net classes for power, USB and mains, and any custom rules. Explain which rules come from the factory and which from my circuit.",
+   "shortcut": "Enter the factory's limits before you route the first track. Fixing them later means routing twice.",
+   "studio": "Release only with zero errors, and give each waiver a name, a date and a reason.",
+   "pitfall": "Loosening a rule to clear an error. The factory will find it, or your customer will.",
+   "native": {
+    "ki": "Custom Rules, and kicad-cli pcb drc --exit-code-violations for automatic checks",
+    "al": "the PCB Rules and Constraints Editor with batch DRC",
+    "cd": "Constraint Manager with DesignTrue DFM",
+    "ez": "DRC against your own rules or a preset process"
+   },
+   "see": [
+    "Automated board release"
+   ]
+  }
+ ]
+}
