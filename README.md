@@ -39,4 +39,4 @@ Ads are left off pages with other companies' pictures, the demos, the prompt for
 
 The assistant needs a server, because its Kuro key must stay secret, so GitHub Pages can't run it. `npm run dev` includes it once `.env.local` holds `ASSISTANT_KURO_KEY`.
 
-To have it on the live site, run this same project on a server with `SITE_SERVER=1 npm run build` and `npm start`, set `ASSISTANT_KURO_KEY` and `ASSISTANT_SITE` there, then put that server's `/api/ask/` address in `site.json`. Limits per visitor and per day are counted in memory, so they start again when the server restarts.
+To have it on the live site, run this same project on a server with `npm run build` and `npm start`. Set `SITE_SERVER=1`, `ASSISTANT_KURO_KEY` and `ASSISTANT_SITE` there for both, then put that server's `/api/ask/` address in `site.json`. Limits per visitor and per day are counted in memory, so they start again when the server restarts.

@@ -68,7 +68,7 @@ export function Assistant({ open, onOpenChange, tab }: { open: boolean; onOpenCh
     if (!q || stop.current) return;
     const id = ++count.current;
     const control = (stop.current = new AbortController());
-    const history = said.filter((x) => x.a).slice(-4).map(({ q, a }) => ({ q, a }));
+    const history = said.filter((x) => x.a).slice(-4).map(({ q, a }) => ({ q, a: a!.slice(0, 1500) }));
     const finish = (change: Partial<Said>) => setSaid((l) => l.map((x) => (x.id === id ? { ...x, ...change } : x)));
     setSaid((l) => [...l, { id, q }]);
     setBusy(true);

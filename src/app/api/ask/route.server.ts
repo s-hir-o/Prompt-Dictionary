@@ -1,5 +1,5 @@
 import { blocked, compose, linksIn, readAsk } from "@/lib/assistant";
-import { makeGate } from "@/lib/limits";
+import { makeGate, visitorKey } from "@/lib/limits";
 
 const gate = makeGate(process.env);
 /* the live site, when it is hosted apart from this server: "https://name.github.io" */
@@ -10,13 +10,15 @@ const say = (status: number, error: string, retry?: number) =>
 /* the address the nearest trusted proxy saw; anything further left can be made up by the visitor */
 function visitorOf(request: Request) {
   const seen = (request.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  return seen.at(-Math.max(1, Number(process.env.TRUST_PROXY_HOPS) || 1)) ?? "unknown";
+  return visitorKey(seen.at(-Math.max(1, Number(process.env.TRUST_PROXY_HOPS) || 1)) ?? "unknown");
 }
 /* only this site's own pages may use the key, and the one site named in ASSISTANT_SITE */
 function sameSite(request: Request) {
   const origin = request.headers.get("origin");
   if (SITE && origin === SITE) return true;
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
+  /* a hostile page can point its own name at this computer, so in dev the name has to be localhost */
+  if (process.env.NODE_ENV === "development" && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)) return false;
   return Boolean(origin && URL.canParse(origin) && new URL(origin).host === host);
 }
 
@@ -34,10 +36,27 @@ const open = (request: Request, reply: Response) => {
 export const OPTIONS = async (request: Request) => open(request, new Response(null, { status: 204 }));
 export const POST = async (request: Request) => open(request, await answer(request));
 
+/* stops reading at the limit, so a huge upload never fills the memory */
+const MAX_BYTES = 64_000;
+async function readUpTo(request: Request, max: number) {
+  if (Number(request.headers.get("content-length")) > max) return null;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  for (let r = await reader?.read(); r && !r.done; r = await reader?.read()) {
+    if ((size += r.value.length) > max) {
+      reader?.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(r.value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 async function answer(request: Request) {
   if (!sameSite(request)) return say(403, "Ask from the Prompt dictionary site.");
-  const raw = await request.text();
-  if (raw.length > 24_000) return say(413, "That's too long. Try a shorter question.");
+  const raw = await readUpTo(request, MAX_BYTES).catch(() => "");
+  if (raw === null) return say(413, "That's too long. Try a shorter question.");
   let body: unknown;
   try {
     body = JSON.parse(raw);
@@ -48,13 +67,14 @@ async function answer(request: Request) {
   /* not KURO_API_KEY: the Kuro launcher saves that one in Windows, and it would win over .env.local */
   const key = process.env.ASSISTANT_KURO_KEY;
   if (!key) return say(503, "The assistant isn't set up yet.");
-  const content = compose(ask);
-  if (blocked(content)) return say(422, "Kuro's safety filter doesn't accept that wording. Try asking in another way.");
 
   const visitor = visitorOf(request);
   const full = gate.enter(visitor);
   if (full) return say(429, full.error, full.retry);
   try {
+    /* after the limits, because finding the right entries takes the server some work */
+    const content = compose(ask);
+    if (blocked(content)) return say(422, "Kuro's safety filter doesn't accept that wording. Try asking in another way.");
     const reply = await fetch(`${process.env.KURO_API_URL || "https://kuroai-ai.up.railway.app/v1"}/chat/completions`, {
       method: "POST",
       redirect: "error",
@@ -89,6 +109,6 @@ async function answer(request: Request) {
     console.warn(JSON.stringify({ event: "assistant_failed", reason: (e as Error).name }));
     return say(504, "The assistant took too long. Try again.");
   } finally {
-    gate.leave();
+    gate.leave(visitor);
   }
 }

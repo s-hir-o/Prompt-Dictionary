@@ -21,14 +21,17 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - id: pages
         uses: actions/configure-pages@v6
-      # npm on Windows can drop an optional entry from the lock file, and npm ci then refuses to run
-      - run: npm ci || npm install --no-audit --no-fund
+      # Only the exact packages in package-lock.json, and none of their install scripts.
+      # If this refuses to run, the lock file is out of step: run `npm install` and push package-lock.json.
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm test
       - run: npm run check
