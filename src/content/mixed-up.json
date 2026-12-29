@@ -78,5 +78,85 @@
  {
   "q": "Vertex shader or compute shader?",
   "a": "A vertex shader moves points while drawing. A compute shader runs on its own and can write any data for later use."
+ },
+ {
+  "q": "Overdraw or quad overdraw?",
+  "a": "Overdraw is shading the same pixel again for another layer. Quad overdraw is waste at triangle edges, even with one layer."
+ },
+ {
+  "q": "Early-Z or occlusion culling?",
+  "a": "Early-Z skips hidden pixels after an object is sent to the GPU. Occlusion culling skips the whole object, so it is never drawn."
+ },
+ {
+  "q": "False sharing or lock contention?",
+  "a": "False sharing slows threads that never needed the same data, only the same cache line. Lock contention is threads queuing for one lock."
+ },
+ {
+  "q": "Client-side prediction or lag compensation?",
+  "a": "Prediction moves your own character at once on your machine. Lag compensation rewinds others on the server to judge your shot fairly."
+ },
+ {
+  "q": "GPU decompression or texture compression?",
+  "a": "GPU decompression unpacks files as they load. Texture compression keeps textures small in graphics memory the whole time."
+ },
+ {
+  "q": "Creepage or clearance?",
+  "a": "Clearance is the shortest path through air. Creepage is the shortest path along a surface, so dirt and damp matter and it is often longer.",
+  "tab": "ee"
+ },
+ {
+  "q": "Ground or earth?",
+  "a": "Ground is the 0 V reference of a circuit. Earth is a real connection to the soil for safety. They are only the same where you join them.",
+  "tab": "ee"
+ },
+ {
+  "q": "Decoupling or bulk capacitor?",
+  "a": "A decoupling capacitor sits at a chip pin and handles fast demands. A bulk capacitor serves a whole area and handles slow ones.",
+  "tab": "ee"
+ },
+ {
+  "q": "Schematic or netlist?",
+  "a": "A schematic is the drawing people read. A netlist is the plain list of connections that the board tool reads.",
+  "tab": "ee"
+ },
+ {
+  "q": "Impedance or resistance?",
+  "a": "Resistance is the same at every frequency. Impedance also includes capacitors and inductors, so it changes with frequency.",
+  "tab": "ee"
+ },
+ {
+  "q": "ERC or DRC?",
+  "a": "ERC checks the schematic for wiring mistakes. DRC checks the board layout against spacing, width and drill rules.",
+  "tab": "ee"
+ },
+ {
+  "q": "Section or elevation?",
+  "a": "A section cuts through the building and shows what is inside. An elevation looks straight at a face without cutting it.",
+  "tab": "arch"
+ },
+ {
+  "q": "Level of detail or level of development?",
+  "a": "Detail is how much shape you can see. Development is how far you can rely on it. A detailed part can still be a guess.",
+  "tab": "arch"
+ },
+ {
+  "q": "CAD or BIM?",
+  "a": "CAD draws lines that people understand as a wall. BIM places a wall that knows its layers, height and fire rating.",
+  "tab": "arch"
+ },
+ {
+  "q": "Plan or reflected ceiling plan?",
+  "a": "A plan looks down at the floor. A reflected ceiling plan shows the ceiling as if mirrored in the floor, so both line up.",
+  "tab": "arch"
+ },
+ {
+  "q": "Scale or dimension?",
+  "a": "Scale is how much smaller the drawing is. A dimension is the real written size, and it wins if the two disagree.",
+  "tab": "arch"
+ },
+ {
+  "q": "Hard clash or soft clash?",
+  "a": "A hard clash is two parts in the same space. A soft clash is parts that fit but leave no room for access or insulation.",
+  "tab": "arch"
  }
 ]

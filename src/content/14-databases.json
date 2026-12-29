@@ -373,6 +373,113 @@
     "S": "index reorganise or rebuild, and statistics updates",
     "O": "compact, and check storage statistics"
    }
+  },
+  {
+   "term": "Deadlocks",
+   "meaning": "Two transactions each waiting for something the other one holds.",
+   "words": [
+    "lock order",
+    "retry",
+    "transaction",
+    "lock timeout",
+    "wait graph"
+   ],
+   "prompt": "My app on {D} fails with deadlocks when [two orders update the same products]. Explain what happens step by step, how to find the queries involved, and how to fix the order they work in. Add safe retries with a short random wait, and a test that causes the problem on purpose.",
+   "shortcut": "Always touch things in the same order, such as by ID. Most deadlocks are gone after that one change.",
+   "studio": "Log every deadlock with both queries, and set an alert when the number rises.",
+   "pitfall": "Retrying only the last step repeats half the work. Run the whole transaction again.",
+   "native": {
+    "P": "log_lock_waits, and the pg_locks view",
+    "M": "SHOW ENGINE INNODB STATUS",
+    "L": "one writer at a time, so you get busy errors instead",
+    "S": "deadlock graphs in the system_health session",
+    "O": "write conflicts are reported, and the driver's transaction helper tries again"
+   },
+   "see": [
+    "Transactions and isolation",
+    "Retry and circuit breaker"
+   ]
+  },
+  {
+   "term": "Write-ahead log",
+   "meaning": "Writing down a change before making it, so a crash loses nothing.",
+   "words": [
+    "WAL",
+    "checkpoint",
+    "crash recovery",
+    "fsync",
+    "replication"
+   ],
+   "prompt": "Explain how {D} uses its log to survive a crash, using [a payment that is saved as the power fails]. Then review my settings: [paste settings]. Cover what is safe to relax and what I'd lose, how the log feeds replicas and backups, and how to stop it from filling the disk.",
+   "shortcut": "If you must trade safety for speed, do it for one unimportant job, never for the whole server.",
+   "studio": "Put an alert on log size and on replicas that fall behind. Those two cause most full disks.",
+   "pitfall": "A replica that is gone but still registered can keep the log growing until the disk is full.",
+   "native": {
+    "P": "the WAL. Watch replication slots",
+    "M": "the InnoDB redo log, plus the binary log for replicas",
+    "L": "PRAGMA journal_mode=WAL, so readers don't block the writer",
+    "S": "the transaction log. Back it up often, or it keeps growing",
+    "O": "the journal, plus the oplog for replicas"
+   },
+   "see": [
+    "Backup and recovery",
+    "Replication",
+    "Change data capture"
+   ]
+  },
+  {
+   "term": "Change data capture",
+   "meaning": "Turning every change in a database into a feed other systems can follow.",
+   "words": [
+    "CDC",
+    "change event",
+    "log reader",
+    "snapshot",
+    "ordering"
+   ],
+   "prompt": "Set up change data capture from {D} to keep [a search index and a reporting store] up to date. Cover the first full copy, reading changes after it, order, repeated events, schema changes, and starting again after a failure. Compare it with an outbox, and say how to check that both sides still match.",
+   "shortcut": "Make the receiving side safe to run twice. Every other problem then gets smaller.",
+   "studio": "Watch the delay between a change and its arrival, and compare counts on both sides each day.",
+   "pitfall": "Raw change feeds show your private table design to other teams. Send a cleaned-up version.",
+   "native": {
+    "P": "logical replication, often read with Debezium",
+    "M": "the binary log in row format",
+    "L": "no built-in feed. Use triggers or the session extension",
+    "S": "built-in change data capture and change tracking",
+    "O": "change streams"
+   },
+   "see": [
+    "Event-driven and outbox",
+    "Replication",
+    "Write-ahead log"
+   ]
+  },
+  {
+   "term": "Time-series data",
+   "meaning": "Storing readings that arrive nonstop and are mostly read by time.",
+   "words": [
+    "retention",
+    "rollup",
+    "time bucket",
+    "partition",
+    "late data"
+   ],
+   "prompt": "Design storage in {D} for [10,000 sensors that report every 10 seconds]. Work out daily volume, how to split data by time, what to index, how to make hourly and daily summaries, when to delete raw readings, and how to handle ones that arrive late. Give the queries for a dashboard of the last day and the last year.",
+   "shortcut": "Delete old data by dropping a whole time period. It's instant, and leaves nothing to clean up.",
+   "studio": "Decide how long each level of detail is kept before launch, and write it down with the reason.",
+   "pitfall": "Drawing a year of raw readings for a chart 800 pixels wide does a huge amount of wasted work.",
+   "formula": "10,000 sensors * 8,640 readings a day = 86.4 million rows a day",
+   "native": {
+    "P": "partitions by date with BRIN indexes, or the TimescaleDB extension",
+    "M": "range partitions by date",
+    "L": "summary tables, and a separate file for each period",
+    "S": "partitions with a columnstore index",
+    "O": "time series collections"
+   },
+   "see": [
+    "Partitioning and sharding",
+    "Materialised view"
+   ]
   }
  ]
 }

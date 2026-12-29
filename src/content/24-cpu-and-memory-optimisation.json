@@ -1,0 +1,824 @@
+{
+ "name": "CPU and memory optimisation",
+ "color": "#ffc48a",
+ "note": "Faster game code: how data is laid out, how threads share work, and how to prove what is slow.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Critical path of the frame",
+   "meaning": "The longest chain of work that must finish before the frame can.",
+   "words": [
+    "dependency",
+    "wait",
+    "worker thread",
+    "timeline",
+    "Amdahl's law"
+   ],
+   "prompt": "Here is a timeline of one frame from {E} on {P}: [paste capture or list of tasks with times]. Find the critical path, show which tasks sit on it, and rank the changes that would shorten it. Tell me which slow tasks don't matter because other work hides them.",
+   "shortcut": "Follow the timeline back from the end of the frame. At each wait, jump to whatever it was waiting for.",
+   "studio": "Report the length of the critical path for every build, not only the total work on all cores.",
+   "pitfall": "Making a task twice as fast changes nothing if it runs beside something longer.",
+   "formula": "best speed-up = 1 / ((1 - p) + p / cores)\n80% parallel on 8 cores = 3.3 times faster, never 8",
+   "native": {
+    "U": "the timing view in Unreal Insights, with task dependencies shown",
+    "Y": "the Timeline view of the Profiler, with Show Flow Events",
+    "C": "Tracy, or Superluminal with thread wake-ups"
+   },
+   "see": [
+    "Performance profiling",
+    "Multithreading and jobs"
+   ]
+  },
+  {
+   "term": "Frame pipelining",
+   "meaning": "Working on several frames at once so each processor stays busy.",
+   "words": [
+    "game thread",
+    "render thread",
+    "frames in flight",
+    "latency",
+    "double buffering"
+   ],
+   "prompt": "Explain how a frame moves through game logic, render submission and the GPU in {E}, and what overlapping them does to frame rate and input delay at {F}. Then review my setup: [describe threads and queued frames]. Say how many frames should be in flight on {P} and how to hand data over safely.",
+   "shortcut": "Copy what the renderer needs at one point in the frame, then never touch it again. Most thread bugs go away.",
+   "studio": "Draw the overlap for your worst level, and choose the number of queued frames on purpose.",
+   "pitfall": "Each extra queued frame smooths the frame rate and adds a full frame of delay to every button press.",
+   "formula": "one after another:  time = game + render + GPU\noverlapped:         time = the longest of the three",
+   "native": {
+    "U": "game, render and RHI threads run one behind the other",
+    "Y": "graphics jobs, and QualitySettings.maxQueuedFrames",
+    "G": "the separate rendering thread setting under Rendering, Driver",
+    "C": "one set of command and upload buffers for each frame in flight"
+   },
+   "see": [
+    "Input latency",
+    "Frame budget"
+   ]
+  },
+  {
+   "term": "Sampling and instrumented profilers",
+   "meaning": "Two ways to find slow code: peek often, or time every marked part.",
+   "words": [
+    "sampling profiler",
+    "instrumentation",
+    "call stack",
+    "flame graph",
+    "overhead"
+   ],
+   "prompt": "Teach me when to use a sampling profiler and when to use markers for [a game that hitches every ten seconds] in {E}. Give the exact steps for each on {P}, how to read a flame graph, how much each one slows the game, and how to combine them to find one slow function.",
+   "shortcut": "Sample first to find the neighbourhood. Then add markers to see it in every frame.",
+   "studio": "Leave a small set of markers in every build, including the one testers play.",
+   "pitfall": "Markers around tiny functions measure mostly themselves. Mark work that takes at least a few microseconds.",
+   "native": {
+    "U": "Unreal Insights for markers, with a platform sampler beside it",
+    "Y": "ProfilerMarker in code. Deep Profile slows everything, so use it briefly",
+    "G": "the built-in profiler for scripts, and a native sampler for the engine",
+    "T": "the browser's Performance panel, and performance.mark",
+    "C": "Tracy, Superluminal, VTune or perf"
+   },
+   "see": [
+    "Performance profiling",
+    "Critical path of the frame"
+   ]
+  },
+  {
+   "term": "Hardware counters",
+   "meaning": "Numbers the processor keeps about cache misses, wrong guesses and idle slots.",
+   "words": [
+    "cache miss",
+    "branch miss",
+    "instructions per cycle",
+    "stall",
+    "top-down analysis"
+   ],
+   "prompt": "This loop in {G} takes [4 ms] and I don't know why: [paste code]. Tell me which hardware counters to record on {P}, how to read instructions per cycle, cache misses and branch misses together, and what each pattern means. Then suggest the most likely fix and the counter that would prove it.",
+   "shortcut": "Look at instructions per cycle first. Well under 1 usually means the code is waiting for memory.",
+   "studio": "Save counters with each benchmark run. They change less between runs than time does.",
+   "pitfall": "A high miss rate in code that hardly runs is not worth fixing. Always start from time.",
+   "native": {
+    "U": "PMU counters in Unreal Insights on some platforms, or the platform's own tool",
+    "Y": "the platform's own tool on a release-like build",
+    "C": "VTune, AMD uProf, perf or Apple Instruments"
+   },
+   "see": [
+    "Data-oriented design",
+    "Branch misprediction"
+   ]
+  },
+  {
+   "term": "Micro-benchmark traps",
+   "meaning": "Why a tiny speed test often lies about the real game.",
+   "words": [
+    "warm cache",
+    "dead code",
+    "noise",
+    "median",
+    "realistic data"
+   ],
+   "prompt": "Review this micro-benchmark in {G}: [paste benchmark]. Point out anything the compiler could remove, where warm caches or tidy data flatter it, and how much noise to expect on {P}. Rewrite it with realistic sizes and shuffled data, and add a test inside the real frame to confirm the result.",
+   "shortcut": "Run both versions in turn, over and over, and compare medians. Heat and background tasks then hit both.",
+   "studio": "Accept a change only when the benchmark and a full capture agree.",
+   "pitfall": "Test data that is sorted and fits in cache makes almost any code look fast.",
+   "native": {
+    "Y": "the Performance Testing package",
+    "C": "Google Benchmark or nanobench, with the clock speed fixed"
+   },
+   "see": [
+    "Performance regression testing",
+    "Hardware counters"
+   ]
+  },
+  {
+   "term": "Branch misprediction",
+   "meaning": "Time lost when the processor guesses an if statement wrong.",
+   "words": [
+    "branch predictor",
+    "sorted data",
+    "branchless",
+    "pipeline",
+    "lookup table"
+   ],
+   "prompt": "Find the branches in this hot loop in {G} that are hard to predict: [paste loop]. Explain which are fine as they are, then show versions that sort the data, split it into separate lists, or use arithmetic in place of the if. Say how to measure misses on {P} before and after.",
+   "shortcut": "Split mixed lists by type before the loop. The if disappears, and the code gets simpler too.",
+   "studio": "Fix the data before the code. Lists grouped by state beat clever tricks and stay readable.",
+   "pitfall": "Removing a branch the processor already guesses well makes the code slower and harder to read.",
+   "formula": "one wrong guess = about 15 to 20 cycles\n10,000 wrong guesses at 4 GHz = about 0.05 ms",
+   "see": [
+    "Data-oriented design",
+    "Hardware counters"
+   ]
+  },
+  {
+   "term": "Virtual calls in hot loops",
+   "meaning": "The hidden price of asking every object what type it is.",
+   "words": [
+    "vtable",
+    "inlining",
+    "type sorting",
+    "batch update",
+    "cache miss"
+   ],
+   "prompt": "I update [5,000 enemies of 12 types] through virtual functions in {G}. Explain what each call costs beyond the jump itself, then restructure it so each type is stored together and updated in one batch. Keep it easy to add a new type, and show the before and after timing on {P}.",
+   "shortcut": "Make one call for a whole array instead of one call for each object.",
+   "studio": "Keep virtual calls at the edges, where they run tens of times a frame, not tens of thousands.",
+   "pitfall": "The call itself is cheap. Losing inlining and jumping around memory are what hurt.",
+   "native": {
+    "U": "a manager that ticks lists, or Mass for large crowds",
+    "Y": "one manager loop in place of thousands of Update calls",
+    "G": "heavy loops in GDExtension or C#, and signals for rare events",
+    "C": "arrays for each type, or std::variant when types are few"
+   },
+   "see": [
+    "Data-oriented design",
+    "Events instead of polling"
+   ]
+  },
+  {
+   "term": "Struct padding",
+   "meaning": "Wasted bytes the compiler adds between fields of different sizes.",
+   "words": [
+    "alignment",
+    "field order",
+    "cache line",
+    "sizeof",
+    "bit field"
+   ],
+   "prompt": "Check these structs in {G} for wasted space: [paste structs]. Show the layout with padding, reorder the fields to shrink them, say what could be stored in fewer bits, and work out the memory saved for [100,000 items]. Warn me where a smaller layout would be slower or break saved files.",
+   "shortcut": "Order fields from largest to smallest. It takes a minute and often saves a quarter of the memory.",
+   "studio": "Add a compile-time check on the size of any struct you store by the thousand.",
+   "pitfall": "Reordering fields breaks save files and network messages that copy the struct byte for byte.",
+   "formula": "bool, double, bool, int    = 24 bytes\ndouble, int, bool, bool    = 16 bytes",
+   "native": {
+    "U": "uint8 bit flags for booleans, and static_assert on size",
+    "Y": "StructLayout, and UnsafeUtility.SizeOf to check",
+    "C": "static_assert(sizeof(T) == n), and the struct layout view in your editor"
+   },
+   "see": [
+    "Data-oriented design",
+    "Memory budget"
+   ]
+  },
+  {
+   "term": "Blocked arrays (AoSoA)",
+   "meaning": "Storing objects in small groups that match the width of SIMD.",
+   "words": [
+    "AoSoA",
+    "vector width",
+    "cache line",
+    "struct of arrays",
+    "tail"
+   ],
+   "prompt": "Convert [a particle update] in {G} from an array of structs to blocks of 8. Show the block layout, the SIMD loop, how to handle the last part-filled block, and how to add and remove items. Compare it with plain struct of arrays for {P}, and say which one I should really use.",
+   "shortcut": "Try plain struct of arrays first. Move to blocks only when one loop needs many fields together.",
+   "studio": "Hide the layout behind a small iterator, so you can change the block size for each platform.",
+   "pitfall": "Picking single items out of blocks is slow and awkward. It suits whole-list loops only.",
+   "formula": "array of structs:   xyz xyz xyz xyz\nstruct of arrays:   xxxx yyyy zzzz\nblocks of 2:        xx yy zz  xx yy zz",
+   "see": [
+    "SIMD",
+    "Data-oriented design",
+    "Archetype storage"
+   ]
+  },
+  {
+   "term": "Morton order",
+   "meaning": "Numbering grid cells in a zigzag so neighbours stay close in memory.",
+   "words": [
+    "Z-order curve",
+    "bit interleaving",
+    "locality",
+    "cache line",
+    "spatial sort"
+   ],
+   "prompt": "Use Morton order for [a 1024 x 1024 terrain grid and its objects] in {G}. Explain the pattern, give fast encode and decode functions, show how to sort objects by their code, and compare it with plain rows for the reads my game does: [describe access]. Include when it isn't worth it.",
+   "shortcut": "Sort your objects by Morton code once in a while. Near things end up side by side, and most loops speed up.",
+   "studio": "Use it for the order of blocks, and plain rows inside each block. You keep most of the gain and simple loops.",
+   "pitfall": "For code that walks along whole rows, normal order is faster.",
+   "formula": "x = 5 (101), y = 3 (011)\ntake bits in turn, y first: 01 10 11 = 27",
+   "see": [
+    "Spatial partitioning",
+    "Radix sort"
+   ]
+  },
+  {
+   "term": "False sharing",
+   "meaning": "Threads slowing each other down because their data sits on one cache line.",
+   "words": [
+    "cache line",
+    "padding",
+    "per-thread data",
+    "atomic",
+    "scaling"
+   ],
+   "prompt": "My job system in {G} gets slower with more than [4 threads]. Explain false sharing, show how to spot it in this code: [paste code], and fix it with separate storage for each thread and proper alignment. Tell me how to confirm on {P} that sharing was the cause and not a lock.",
+   "shortcut": "Let each thread add up in a local variable, and write the result once at the end.",
+   "studio": "Align anything written by one thread and read by others to its own cache line.",
+   "pitfall": "Arrays with one counter for each thread look safe, yet sit side by side on the same line.",
+   "formula": "common cache line = 64 bytes (128 on Apple silicon)",
+   "native": {
+    "U": "PLATFORM_CACHE_LINE_SIZE for alignment",
+    "Y": "the NativeSetThreadIndex attribute, or thread-local containers in jobs",
+    "C": "alignas(std::hardware_destructive_interference_size)"
+   },
+   "see": [
+    "Multithreading and jobs",
+    "Lock contention"
+   ]
+  },
+  {
+   "term": "Lock contention",
+   "meaning": "Threads queuing for the same lock instead of working.",
+   "words": [
+    "mutex",
+    "critical section",
+    "spin lock",
+    "read-write lock",
+    "wait time"
+   ],
+   "prompt": "Workers in {E} spend [30% of the frame] waiting for locks. Tell me how to find which lock it is on {P}, how to shorten the time it is held, when to split it into several, and when to remove it with per-thread lists merged later. Show the change on this code: [paste code].",
+   "shortcut": "Move slow work out from under the lock. Prepare first, lock, swap, unlock.",
+   "studio": "Name your locks, record wait times in captures, and ban file access while holding one.",
+   "pitfall": "The memory allocator has locks as well. Many small allocations on many threads queue up there.",
+   "native": {
+    "U": "lock and wait events in Unreal Insights",
+    "Y": "look for wait markers on worker threads in the Timeline",
+    "C": "lock tracking in Tracy or VTune"
+   },
+   "see": [
+    "Critical path of the frame",
+    "Lock-free queue",
+    "False sharing"
+   ]
+  },
+  {
+   "term": "Lock-free queue",
+   "meaning": "Passing work between threads with atomics instead of locks.",
+   "words": [
+    "single producer",
+    "atomic",
+    "ring buffer",
+    "memory ordering",
+    "back pressure"
+   ],
+   "prompt": "Write a single-producer, single-consumer ring queue in {G} to send [sound events] from the game thread to the audio thread. Explain each atomic and its memory ordering, what happens when the queue is full, and how to test it properly. Say when to use a tested library instead.",
+   "shortcut": "If one thread writes and one reads, the simple version is short and safe. Most games need no more.",
+   "studio": "For many writers, use a proven library, and run a race checker in your automated tests.",
+   "pitfall": "Code that works on a PC can fail on a phone, because ARM chips reorder memory more freely.",
+   "native": {
+    "U": "TSpscQueue and TMpscQueue",
+    "Y": "NativeQueue, with its parallel writer in jobs",
+    "T": "Atomics on a SharedArrayBuffer",
+    "C": "std::atomic with acquire and release, or a proven open-source queue"
+   },
+   "see": [
+    "Lock contention",
+    "Multithreading and jobs"
+   ]
+  },
+  {
+   "term": "Work stealing",
+   "meaning": "Idle threads taking jobs from the queues of busy ones.",
+   "words": [
+    "deque",
+    "worker thread",
+    "grain size",
+    "load balance",
+    "locality"
+   ],
+   "prompt": "Explain a work-stealing job scheduler and sketch one in {G} for {P}. Cover one queue for each worker, taking from your own end and stealing from the other, sleeping when there is nothing to do, and how small a job may be. Show how it handles [one huge job among hundreds of tiny ones].",
+   "shortcut": "Split big loops in half again and again, and let idle workers take the halves. It balances by itself.",
+   "studio": "Aim for jobs of roughly 50 to 500 microseconds, and show the gaps between them in the profiler.",
+   "pitfall": "Tiny jobs cost more to steal than to run. Group them before you schedule them.",
+   "native": {
+    "U": "the Tasks System already does this",
+    "Y": "the C# Job System already does this. Tune the batch size",
+    "G": "WorkerThreadPool shares work between threads for you",
+    "C": "enkiTS, oneTBB, or a Chase-Lev queue"
+   },
+   "see": [
+    "Multithreading and jobs",
+    "Critical path of the frame"
+   ]
+  },
+  {
+   "term": "Fibre-based jobs",
+   "meaning": "Jobs that can pause halfway and free their thread for other work.",
+   "words": [
+    "fibre",
+    "context switch",
+    "counter",
+    "wait",
+    "stack size"
+   ],
+   "prompt": "Explain a fibre-based job system like the ones used in some big console engines, and decide if [my engine] should have one. Cover switching between fibres, waiting on a counter without blocking a thread, stack sizes, debugging, and what breaks with thread-local data. Compare it with a plain task graph in {G}.",
+   "shortcut": "Try splitting a job at its wait into two jobs first. You often get the same result with no fibres.",
+   "studio": "Allocate a fixed set of fibres at start-up, name them for the profiler, and guard each stack against overflow.",
+   "pitfall": "Holding a lock while a fibre is paused can freeze the whole game.",
+   "see": [
+    "Multithreading and jobs",
+    "Work stealing"
+   ]
+  },
+  {
+   "term": "Thread priority and hybrid cores",
+   "meaning": "Getting the important threads onto the fast cores.",
+   "words": [
+    "performance core",
+    "efficiency core",
+    "priority",
+    "affinity",
+    "performance hint"
+   ],
+   "prompt": "My game runs well on desktop but stutters on [laptops and phones with fast and slow cores]. Explain how the system places threads, which of my threads need high priority, why fixing threads to cores usually backfires, and which hint to give on {P}. Include a test that shows where each thread really ran.",
+   "shortcut": "Count fast cores, not all cores, when you decide how many workers to start.",
+   "studio": "Give the game, render and audio threads clear priorities, and tell the system your target frame time.",
+   "pitfall": "Pinning threads to cores helps on one machine and hurts on the next one you didn't test.",
+   "native": {
+    "U": "thread priorities in the platform settings, and the Android performance plugin",
+    "Y": "Adaptive Performance on Android",
+    "G": "thread priority on Thread.start",
+    "C": "the Performance Hint API on Android, quality-of-service classes on Apple, and CPU Sets on Windows"
+   },
+   "see": [
+    "Multithreading and jobs",
+    "Heat and battery"
+   ]
+  },
+  {
+   "term": "Archetype storage",
+   "meaning": "Keeping objects with the same set of components packed together.",
+   "words": [
+    "archetype",
+    "chunk",
+    "structural change",
+    "query",
+    "fragmentation"
+   ],
+   "prompt": "Explain archetype storage using [bullets, enemies and pickups] in {G}. Show how entities sit in chunks, why reading them is fast, what adding or removing a component really does, and how too many combinations hurt. Then review my component list for problems: [paste list]. Compare it with sparse sets.",
+   "shortcut": "Switch a component off instead of removing it. Nothing has to move in memory.",
+   "studio": "Batch adds and removes at one point in the frame, and watch how full your chunks are.",
+   "pitfall": "A tag that comes and goes every second copies the whole entity each time.",
+   "formula": "Unity Entities: 16 KB chunks, at most 128 entities in each",
+   "native": {
+    "U": "Mass stores entities this way",
+    "Y": "Entities. Enableable components avoid moving data",
+    "C": "flecs, or your own chunk allocator"
+   },
+   "see": [
+    "Entity component system (ECS)",
+    "Sparse set",
+    "Data-oriented design"
+   ]
+  },
+  {
+   "term": "Sparse set",
+   "meaning": "A list with instant add, remove and lookup that stays tightly packed.",
+   "words": [
+    "dense array",
+    "sparse array",
+    "swap and pop",
+    "entity ID",
+    "iteration"
+   ],
+   "prompt": "Write a sparse set in {G} that maps entity numbers to [health components]. Include add, remove, lookup and looping, explain each step with a small drawing in text, and say how to keep the lookup array small with pages. Compare it with a hash map and archetype storage for [10,000 entities].",
+   "shortcut": "Loop over the smallest set first, and check the others. That is most of the trick to fast queries.",
+   "studio": "Keep sets you loop over together in the same order, so the lookups between them disappear.",
+   "pitfall": "Removing an item changes the order of the list. Don't rely on order, and don't keep positions.",
+   "native": {
+    "C": "EnTT is built on sparse sets"
+   },
+   "see": [
+    "Archetype storage",
+    "Swap and pop removal"
+   ]
+  },
+  {
+   "term": "Generational handles",
+   "meaning": "Safe references that know when their object has been replaced.",
+   "words": [
+    "index",
+    "generation",
+    "stale handle",
+    "slot",
+    "handle pool"
+   ],
+   "prompt": "Replace raw pointers to [projectiles and targets] with generational handles in {G}. Write the pool with create, destroy, get and a validity check, choose how many bits go to the slot and the generation, and explain what happens when the generation runs out. Show how game code should use it.",
+   "shortcut": "Pack slot and generation into one 32-bit number. It copies, saves and networks like any integer.",
+   "studio": "Use a different handle type for each kind of object, so the compiler catches mix-ups.",
+   "pitfall": "Keeping the pointer you got from a handle until next frame brings the old bug straight back.",
+   "formula": "32 bits = 20 for the slot + 12 for the generation\n1,048,576 slots, and 4096 reuses before a repeat",
+   "native": {
+    "U": "weak object pointers work like this",
+    "Y": "Entity is an index and a version",
+    "G": "RID and instance IDs, checked with is_instance_valid",
+    "C": "a slot map"
+   },
+   "see": [
+    "Object pooling",
+    "Sparse set"
+   ]
+  },
+  {
+   "term": "Swap and pop removal",
+   "meaning": "Deleting from a list instantly by moving the last item into the gap.",
+   "words": [
+    "unordered list",
+    "index",
+    "iteration",
+    "constant time",
+    "dense array"
+   ],
+   "prompt": "Show me how to remove [dead enemies] from a list in {G} without shifting everything after them. Give the swap-and-pop code, the right way to do it while looping, how to fix up anything that stored a position, and when order matters enough to do something else.",
+   "shortcut": "Loop backwards when you remove during a loop. No item gets skipped.",
+   "studio": "Mark items as dead during the frame, then remove them all in one tidy pass at the end.",
+   "pitfall": "Anything that remembered an item's position now points at a different item.",
+   "formula": "list[i] = list[last]\nremove the last item",
+   "native": {
+    "U": "TArray::RemoveAtSwap",
+    "Y": "NativeList.RemoveAtSwapBack",
+    "G": "copy the last item over, then call pop_back",
+    "T": "copy the last item over, then call pop()",
+    "C": "std::swap, then pop_back"
+   },
+   "see": [
+    "Sparse set",
+    "Data-oriented design"
+   ]
+  },
+  {
+   "term": "Flat hash map",
+   "meaning": "A lookup table kept in one block of memory instead of many small pieces.",
+   "words": [
+    "open addressing",
+    "probing",
+    "load factor",
+    "tombstone",
+    "reserve"
+   ],
+   "prompt": "My game looks up [items by ID] about [50,000 times] a frame in {G}. Explain why a node-based hash map is slow, choose a flat one, and set its size and hash function. Show how to avoid growing it during play, and when a sorted array or a plain array by ID beats it.",
+   "shortcut": "If your IDs are small whole numbers, use a plain array. No hash map is faster than that.",
+   "studio": "Reserve the final size at load, and count the longest search in test builds.",
+   "pitfall": "Pointers into a flat map break when it grows. Store keys or positions instead.",
+   "native": {
+    "U": "TMap is already compact. Call Reserve first",
+    "Y": "NativeHashMap in jobs, Dictionary with a set capacity elsewhere",
+    "G": "Dictionary, or packed arrays indexed by ID",
+    "T": "Map for changing keys, typed arrays for dense IDs",
+    "C": "ankerl::unordered_dense, absl::flat_hash_map or boost::unordered_flat_map"
+   },
+   "see": [
+    "String hashing",
+    "Data-oriented design"
+   ]
+  },
+  {
+   "term": "Bitsets and masks",
+   "meaning": "Storing many yes or no answers in one number and testing them together.",
+   "words": [
+    "bit mask",
+    "64-bit word",
+    "popcount",
+    "trailing zeros",
+    "flag"
+   ],
+   "prompt": "Track [which of 4,096 objects are visible, active and burning] with bitsets in {G}. Show how to set, clear and combine them, how to loop over only the set bits quickly, and how to use a mask to match objects by features. Compare speed and memory with arrays of booleans.",
+   "shortcut": "To visit only the set bits, find the lowest one, use it, clear it, and repeat until the word is zero.",
+   "studio": "Give flags names in one place, and print them as words in debug views.",
+   "pitfall": "Two threads setting different bits in the same word will lose changes without atomics.",
+   "formula": "4096 yes or no values = 512 bytes\nclear lowest set bit: x = x & (x - 1)",
+   "native": {
+    "U": "TBitArray and TConstSetBitIterator",
+    "Y": "BitField64 and NativeBitArray",
+    "G": "integers with & and |, and layers and masks in physics",
+    "T": "Uint32Array and Math.clz32",
+    "C": "std::countr_zero and std::popcount"
+   },
+   "see": [
+    "SIMD",
+    "Branch misprediction"
+   ]
+  },
+  {
+   "term": "Radix sort",
+   "meaning": "Sorting whole numbers by their digits, with no comparisons at all.",
+   "words": [
+    "counting sort",
+    "histogram",
+    "digit",
+    "stable sort",
+    "sort key"
+   ],
+   "prompt": "Write a radix sort in {G} for [100,000 draw keys of 64 bits]. Explain the counting step, why the order must be stable, how to skip bytes that are all the same, and how to sort decimal numbers and negative ones. Compare it with the standard sort at 100, 10,000 and 1,000,000 items on {P}.",
+   "shortcut": "Skip any byte that is the same in every key. Real keys often have several.",
+   "studio": "Sort small pairs of key and position, then move the big data once at the end.",
+   "pitfall": "Below a few hundred items the standard sort is just as fast and far simpler.",
+   "formula": "64-bit keys, 8 bits at a time = 8 passes\n32-bit keys, 11 bits at a time = 3 passes",
+   "native": {
+    "U": "RadixSort32 in Core",
+    "Y": "NativeArray sort jobs, or your own Burst job",
+    "C": "your own in about 40 lines, or a parallel version in compute"
+   },
+   "see": [
+    "Draw sorting and sort keys",
+    "Morton order"
+   ]
+  },
+  {
+   "term": "String hashing",
+   "meaning": "Turning names into numbers once, so comparing them is instant.",
+   "words": [
+    "FNV-1a",
+    "interning",
+    "collision",
+    "compile-time hash",
+    "debug name"
+   ],
+   "prompt": "Replace string comparisons for [events, tags and animation names] in {G} with hashed names. Give a hash that runs at compile time, a debug table that turns numbers back into text, a check for clashes at build time, and a list of places in {E} where strings usually sneak into the frame.",
+   "shortcut": "Search for text being built or compared inside update functions. There's nearly always some.",
+   "studio": "Create every name once at load, and fail the build if two names share a number.",
+   "pitfall": "Hash values from the standard library can differ between platforms and builds. Don't save them to disk.",
+   "formula": "FNV-1a, 32-bit, start at 2166136261:\nhash = (hash XOR byte) * 16777619",
+   "native": {
+    "U": "FName",
+    "Y": "Animator.StringToHash and Shader.PropertyToID, stored once",
+    "G": "StringName, written as &\"name\"",
+    "T": "numeric constants or Symbols",
+    "C": "a constexpr hash"
+   },
+   "see": [
+    "Flat hash map",
+    "Events instead of polling"
+   ]
+  },
+  {
+   "term": "TLSF allocator",
+   "meaning": "A general memory allocator that always takes about the same short time.",
+   "words": [
+    "free list",
+    "fragmentation",
+    "constant time",
+    "block",
+    "memory pool"
+   ],
+   "prompt": "Decide whether [my game in a custom engine] needs its own general allocator in {G}. Compare the system one, a modern drop-in such as mimalloc, and TLSF on speed, worst case, fragmentation and many threads. Show how to split memory between frame, level, pool and general use on {P}.",
+   "shortcut": "Swap in a modern allocator and measure. It's a few lines, and allocation-heavy code often speeds up.",
+   "studio": "Give each system its own heap with a limit, so one leak can't take down the rest.",
+   "pitfall": "A faster allocator hides the real problem if the code allocates thousands of times a frame.",
+   "native": {
+    "U": "choose with -mimalloc or -binnedmalloc3 where supported, and use Unreal Insights memory traces",
+    "Y": "allocator settings in Project Settings, and Allocator.Temp or TempJob in jobs",
+    "C": "TLSF for fixed pools, mimalloc or rpmalloc for general use"
+   },
+   "see": [
+    "Frame allocator",
+    "Memory budget"
+   ]
+  },
+  {
+   "term": "Profile-guided optimisation",
+   "meaning": "Letting the compiler learn from a real play session.",
+   "words": [
+    "PGO",
+    "training run",
+    "link-time optimisation",
+    "hot path",
+    "code layout"
+   ],
+   "prompt": "Set up profile-guided optimisation for [a CPU-limited game] in {G} on {P}. Give the steps to build, play a training session, and rebuild. Say what the session should include, how often to refresh it, how to combine it with link-time optimisation, and how to prove the gain.",
+   "shortcut": "Record your automated benchmark run as the training session. It's repeatable and already covers the heavy scenes.",
+   "studio": "Refresh the profile every week or two on a build machine, and always ship the same build you tested.",
+   "pitfall": "Training on the menu teaches the compiler to make the menu fast.",
+   "native": {
+    "U": "-PGOProfile and -PGOOptimize build options on supported platforms",
+    "Y": "compiler options for IL2CPP builds",
+    "C": "-fprofile-generate and -fprofile-use, or /GENPROFILE and /USEPROFILE in Visual Studio"
+   },
+   "see": [
+    "Ahead-of-time compilation",
+    "Performance regression testing"
+   ]
+  },
+  {
+   "term": "Ahead-of-time compilation",
+   "meaning": "Turning scripts into fast machine code before the game ships.",
+   "words": [
+    "Burst",
+    "IL2CPP",
+    "native code",
+    "script overhead",
+    "vectorise"
+   ],
+   "prompt": "Find the scripts in [my game] in {E} that should move to compiled code. Rank them by time per frame, choose the best route for each, show one converted example in {G}, and explain what the compiler needs from me to use SIMD. Cover build times and debugging.",
+   "shortcut": "Move the inner loop, not the whole system. A small compiled function called once with an array is enough.",
+   "studio": "Keep rules in script where designers can change them, and put loops over thousands of items in native code.",
+   "pitfall": "Calling across the border thousands of times a frame can cost more than you save.",
+   "native": {
+    "U": "C++ for loops, Blueprint for wiring them together",
+    "Y": "Burst for jobs, and IL2CPP for builds",
+    "G": "C# or GDExtension for heavy loops, and typed GDScript everywhere",
+    "T": "WebAssembly for heavy maths, with data kept in one buffer",
+    "C": "native already. Look at build flags"
+   },
+   "see": [
+    "SIMD",
+    "Virtual calls in hot loops"
+   ]
+  },
+  {
+   "term": "Squared distance checks",
+   "meaning": "Comparing distances without the square root, and other cheap maths.",
+   "words": [
+    "square root",
+    "dot product",
+    "early out",
+    "reciprocal",
+    "approximation"
+   ],
+   "prompt": "Review the maths in this hot loop in {G}: [paste code]. Replace square roots, divisions and trigonometry where a comparison or dot product gives the same answer, put the cheapest test first, and tell me which changes really matter on {P} and which the compiler already makes.",
+   "shortcut": "To ask if something is in front of you, check the sign of a dot product. No angle needed.",
+   "studio": "Order tests by cost: box first, then squared distance, then a ray. Most items fail the first one.",
+   "pitfall": "Forgetting to square the radius as well is the classic bug here.",
+   "formula": "in range:  dot(d, d) < r * r\nin view:   dot(forward, toTarget) > cos(half angle) * length(toTarget)",
+   "native": {
+    "U": "FVector::DistSquared",
+    "Y": "sqrMagnitude, or math.distancesq",
+    "G": "distance_squared_to",
+    "T": "distanceToSquared",
+    "C": "dot(d, d)"
+   },
+   "see": [
+    "Dot and cross product",
+    "Spatial partitioning"
+   ]
+  },
+  {
+   "term": "Transform hierarchy updates",
+   "meaning": "The cost of moving parents that have hundreds of children.",
+   "words": [
+    "dirty flag",
+    "parent and child",
+    "world matrix",
+    "flat hierarchy",
+    "bounds update"
+   ],
+   "prompt": "Moving [a ship with 600 attached parts] costs [3 ms] in {E}. Explain what happens when a parent moves, then plan a cheaper setup: fewer objects, flatter trees, merged meshes, and one update at the end of the frame. Show how to count transform changes and which components make each one dearer.",
+   "shortcut": "Set position and rotation in one call. Two calls update every child twice.",
+   "studio": "Use folders for tidiness in the editor only, and strip them from the scene when the game is built.",
+   "pitfall": "Colliders and overlap checks on child parts can cost far more than the maths of moving them.",
+   "native": {
+    "U": "turn off Generate Overlap Events on parts, and use one move for the whole actor",
+    "Y": "SetPositionAndRotation, TransformAccessArray, and shallow root trees",
+    "G": "top_level on nodes that don't follow their parent",
+    "T": "matrixAutoUpdate = false on anything that stays still",
+    "C": "a flat array sorted so parents come before children"
+   },
+   "see": [
+    "Data-oriented design",
+    "Physics cost"
+   ]
+  },
+  {
+   "term": "Simulation islands",
+   "meaning": "Groups of touching bodies that physics can solve or put to sleep together.",
+   "words": [
+    "sleeping",
+    "contact graph",
+    "solver",
+    "wake-up",
+    "parallel solve"
+   ],
+   "prompt": "Explain simulation islands for [a warehouse full of crates] in {E}. Show how bodies are grouped by contact, why one restless crate keeps a whole pile awake, how islands run on many threads, and what settings or level changes let piles sleep sooner. Include a debug view to look for.",
+   "shortcut": "Colour bodies by awake or asleep in the debug view. The pile that never sleeps is your problem.",
+   "studio": "Break large piles with static shelves or fixed joints, so one touch doesn't wake the room.",
+   "pitfall": "Joining things with joints makes one giant island that can't be split between threads.",
+   "native": {
+    "U": "Chaos sleep settings on the physical material, and the Chaos Visual Debugger",
+    "Y": "Rigidbody sleep threshold, and the Physics Debugger",
+    "G": "sleep settings for 3D physics. Jolt is the default in new projects",
+    "T": "sleeping options in Rapier or cannon-es",
+    "C": "Jolt, PhysX and Box2D all report body activation"
+   },
+   "see": [
+    "Physics cost",
+    "Constraint solver"
+   ]
+  },
+  {
+   "term": "Sweep and prune",
+   "meaning": "Finding possible collisions by sorting object edges along one axis.",
+   "words": [
+    "AABB",
+    "sort axis",
+    "insertion sort",
+    "temporal coherence",
+    "broad phase"
+   ],
+   "prompt": "Write a sweep-and-prune broad phase in {G} for [2,000 moving boxes]. Show the sorted edges, why an almost sorted list is quick to fix each frame, how to choose the axis, and when it falls apart. Compare it with a uniform grid and a dynamic tree for my scene: [describe layout].",
+   "shortcut": "Sort along the axis where things are most spread out. In a flat world that is never up.",
+   "studio": "Keep static objects in a separate tree, and sweep only what moves.",
+   "pitfall": "A crowd lined up across the sort axis overlaps with everybody, and the gain is gone.",
+   "native": {
+    "U": "handled inside Chaos",
+    "Y": "the broad phase type in Physics settings",
+    "G": "handled inside Jolt",
+    "C": "a dynamic AABB tree is a good default. Try this for mostly still scenes"
+   },
+   "see": [
+    "Broad and narrow phase",
+    "Spatial partitioning"
+   ]
+  },
+  {
+   "term": "Hierarchical pathfinding",
+   "meaning": "Planning on a rough map first, then filling in the details nearby.",
+   "words": [
+    "HPA*",
+    "cluster",
+    "abstract graph",
+    "portal",
+    "path cache"
+   ],
+   "prompt": "Add hierarchical pathfinding for [300 units on a 1024 x 1024 map] in {G}. Split the map into areas, find the gaps between them, build a small graph, plan on that, and refine only the next stretch. Cover [buildings that block routes], reusing paths between units and a time limit for each frame.",
+   "shortcut": "Units don't need a perfect path to the far side. Get the first ten metres right and plan the rest on the move.",
+   "studio": "Put requests in a queue with a budget in microseconds, and start the unit moving before its path is done.",
+   "pitfall": "Forgetting to update the rough map when a door closes sends units on a long walk to a dead end.",
+   "native": {
+    "U": "hierarchical paths on the navigation mesh, and async path requests",
+    "Y": "NavMesh.pathfindingIterationsPerFrame, and async paths",
+    "G": "NavigationServer regions and links, with your own rough graph",
+    "C": "Recast and Detour, with sliced path queries"
+   },
+   "see": [
+    "Pathfinding",
+    "Flow field",
+    "Time slicing"
+   ]
+  },
+  {
+   "term": "AI level of detail",
+   "meaning": "Giving far-away characters simpler brains.",
+   "words": [
+    "significance",
+    "update rate",
+    "off-screen simulation",
+    "perception budget",
+    "tier"
+   ],
+   "prompt": "Design AI detail levels for [an open world with 500 characters] in {E}. Set tiers by distance, visibility and importance, and for each say how often it thinks, what it can sense, how it moves and how it animates. Cover moving between tiers without a visible jump, and a budget for {P} at {F}.",
+   "shortcut": "Characters nobody can see can slide along their path with no physics, no animation and no senses.",
+   "studio": "Limit how many characters may run the full version, and let the most important ones take the places.",
+   "pitfall": "An enemy that drops to a lower tier in the middle of a fight looks broken. Lock the tier during combat.",
+   "native": {
+    "U": "Significance Manager, or Mass with its detail levels",
+    "Y": "your own manager with update groups",
+    "G": "visibility notifiers and timers",
+    "T": "your own scheduler by distance",
+    "C": "one array for each tier"
+   },
+   "see": [
+    "Time slicing",
+    "Animation cost",
+    "Perception"
+   ]
+  }
+ ]
+}

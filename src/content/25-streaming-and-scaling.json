@@ -1,0 +1,581 @@
+{
+ "name": "Streaming and scaling",
+ "color": "#f5a97f",
+ "note": "Getting data in fast, sending less of it, and fitting one game to phones, handhelds, headsets and servers.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "Asset cooking",
+   "meaning": "Converting files into the exact form each platform reads, before the game ships.",
+   "words": [
+    "source asset",
+    "build cache",
+    "target platform",
+    "dependency hash",
+    "strip"
+   ],
+   "prompt": "Design an asset cooking step for [my custom engine] in {G}. Turn source files into data ready for {P}, skip anything that hasn't changed, share results between team members, and strip what players never need. Give the folder layout, the cache key, and the checks that stop a bad asset from shipping.",
+   "shortcut": "Do the slow work once on a build machine: compress, reorder, generate LODs. The player's device only reads.",
+   "studio": "Build the cache key from the file, the settings and the tool version, and share the cache over the network.",
+   "pitfall": "If players' machines still parse PNG or FBX files, you're cooking on their time.",
+   "native": {
+    "U": "cooking with a shared Derived Data Cache",
+    "Y": "the import pipeline with Unity Accelerator",
+    "G": "imported resources, then export presets",
+    "T": "gltf-transform or gltfpack in your build script",
+    "C": "a small command-line tool with a hash for each input"
+   },
+   "see": [
+    "Loading time",
+    "Asset export pipeline",
+    "Load in place"
+   ]
+  },
+  {
+   "term": "Load in place",
+   "meaning": "Reading a file straight into memory in its final layout, with nothing to parse.",
+   "words": [
+    "binary blob",
+    "relative offset",
+    "pointer fix-up",
+    "version check",
+    "memory mapping"
+   ],
+   "prompt": "Design a load-in-place file format in {G} for [level data with meshes and object lists]. Use offsets instead of pointers, align everything for {P}, add a version number and a size check, and show the loader. Compare its load time with parsing JSON, and explain how to change the format safely.",
+   "shortcut": "Store offsets from the current position. The file then works wherever it lands in memory.",
+   "studio": "Generate the writer and the reader from one description, so they can never disagree.",
+   "pitfall": "Trusting offsets in files that players can edit is a security hole. Check every one against the file size.",
+   "native": {
+    "U": "cooked packages and bulk data already work along these lines",
+    "Y": "blob assets in Entities",
+    "G": "PackedByteArray and binary resources",
+    "T": "ArrayBuffer with typed array views",
+    "C": "FlatBuffers, or your own layout with offsets"
+   },
+   "see": [
+    "Loading time",
+    "Asset cooking",
+    "Struct padding"
+   ]
+  },
+  {
+   "term": "GPU decompression",
+   "meaning": "Unpacking game data on the graphics card instead of the processor.",
+   "words": [
+    "DirectStorage",
+    "GDeflate",
+    "Zstandard",
+    "NVMe",
+    "staging buffer"
+   ],
+   "prompt": "Plan GPU decompression for [an open-world game] on {P}. Cover which assets to send that way, request sizes and queues, memory for unpacking, how to share the GPU with rendering, and a CPU fallback. Compare GDeflate and Zstandard, and tell me how to prove it beats fast CPU decompression in my case.",
+   "shortcut": "Fix how you read first. Many small reads one after another waste a fast drive, whatever unpacks the data.",
+   "studio": "Send textures and meshes to the GPU, and keep small game data on the CPU path.",
+   "pitfall": "Unpacking during a heavy fight takes GPU time from the frame. Limit how much runs at once.",
+   "native": {
+    "U": "check your version's I/O settings and platform notes. Consoles have their own hardware for this",
+    "Y": "check the platform's file settings, and measure Addressables with LZ4 first",
+    "C": "DirectStorage on Windows. Version 1.4 added Zstandard beside GDeflate"
+   },
+   "see": [
+    "Loading time",
+    "Choosing a compression codec",
+    "Async compute"
+   ]
+  },
+  {
+   "term": "Choosing a compression codec",
+   "meaning": "Trading file size against how fast the data unpacks.",
+   "words": [
+    "Kraken",
+    "LZ4",
+    "Zstandard",
+    "decode speed",
+    "block size"
+   ],
+   "prompt": "Choose compression for each kind of data in [my game] on {P}: textures, meshes, audio, levels and saves. For each, compare size, unpack speed and memory for LZ4, Zstandard and Kraken, taking the drive's read speed into account. Give a test that measures total load time, not just file size.",
+   "shortcut": "Compare read time plus unpack time. The smallest file is rarely the fastest to load.",
+   "studio": "Use a quick codec while developing and a stronger one for release. Unpack speed hardly changes with level.",
+   "pitfall": "Compressing data that is already compressed, such as music or video, wastes time and saves nothing.",
+   "formula": "load time = size on disk / read speed + full size / unpack speed\n(take the larger of the two when both run together)",
+   "native": {
+    "U": "Oodle in Packaging settings: Kraken by default, with faster and smaller options",
+    "Y": "LZ4 for bundles loaded in pieces, LZMA only for downloads",
+    "G": "compression in export and import settings",
+    "T": "Brotli or Zstandard from the server, meshopt or Draco for geometry",
+    "C": "LZ4 for speed, Zstandard for balance"
+   },
+   "see": [
+    "Build size",
+    "Loading time",
+    "GPU decompression"
+   ]
+  },
+  {
+   "term": "Rate-distortion texture compression",
+   "meaning": "Making textures that download smaller with a change nobody notices.",
+   "words": [
+    "RDO",
+    "lambda",
+    "BC7",
+    "entropy",
+    "supercompression"
+   ],
+   "prompt": "Reduce the download size of [6 GB of textures] in {E} using rate-distortion optimised compression. Explain in plain words what it changes, choose a quality value for colour, normal and mask textures, show how to compare results, and estimate the saving on {P}. Say what stays the same in graphics memory.",
+   "shortcut": "Start with one middle setting for everything, then turn it down only where someone spots a problem.",
+   "studio": "Set the value by texture group, and keep normal maps and skin at higher quality.",
+   "pitfall": "It only helps when the package is compressed afterwards. On its own, the file stays the same size.",
+   "native": {
+    "U": "Oodle Texture, with a lambda value for the project, group or texture",
+    "Y": "Crunch compression on supported formats",
+    "T": "Basis Universal in KTX2, with its RDO option",
+    "C": "bc7enc_rdo or Oodle Texture"
+   },
+   "see": [
+    "Texture compression",
+    "Build size",
+    "Choosing a compression codec"
+   ]
+  },
+  {
+   "term": "Animation compression",
+   "meaning": "Storing movement in a fraction of the space without feet sliding.",
+   "words": [
+    "key reduction",
+    "error threshold",
+    "quantisation",
+    "bone chain",
+    "additive"
+   ],
+   "prompt": "Compress [2,000 animation clips] in {E}. Explain key reduction, storing rotations in fewer bits and dropping tracks that never move, then set an error limit measured at the hands and feet. Show how to find clips that got worse, what to do for cinematics, and how to measure memory and unpack time on {P}.",
+   "shortcut": "Remove tracks that never change, such as scale. Many clips store thousands of ones.",
+   "studio": "Measure error at the skin, not at the bone. Small errors grow along an arm.",
+   "pitfall": "One limit for everything ruins either the fingers in a close-up or the memory for the crowd.",
+   "native": {
+    "U": "ACL, included since 5.3",
+    "Y": "Optimal compression with error tolerances on the clip",
+    "G": "optimise and compress options on import",
+    "T": "resample and quantise in gltf-transform, or meshopt",
+    "C": "the open-source ACL library"
+   },
+   "see": [
+    "Animation cost",
+    "Memory budget"
+   ]
+  },
+  {
+   "term": "Soft references",
+   "meaning": "Pointing to an asset by name so it loads only when it's needed.",
+   "words": [
+    "hard reference",
+    "asset path",
+    "load on demand",
+    "dependency chain",
+    "preload"
+   ],
+   "prompt": "Opening [the main menu] in {E} loads [900 MB] of assets it never shows. Show how to view the chain of references that causes it, which links to turn into soft references, how to load those in time without a hitch, and a rule that stops it from happening again.",
+   "shortcut": "Open the size map for your player character. One forgotten link often pulls in half the game.",
+   "studio": "Let data tables and base classes hold soft references only, and check it in the build.",
+   "pitfall": "Loading a soft reference on the spot, without waiting, just moves the freeze to a worse moment.",
+   "native": {
+    "U": "TSoftObjectPtr and the Asset Manager, with the Reference Viewer and Size Map",
+    "Y": "AssetReference in Addressables",
+    "G": "store a path and use load_threaded_request. preload is a hard link",
+    "T": "dynamic import() for code, fetch for assets",
+    "C": "asset IDs with an async loader"
+   },
+   "see": [
+    "Loading time",
+    "Memory budget",
+    "Level streaming"
+   ]
+  },
+  {
+   "term": "Pack file order",
+   "meaning": "Laying out the game's files in the order they're read.",
+   "words": [
+    "seek",
+    "read order",
+    "chunk",
+    "package",
+    "load trace"
+   ],
+   "prompt": "Record the order in which [my game] in {E} reads its files from start to the first level, then lay out the packages to match. Cover grouping by level, handling files used by several levels, how much copying is worth it on slow drives, and what it does to patch size. Show how to measure the change.",
+   "shortcut": "Put everything needed to reach the main menu into one package, in order. Start-up gains right away.",
+   "studio": "Record the order automatically on each release build, from a scripted play-through.",
+   "pitfall": "Moving files around on every release makes players download data they already have.",
+   "native": {
+    "U": "file open order given to the packaging step, with IoStore containers",
+    "Y": "group Addressables by what loads together",
+    "G": "one PCK file for each part of the game",
+    "T": "bundle what one scene needs, and preload it",
+    "C": "an archive with an index, sorted by a recorded trace"
+   },
+   "see": [
+    "Loading time",
+    "Delta patching"
+   ]
+  },
+  {
+   "term": "Spread-out activation",
+   "meaning": "Adding loaded objects to the world a few at a time.",
+   "words": [
+    "time limit",
+    "instantiate",
+    "component registration",
+    "hitch",
+    "activation queue"
+   ],
+   "prompt": "A new area loads in the background in {E}, but the game still freezes for [80 ms] when it appears. Explain what happens after the file is loaded, then spread it over frames: creating objects, registering physics, uploading to the GPU and running start-up code. Give a queue with a limit in milliseconds for {P}.",
+   "shortcut": "Set a hard limit of a millisecond or two a frame, and check the clock after every object.",
+   "studio": "Order the queue by what the player sees first: collision, then large shapes, then props.",
+   "pitfall": "One heavy object can still break the limit on its own. Find it and split it up.",
+   "native": {
+    "U": "time limits for level streaming, set through console variables, and fewer actors for each cell",
+    "Y": "Object.InstantiateAsync, and Application.backgroundLoadingPriority",
+    "G": "add a few children each frame, with nodes built on a thread",
+    "T": "compileAsync and initTexture before showing the object",
+    "C": "an activation queue with a clock"
+   },
+   "see": [
+    "Level streaming",
+    "Time slicing",
+    "Shader stutter and pipeline states"
+   ]
+  },
+  {
+   "term": "Streaming prediction",
+   "meaning": "Loading what the player will need next, not only what is near.",
+   "words": [
+    "look-ahead",
+    "velocity",
+    "camera direction",
+    "priority",
+    "load distance"
+   ],
+   "prompt": "Improve streaming for [a game with fast vehicles] in {E}. Predict where the player and camera will be in [3 seconds], rank requests by time until needed and size on screen, cancel stale ones, and handle teleports. Include a debug map of what is loaded, coming and late, and a test at top speed.",
+   "shortcut": "Move the streaming centre ahead of the player by speed times loading time. That one line fixes most late loads.",
+   "studio": "Count how often something arrives late, by area and drive type, and treat it as a bug count.",
+   "pitfall": "Predicting only from movement misses the player who stops and turns round. Keep a small ring loaded behind.",
+   "formula": "load distance = top speed * load time + safety margin\n60 m/s * 4 s + 60 m = 300 m",
+   "native": {
+    "U": "extra World Partition streaming sources, placed ahead of the player",
+    "Y": "your own priority queue over Addressables",
+    "G": "your own cell loader with threaded requests",
+    "T": "your own tile loader with AbortController",
+    "C": "a priority queue updated each frame"
+   },
+   "see": [
+    "Level streaming",
+    "Texture streaming and mipmaps"
+   ]
+  },
+  {
+   "term": "Sampler feedback streaming",
+   "meaning": "Letting the GPU report exactly which texture detail it wanted.",
+   "words": [
+    "feedback map",
+    "mip level",
+    "tiled resource",
+    "residency",
+    "texture memory"
+   ],
+   "prompt": "Explain sampler feedback and how to build texture streaming on it in {G}. Cover recording what each draw asked for, turning that into tile requests, loading and unloading, and the fallback on hardware without it. Compare the memory it needs with streaming by distance for [a detailed indoor scene].",
+   "shortcut": "Record feedback for a few textures each frame and take turns. The full picture builds up quickly.",
+   "studio": "Always keep the small mip levels loaded, and blend to a sharper one over a few frames.",
+   "pitfall": "Feedback is a frame or more old. Without a coarse copy ready, a quick turn shows a gap.",
+   "native": {
+    "C": "Sampler Feedback in DirectX 12, or a feedback buffer written in your shader"
+   },
+   "see": [
+    "Texture streaming and mipmaps",
+    "Virtual texturing"
+   ]
+  },
+  {
+   "term": "Voice limiting",
+   "meaning": "Playing only the sounds that matter when hundreds want to play.",
+   "words": [
+    "voice count",
+    "priority",
+    "virtual voice",
+    "concurrency",
+    "audibility"
+   ],
+   "prompt": "Set voice limits for [a battle with 100 soldiers] in {E}. Give each kind of sound a priority, a maximum number and a rule for which one stops first, keep far or quiet sounds silent but tracked, and say how to stop repeated sounds from piling up. Include a CPU budget for audio on {P}.",
+   "shortcut": "Ten copies of the same gunshot sound no better than three. Limit each sound on its own.",
+   "studio": "Show live voice counts by group in a debug view, and test the loudest fight in the game.",
+   "pitfall": "Cutting off a long sound halfway is easy to hear. Fade it out, or stop the newest one instead.",
+   "native": {
+    "U": "Sound Concurrency assets",
+    "Y": "priority on Audio Source, and Max Real Voices in Audio settings",
+    "G": "max_polyphony on stream players",
+    "T": "your own pool of audio nodes",
+    "C": "limits and virtual voices in FMOD or Wwise"
+   },
+   "see": [
+    "Mixing and ducking",
+    "Object pooling"
+   ]
+  },
+  {
+   "term": "Interest management",
+   "meaning": "Sending each player only what they can see or affect.",
+   "words": [
+    "relevancy",
+    "area of interest",
+    "grid cell",
+    "visibility",
+    "connection"
+   ],
+   "prompt": "Add interest management to [a 64-player shooter] in {E}. Use a grid to find what is near each player, add rules for team mates, loud events and long sights, avoid objects popping in and out at the edge, and show the traffic and server time saved. Explain how it also makes wallhacks weaker.",
+   "shortcut": "Use a larger distance for leaving than for entering. Objects at the edge stop flickering.",
+   "studio": "Work out relevance by cell, not for each object and player pair. The server cost then stays flat.",
+   "pitfall": "Hiding an enemy until the last moment makes them appear late round corners. Add some margin for delay.",
+   "formula": "send to all:    players * objects\nsend by cell:   players * objects nearby",
+   "native": {
+    "U": "Replication Graph, or filters in Iris, which you opt in to",
+    "Y": "visibility checks in Netcode for GameObjects, relevancy in Netcode for Entities",
+    "G": "visibility filters on MultiplayerSynchronizer",
+    "T": "your own grid on the server",
+    "C": "a spatial grid with a set of objects for each connection"
+   },
+   "see": [
+    "Network bandwidth",
+    "Spatial partitioning",
+    "Multiplayer netcode"
+   ]
+  },
+  {
+   "term": "Network dormancy",
+   "meaning": "Not even checking objects that aren't changing.",
+   "words": [
+    "dormant",
+    "wake-up",
+    "replication",
+    "change check",
+    "dirty flag"
+   ],
+   "prompt": "My server in {E} spends [6 ms] a tick checking [8,000 doors, chests and pickups] that rarely change. Explain dormancy, choose which objects should sleep, show how to wake one when it changes, and cover players who join late. Give a way to measure the server time saved.",
+   "shortcut": "Start with everything a designer placed by hand. Nearly all of it never changes during a match.",
+   "studio": "Log objects that wake up more than once a second. They shouldn't be dormant at all.",
+   "pitfall": "Changing a sleeping object without waking it means players never hear about it.",
+   "native": {
+    "U": "NetDormancy on the actor, and FlushNetDormancy before a change",
+    "Y": "change filtering in Netcode for Entities, or write values only when they differ",
+    "G": "set sync properties to On Change, not Always",
+    "C": "a dirty list that objects add themselves to"
+   },
+   "see": [
+    "Network bandwidth",
+    "Events instead of polling",
+    "Server tick budget"
+   ]
+  },
+  {
+   "term": "Server tick budget",
+   "meaning": "How many players and matches one server can really hold.",
+   "words": [
+    "tick rate",
+    "headroom",
+    "headless",
+    "matches per machine",
+    "worst case"
+   ],
+   "prompt": "Work out server capacity for [a 32-player match at 60 ticks a second] in {E}. Set a budget for movement, hits, AI, physics and networking, strip everything a server doesn't need, and estimate how many matches fit on one machine. Include a load test with fake players and what to do when a tick runs late.",
+   "shortcut": "Turn off animation, effects and sound on the server first. Many games leave them running by accident.",
+   "studio": "Track the slowest 1% of ticks for each map, and stop filling a machine before it reaches 70%.",
+   "pitfall": "Averages look fine right up to the moment everyone fights in one room. Test that room.",
+   "formula": "60 ticks a second = 16.7 ms   30 = 33.3 ms\nmatches per core = tick time * 0.7 / cost of one match",
+   "native": {
+    "U": "a dedicated server build, with skeletal animation limited to what hits need",
+    "Y": "the Dedicated Server build profile",
+    "G": "run with --headless and a dedicated server export",
+    "C": "a build without graphics or sound"
+   },
+   "see": [
+    "Multiplayer netcode",
+    "Frame budget",
+    "Load testing"
+   ]
+  },
+  {
+   "term": "Scalability settings",
+   "meaning": "Quality options that really change the cost, from low to ultra.",
+   "words": [
+    "preset",
+    "quality level",
+    "render scale",
+    "view distance",
+    "cost table"
+   ],
+   "prompt": "Design graphics settings for [a third-person game] in {E} from [an old laptop] to a high-end PC. For each option, say what it changes, what it costs in milliseconds and which processor it helps, then build four presets that hit their targets. Leave out options that change nothing you can measure.",
+   "shortcut": "Measure each option alone, low against ultra. A few of them hold nearly all of the savings.",
+   "studio": "Offer at least two options that help the processor, such as crowd size and view distance. Most games forget.",
+   "pitfall": "Settings that change gameplay, such as hiding grass that enemies hide in, give an unfair edge online.",
+   "native": {
+    "U": "scalability groups and device profiles",
+    "Y": "Quality levels, each with its own render pipeline asset",
+    "G": "viewport scaling and rendering settings changed from code",
+    "T": "pixel ratio, shadow size and effects set from measured frame time",
+    "C": "one table of settings for each preset"
+   },
+   "see": [
+    "Dynamic resolution",
+    "Device tiers",
+    "Optimisation plan"
+   ]
+  },
+  {
+   "term": "Device tiers",
+   "meaning": "Picking good settings for a machine you've never seen.",
+   "words": [
+    "benchmark",
+    "GPU family",
+    "memory size",
+    "allow list",
+    "fallback tier"
+   ],
+   "prompt": "Build automatic quality detection for [a mobile game] in {E}. Sort devices into [four] tiers from GPU family, memory and a short benchmark, choose settings for each, change tier when real frame times disagree, and update the list without a new release. Cover unknown devices and players who change settings by hand.",
+   "shortcut": "Start one step too low and move up. A smooth first minute matters more than a sharp one.",
+   "studio": "Collect frame times by device from real players, and review the ten most common ones each month.",
+   "pitfall": "Going by memory size or phone price alone puts many devices in the wrong group.",
+   "native": {
+    "U": "device profiles, with rules that match by GPU",
+    "Y": "SystemInfo with quality levels, or Adaptive Performance",
+    "G": "RenderingServer.get_video_adapter_name with your own table",
+    "T": "measure the first seconds. Browsers hide most hardware details",
+    "C": "GPU vendor and device numbers, plus a short test scene"
+   },
+   "see": [
+    "Scalability settings",
+    "Heat and battery"
+   ]
+  },
+  {
+   "term": "Framebuffer fetch and subpasses",
+   "meaning": "Reading the pixel already in tile memory instead of writing it out first.",
+   "words": [
+    "subpass",
+    "input attachment",
+    "tile memory",
+    "programmable blending",
+    "merged pass"
+   ],
+   "prompt": "Rework [deferred lighting and fog] on {P} so they stay inside tile memory. Explain framebuffer fetch and subpasses, which passes can be merged, what forces a write to main memory, and give the shader code in {S}. Show how to confirm the merge in the vendor's profiler and how much traffic it saves.",
+   "shortcut": "Look for any pass that only reads its own pixel. Those are the ones you can merge.",
+   "studio": "Keep a chart of passes and what breaks them apart, and check it after every new effect.",
+   "pitfall": "Blur, bloom and distortion read neighbouring pixels, so they can't be done this way.",
+   "native": {
+    "U": "mobile deferred and tone mapping subpass options",
+    "Y": "SetInputAttachment in the render graph. The Render Graph Viewer says why passes didn't merge",
+    "G": "handled inside the Mobile renderer",
+    "C": "subpasses or dynamic rendering local read in Vulkan, or EXT_shader_framebuffer_fetch in OpenGL ES"
+   },
+   "see": [
+    "Tile-based mobile GPUs",
+    "Render graph"
+   ]
+  },
+  {
+   "term": "Foveated rendering",
+   "meaning": "Full detail where the eye looks, less towards the edges.",
+   "words": [
+    "fixed foveation",
+    "eye tracking",
+    "density map",
+    "periphery",
+    "VR"
+   ],
+   "prompt": "Add foveated rendering to [a VR game] on {P} in {E}. Compare fixed and eye-tracked versions, choose strength by scene, explain which passes and effects break, and show how to stop text and high-contrast edges from shimmering. Measure the gain in GPU time, and list what testers should look at.",
+   "shortcut": "Use the strongest level in dark or busy scenes, and a gentle one in bright, plain ones.",
+   "studio": "Change the level with GPU load, so the picture is only softened when it must be.",
+   "pitfall": "It saves pixel work only. If triangles or the processor hold you back, nothing gets faster.",
+   "native": {
+    "U": "foveation settings in the OpenXR and headset plugins",
+    "Y": "foveated rendering through the OpenXR features in URP",
+    "G": "foveation level under OpenXR, or VRS mode set to XR",
+    "T": "renderer.xr.setFoveation, from 0 to 1",
+    "C": "XR_FB_foveation in OpenXR, or a fragment density map in Vulkan"
+   },
+   "see": [
+    "VR performance",
+    "Variable rate shading"
+   ]
+  },
+  {
+   "term": "Hidden area mesh",
+   "meaning": "Skipping the corners of a headset's screen that the lens never shows.",
+   "words": [
+    "stencil",
+    "lens",
+    "visible area",
+    "depth",
+    "post-processing"
+   ],
+   "prompt": "Make sure [my VR game] in {E} never shades pixels the headset can't show. Explain the hidden area mesh, where to draw it, how to keep full-screen effects inside the visible area, and how to check it on {P}. Estimate the pixels saved, and list the passes that commonly ignore it.",
+   "shortcut": "Capture one frame and look at the corners. If fog or bloom is drawn there, you're paying for nothing.",
+   "studio": "Draw full-screen effects with the visible area mesh in place of a full rectangle.",
+   "pitfall": "Screen captures and spectator views show the black corners. Turn it off for those.",
+   "native": {
+    "U": "vr.HiddenAreaMask, on by default",
+    "Y": "the occlusion mesh setting for XR",
+    "G": "not automatic everywhere. Check a frame capture on your headset",
+    "T": "handled by the headset's browser for the final picture",
+    "C": "XR_KHR_visibility_mask in OpenXR"
+   },
+   "see": [
+    "VR performance",
+    "Foveated rendering",
+    "Early-Z and depth prepass"
+   ]
+  },
+  {
+   "term": "Handheld power budget",
+   "meaning": "Getting the best game out of 5 to 25 watts.",
+   "words": [
+    "TDP",
+    "shared power",
+    "frame cap",
+    "40 Hz",
+    "watts per frame"
+   ],
+   "prompt": "Tune [my PC game] for a handheld console at [15 watts] in {E}. Explain how the processor and graphics share power, why saving on one speeds up the other, pick a frame cap and resolution, and list settings to change first. Include text size, battery life targets and a test plan for a one-hour session.",
+   "shortcut": "Try 40 fps on a 120 Hz screen, or on a 40 Hz one. It feels much closer to 60 than to 30 and saves a lot of power.",
+   "studio": "Record watts next to milliseconds. A change that saves power can raise the frame rate elsewhere.",
+   "pitfall": "Testing while plugged in hides the problem, because many devices then allow more power.",
+   "formula": "30 fps = 33.3 ms   40 fps = 25 ms   60 fps = 16.7 ms\n40 sits exactly halfway between 30 and 60 in frame time",
+   "see": [
+    "Heat and battery",
+    "Scalability settings",
+    "Frame budget"
+   ]
+  },
+  {
+   "term": "Delta patching",
+   "meaning": "Sending players only the parts of files that changed.",
+   "words": [
+    "binary diff",
+    "content chunk",
+    "patch size",
+    "file order",
+    "package split"
+   ],
+   "prompt": "Patches for [my game] in {E} are [12 GB] for tiny changes. Explain how store patching compares files, why my packages change so much, and how to fix it: stable file order, split packages, aligned data and no timestamps inside. Give a check that estimates patch size before release.",
+   "shortcut": "Build the same version twice and compare. If the packages differ, your build itself creates patch size.",
+   "studio": "Put big, rarely changed assets in their own packages, and add new content in new ones.",
+   "pitfall": "Encrypting or compressing one huge package as a single stream makes a small edit change everything after it.",
+   "native": {
+    "U": "patch and chunk options in packaging, with compression by block",
+    "Y": "content update builds in Addressables",
+    "G": "patch PCKs that hold only changed files, or only the changed parts since 4.6",
+    "T": "file names with a hash, so browsers keep what didn't change",
+    "C": "fixed-size or content-defined blocks with a hash for each"
+   },
+   "see": [
+    "Build size",
+    "Pack file order"
+   ]
+  }
+ ]
+}

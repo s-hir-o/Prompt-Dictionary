@@ -340,6 +340,158 @@
    "shortcut": "Let choices change a later line. One remembered detail beats ten branches.",
    "studio": "Give every line a permanent ID on day one for translation, voice and tracking.",
    "pitfall": "Joining bits of text into sentences breaks in other languages."
+  },
+  {
+   "term": "Client-side prediction",
+   "meaning": "Moving your own character at once instead of waiting for the server.",
+   "words": [
+    "input buffer",
+    "reconciliation",
+    "server authority",
+    "correction",
+    "replay"
+   ],
+   "prompt": "Add client-side prediction to [a first-person character] in {E}. Send numbered inputs, move at once on the client, compare with the server's answer, and replay later inputs when they differ. Cover smoothing small corrections, abilities that change speed, and testing with [120 ms delay and 2% loss].",
+   "shortcut": "Use the exact same movement function on both sides. Most corrections come from tiny differences.",
+   "studio": "Log every correction with its size and cause, and show a ghost of the server's position in test builds.",
+   "pitfall": "Predicting things the client can't know, such as another player's push, causes constant snapping.",
+   "native": {
+    "U": "Character Movement does this already. Network Prediction and Mover are newer routes",
+    "Y": "prediction in Netcode for Entities",
+    "G": "write your own on top of MultiplayerAPI",
+    "T": "your own, with the same movement code on client and server",
+    "C": "an input buffer and state history, with replay"
+   },
+   "see": [
+    "Multiplayer netcode",
+    "Lag compensation",
+    "Rollback netcode"
+   ]
+  },
+  {
+   "term": "Lag compensation",
+   "meaning": "Judging a shot by what the shooter saw, not by where things are now.",
+   "words": [
+    "rewind",
+    "hit registration",
+    "history",
+    "ping limit",
+    "peeker's advantage"
+   ],
+   "prompt": "Add lag compensation to [a hitscan rifle] in {E}. Keep a short history of every player's hit shapes, rewind to the moment the shooter saw, test the shot and restore. Set a limit for bad connections, handle doors and moving platforms, and explain the unfair cases and how to soften them.",
+   "shortcut": "Rewind only players near the line of the shot. The cost drops to almost nothing.",
+   "studio": "Draw the rewound shapes beside the live ones in test builds, and record disputed shots.",
+   "pitfall": "Rewinding without a limit lets players with slow connections hit you long after you took cover.",
+   "formula": "rewind time = one-way delay + interpolation delay",
+   "native": {
+    "U": "the Gameplay Ability System has target data hooks. Many games write their own",
+    "Y": "lag compensation for physics in Netcode for Entities",
+    "C": "a ring buffer of hit shapes for each player"
+   },
+   "see": [
+    "Hit detection",
+    "Client-side prediction",
+    "Snapshot interpolation"
+   ]
+  },
+  {
+   "term": "Command pattern",
+   "meaning": "Turning each action into an object you can store, undo and replay.",
+   "words": [
+    "undo stack",
+    "replay",
+    "input mapping",
+    "queue",
+    "macro"
+   ],
+   "prompt": "Use the command pattern in {G} for [a level editor with undo and a tactics game with replays]. Give the command interface, an undo stack that joins small drags into one step, a way to save commands to a file, and how to handle commands that depend on objects which no longer exist.",
+   "shortcut": "Store what changed, not the whole world. Undo then costs a few bytes.",
+   "studio": "Send player input and AI choices through the same commands. Replays and tests come almost free.",
+   "pitfall": "Commands that hold direct links to objects break after a delete and undo. Use IDs.",
+   "see": [
+    "Input buffering and actions",
+    "Determinism",
+    "Save system"
+   ]
+  },
+  {
+   "term": "Gameplay tags",
+   "meaning": "Shared labels in a tree that systems check instead of each other's code.",
+   "words": [
+    "tag hierarchy",
+    "query",
+    "status effect",
+    "decoupling",
+    "data-driven"
+   ],
+   "prompt": "Design a tag system for [an action RPG with stuns, elements and quest states] in {E}. Propose a tree of names, show how abilities ask for, block or grant tags, how to count stacks from several sources, and how to send them over the network. Add rules for naming and for removing unused tags.",
+   "shortcut": "Ask for the parent tag. A check for Status.Stunned also catches every kind of stun below it.",
+   "studio": "Give one person ownership of the list, and check in the build that every tag used in data exists.",
+   "pitfall": "Tags that mean the same thing under two names cause bugs that look random. Search before adding.",
+   "native": {
+    "U": "Gameplay Tags are built in",
+    "Y": "ScriptableObjects as tags, or a hashed name tree",
+    "G": "groups for simple cases, or StringName paths",
+    "T": "a set of strings, turned into numbers at load",
+    "C": "hashed names with a parent table"
+   },
+   "see": [
+    "Data-driven design",
+    "String hashing",
+    "Ability system"
+   ]
+  },
+  {
+   "term": "Ability system",
+   "meaning": "One shared way to build every skill, cost, cooldown and effect.",
+   "words": [
+    "cost",
+    "cooldown",
+    "effect",
+    "attribute",
+    "targeting"
+   ],
+   "prompt": "Design an ability system in {E} for [a hero with a dash, a fireball and a healing aura]. Separate activation, cost, cooldown, targeting and effects, define how attributes stack and in what order, and make it work online with prediction. Show the data for one complete ability and how a designer adds the next.",
+   "shortcut": "Build three very different abilities first. If they fit without special cases, the design is right.",
+   "studio": "Log each activation with the reason it failed, so designers can fix their own data.",
+   "pitfall": "Building a system for fifty abilities when the game has six is weeks of work for nothing.",
+   "native": {
+    "U": "the Gameplay Ability System",
+    "Y": "your own with ScriptableObjects, or an asset",
+    "G": "your own with Resources and nodes",
+    "T": "data files plus small effect functions"
+   },
+   "see": [
+    "Gameplay tags",
+    "Data-driven design",
+    "Client-side prediction"
+   ]
+  },
+  {
+   "term": "Hot reload",
+   "meaning": "Changing code or data and seeing it in the running game.",
+   "words": [
+    "iteration time",
+    "file watcher",
+    "state migration",
+    "dynamic library",
+    "live tuning"
+   ],
+   "prompt": "Set up hot reload for [gameplay code, shaders and balance data] in {E}. Say what is supported already, what needs work, how state survives a reload, and how to recover when it goes wrong. Give me a setup in {G} for the parts the engine doesn't cover, and the time each one saves.",
+   "shortcut": "Start with balance data and shaders. They're easy to reload and change most often.",
+   "studio": "Measure the time from saving a file to seeing the change, and treat it as a team target.",
+   "pitfall": "Changing the layout of a class during a reload can corrupt memory without any warning. Restart after those.",
+   "native": {
+    "U": "Live Coding for C++, and Blueprints during play",
+    "Y": "Enter Play Mode options to skip reloads, and ScriptableObjects during play",
+    "G": "scripts and scenes reload while the game runs",
+    "T": "your bundler's hot module reload",
+    "C": "game code in a shared library, with memory owned by the main program"
+   },
+   "see": [
+    "Data-driven design",
+    "Save system"
+   ]
   }
  ]
 }

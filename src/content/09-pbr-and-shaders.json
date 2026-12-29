@@ -245,6 +245,112 @@
    "shortcut": "Put an 18% grey ball and a white ball in the scene. If they look wrong, fix that before the art.",
    "studio": "Agree one tone curve and exposure range early, then author every material and light under it.",
    "pitfall": "Colour maps are sRGB. Roughness, metallic, masks and normals are not."
+  },
+  {
+   "term": "Specular aliasing",
+   "meaning": "Sparkling pixels on shiny, bumpy surfaces, and how to calm them.",
+   "words": [
+    "normal variance",
+    "roughness",
+    "Toksvig",
+    "mipmap",
+    "shimmer"
+   ],
+   "prompt": "My [wet cobblestones] sparkle and shimmer in {E} even with anti-aliasing on. Explain why small bumps and low roughness cause it, then fix it by raising roughness where normals vary: once in the texture's mipmaps, and once in the shader in {S}. Show how to compare before and after in motion.",
+   "shortcut": "Raise the lowest roughness allowed a little. Many sparkles vanish and nobody misses the mirror shine.",
+   "studio": "Build roughness mipmaps from the normal map in the import step, so every asset is fixed the same way.",
+   "pitfall": "Hiding it with stronger temporal anti-aliasing blurs the whole picture to fix one material.",
+   "native": {
+    "U": "Composite Texture on the roughness map, and Normal Curvature to Roughness on the material",
+    "Y": "Geometric Specular AA in HDRP's Lit shader",
+    "G": "the screen-space roughness limiter, and the roughness mipmap import option",
+    "T": "your own change to the roughness, using derivatives",
+    "C": "Toksvig or LEAN-style filtering in the mipmaps"
+   },
+   "see": [
+    "Temporal anti-aliasing",
+    "Normal mapping",
+    "Texture streaming and mipmaps"
+   ]
+  },
+  {
+   "term": "Detail mapping",
+   "meaning": "Adding a small repeating texture so surfaces hold up when you get close.",
+   "words": [
+    "tiling",
+    "detail normal",
+    "blend",
+    "mask",
+    "distance fade"
+   ],
+   "prompt": "Add detail maps to [a concrete wall and a leather jacket] in {E}. Blend a small repeating normal and roughness on top of the main maps, choose the scale, mask where it applies and fade it out with distance. Give the blend code in {S}, and say how much main texture size this lets me save.",
+   "shortcut": "One good fabric weave shared by every costume beats raising the size of twenty textures.",
+   "studio": "Keep a small shared library of detail textures, and pick them with a mask in the material.",
+   "pitfall": "Averaging two normal maps flattens both. Use a proper normal blend.",
+   "formula": "simple normal blend (tangent space):\nresult = unit(base.xy + detail.xy, base.z * detail.z), where unit scales the length to 1",
+   "native": {
+    "U": "Detail Texturing, or BlendAngleCorrectedNormals",
+    "Y": "Detail Inputs on the Lit shader",
+    "G": "the Detail section of StandardMaterial3D",
+    "T": "your own, through onBeforeCompile or node materials"
+   },
+   "see": [
+    "Texel density",
+    "Normal mapping",
+    "Trim sheet"
+   ]
+  },
+  {
+   "term": "Stencil buffer",
+   "meaning": "A hidden per-pixel number that decides where later drawing is allowed.",
+   "words": [
+    "mask",
+    "reference value",
+    "compare",
+    "outline",
+    "portal"
+   ],
+   "prompt": "Use the stencil buffer in {E} for [an outline seen through walls and a portal window]. Explain write, compare and clear in simple steps, give the setup and the shader in {S}, list the values other systems already use, and show how to debug it in a frame capture.",
+   "shortcut": "Write a number where the object is, then draw a bigger copy everywhere that number isn't. That's an outline.",
+   "studio": "Keep one shared list of which bits belong to which feature.",
+   "pitfall": "Many engines use some of the bits for their own lighting. Taking those breaks things far from your code.",
+   "native": {
+    "U": "Custom Depth with Stencil",
+    "Y": "the Stencil block in ShaderLab, or a Render Objects feature",
+    "G": "stencil modes in the shading language, from version 4.5",
+    "T": "stencilWrite, stencilRef and stencilFunc on the material",
+    "C": "stencil state in the pipeline"
+   },
+   "see": [
+    "Dissolve effect",
+    "Early-Z and depth prepass"
+   ]
+  },
+  {
+   "term": "Order-independent transparency",
+   "meaning": "Drawing overlapping see-through things correctly without sorting them.",
+   "words": [
+    "OIT",
+    "weighted blend",
+    "per-pixel list",
+    "moment",
+    "sorting"
+   ],
+   "prompt": "My [glass, smoke and water] appear in the wrong order in {E}. Explain why sorting whole objects fails, then compare weighted blending, per-pixel lists and moment-based methods on quality, memory and speed for {P}. Recommend one, and give the shader outputs and the final combine step in {S}.",
+   "shortcut": "Try dithered see-through with temporal anti-aliasing first. It needs no sorting and is often good enough.",
+   "studio": "Keep most effects in one sorted layer, and use the costly method only for hair and glass.",
+   "pitfall": "Weighted blending goes wrong with very bright or nearly solid layers. Test those first.",
+   "native": {
+    "U": "an experimental order-independent option in Project Settings, with extra memory",
+    "Y": "sorting priority, dithering, or your own pass",
+    "G": "sorting offset and render priority, or alpha hash",
+    "T": "alphaHash on the material",
+    "C": "weighted blending first, per-pixel lists if memory allows"
+   },
+   "see": [
+    "Overdraw",
+    "Draw sorting and sort keys"
+   ]
   }
  ]
 }

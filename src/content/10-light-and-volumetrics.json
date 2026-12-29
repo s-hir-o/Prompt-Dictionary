@@ -273,6 +273,58 @@
    "shortcut": "Lock exposure while you light. Otherwise it fights every change you make.",
    "studio": "Set minimum and maximum exposure per area so the mood stays as planned.",
    "pitfall": "Bloom as a fix for flat lighting gives you foggy, flat lighting."
+  },
+  {
+   "term": "Reversed-Z depth",
+   "meaning": "Flipping the depth range so distant surfaces stop flickering.",
+   "words": [
+    "z-fighting",
+    "floating point",
+    "near plane",
+    "depth precision",
+    "infinite far plane"
+   ],
+   "prompt": "Distant [roads and decals] flicker in my renderer in {G}. Explain why normal depth has so little detail far away, then switch to reversed depth: the projection matrix, a 32-bit float buffer, the clear value and the compare direction. List every shader in {S} that must change, and how to check none was missed.",
+   "shortcut": "Moving the near plane from 1 cm to 10 cm gives about ten times the precision at distance.",
+   "studio": "Hide the direction behind one shared constant and helper functions, so nobody writes the comparison by hand.",
+   "pitfall": "Shadow maps, fog and depth-reading effects each hold their own assumption. One missed sign looks like a random bug.",
+   "formula": "normal:     near = 0, far = 1, clear to 1, keep nearer = less\nreversed:   near = 1, far = 0, clear to 0, keep nearer = greater",
+   "native": {
+    "U": "always on",
+    "Y": "on for most modern graphics APIs. Check UNITY_REVERSED_Z in shaders",
+    "G": "on since 4.3",
+    "T": "the reversedDepthBuffer option on WebGLRenderer, named reverseDepthBuffer before r179",
+    "C": "glClipControl with zero to one in OpenGL. Vulkan already uses that range"
+   },
+   "see": [
+    "Shadow mapping",
+    "Floating origin",
+    "Decals"
+   ]
+  },
+  {
+   "term": "ReSTIR",
+   "meaning": "Sharing good light samples between pixels and frames, so a few rays look like many.",
+   "words": [
+    "reservoir",
+    "resampling",
+    "temporal reuse",
+    "spatial reuse",
+    "bias"
+   ],
+   "prompt": "Explain ReSTIR in plain words, then plan it for [a night city with 10,000 lights] in {G} on {P}. Cover picking candidate lights, keeping one good choice for each pixel, reusing choices from last frame and from neighbours, when reuse is wrong, and what the denoiser still needs to do. Give a budget in rays and milliseconds.",
+   "shortcut": "Build the version that only reuses last frame first. It's short, and already a huge step up.",
+   "studio": "Keep an unbiased mode to compare against, so you know which errors are yours.",
+   "pitfall": "Reusing a neighbour's light without checking walls between them leaks light or loses shadows.",
+   "native": {
+    "U": "MegaLights is related: it samples many lights at a fixed cost",
+    "C": "NVIDIA's RTXDI library, or your own compute passes"
+   },
+   "see": [
+    "Many lights",
+    "Ray budget and denoising",
+    "Ray and path tracing"
+   ]
   }
  ]
 }

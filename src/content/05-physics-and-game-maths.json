@@ -234,6 +234,94 @@
     "Seeded random",
     "Rollback netcode"
    ]
+  },
+  {
+   "term": "Verlet integration",
+   "meaning": "Moving points by comparing where they are with where they just were.",
+   "words": [
+    "previous position",
+    "constraint",
+    "rope",
+    "cloth",
+    "iteration count"
+   ],
+   "prompt": "Write a Verlet rope in {G} for [a hanging bridge] in {E}. Store only the current and previous position, add gravity, keep each link at its length with a few passes, and pin both ends. Cover collisions, cutting a link, and what goes wrong when the time step changes.",
+   "shortcut": "To push a point, just move it. The next step turns that into speed by itself.",
+   "studio": "Run it at a fixed step, and spend extra passes on ropes the player is touching.",
+   "pitfall": "Moving a point to a new place without moving its old position fires it across the level.",
+   "formula": "next = now + (now - before) * damping + acceleration * dt * dt",
+   "see": [
+    "Position-based dynamics",
+    "Semi-implicit Euler"
+   ]
+  },
+  {
+   "term": "Separating axis theorem",
+   "meaning": "Two solid shapes don't touch if you can find a gap between their shadows.",
+   "words": [
+    "SAT",
+    "projection",
+    "convex shape",
+    "overlap depth",
+    "contact normal"
+   ],
+   "prompt": "Implement the separating axis test in {G} for [rotated boxes and convex polygons]. Explain it with a picture in words, list which directions to test in 2D and 3D, return how deep the overlap is and which way to push, and stop early when a gap appears. Add tests for touching edges and parallel boxes.",
+   "shortcut": "Test the direction that found a gap last frame first. It usually still works.",
+   "studio": "Check a simple bounding shape before this test, and use it only on pairs that pass.",
+   "pitfall": "Crossing two parallel edges gives a zero direction, which looks like an overlap of nothing. Skip it.",
+   "formula": "two boxes in 2D: 4 directions to test\ntwo boxes in 3D: 3 + 3 + 9 = 15 directions",
+   "see": [
+    "Broad and narrow phase",
+    "GJK and EPA",
+    "Dot and cross product"
+   ]
+  },
+  {
+   "term": "GJK and EPA",
+   "meaning": "Finding the distance between any two solid shapes, then how deep they overlap.",
+   "words": [
+    "support function",
+    "Minkowski difference",
+    "simplex",
+    "closest points",
+    "convex hull"
+   ],
+   "prompt": "Explain GJK and EPA for [capsules against convex rocks] in {G}. Show the support function for each shape, how the search moves towards the answer, how EPA finds the way out when shapes overlap, and how to stop endless loops. Say when a simpler test is the better choice.",
+   "shortcut": "Treat round shapes as a point or line with a radius. Overlap is then rare and the results are steadier.",
+   "studio": "Start from last frame's result, cap the number of steps, and draw the shape it is searching in debug builds.",
+   "pitfall": "Nearly flat shapes break it through rounding errors. Test with thin and very large objects.",
+   "see": [
+    "Separating axis theorem",
+    "Broad and narrow phase",
+    "Collision mesh"
+   ]
+  },
+  {
+   "term": "Constraint solver",
+   "meaning": "The part of physics that keeps joints together and stops bodies overlapping.",
+   "words": [
+    "impulse",
+    "iteration count",
+    "warm starting",
+    "joint",
+    "soft contact"
+   ],
+   "prompt": "Explain how the physics solver in {E} handles [a chain with a heavy ball at the end], and why it stretches or shakes. Cover solving in rounds, reusing last frame's answer, smaller steps against more rounds, and heavy things hanging from light ones. Give settings to try in order, with the cost of each.",
+   "shortcut": "Two smaller steps usually beat twice as many rounds at the same price.",
+   "studio": "Keep connected bodies within about ten times each other's mass, and fake the rest.",
+   "pitfall": "Turning up the round count to hide a bad setup makes every pile in the game slower.",
+   "native": {
+    "U": "position and velocity iterations in the Chaos solver settings",
+    "Y": "solver iterations on the Rigidbody, or the Temporal Gauss Seidel option",
+    "G": "solver steps under Jolt Physics in Project Settings",
+    "T": "solver iterations in Rapier",
+    "C": "substeps in Box2D 3, or velocity and position steps in Jolt"
+   },
+   "see": [
+    "Position-based dynamics",
+    "Physics cost",
+    "Simulation islands"
+   ]
   }
  ]
 }

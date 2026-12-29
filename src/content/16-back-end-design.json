@@ -417,6 +417,66 @@
     "Prompt tests",
     "Full-text and vector search"
    ]
+  },
+  {
+   "term": "Backpressure",
+   "meaning": "Slowing the sender down before the receiver falls over.",
+   "words": [
+    "bounded queue",
+    "load shedding",
+    "concurrency limit",
+    "consumer lag",
+    "timeout"
+   ],
+   "prompt": "My service in {A} falls over when [an import sends 50,000 events in a minute]. Add backpressure: limits on queues and parallel work, a clear answer when full, senders that slow down, and a rule for what to drop first. Show the numbers to watch, and a load test that proves it stays up.",
+   "shortcut": "Give every queue a maximum size. One with no limit only hides the problem until memory runs out.",
+   "studio": "Decide in advance which requests matter most, and turn away the others early and cheaply.",
+   "pitfall": "Automatic retries during an overload multiply the traffic. Add a wait that grows, and a limit.",
+   "see": [
+    "Message queue",
+    "Rate limiting",
+    "Load testing"
+   ]
+  },
+  {
+   "term": "Load balancing",
+   "meaning": "Spreading requests over several servers so none is swamped.",
+   "words": [
+    "health check",
+    "least connections",
+    "sticky session",
+    "failover",
+    "draining"
+   ],
+   "prompt": "Put a load balancer in front of [three copies] of my service in {A}. Choose how requests are shared, set health checks that notice a sick server without false alarms, remove one safely during a release, and say whether users must return to the same server. Include what happens when one copy dies.",
+   "shortcut": "Keep sessions out of server memory. Then any copy can answer any request.",
+   "studio": "Make the health check test what the server needs to work, but not things every copy shares.",
+   "pitfall": "If the check includes a shared database, one short database problem takes all servers out together.",
+   "see": [
+    "Graceful shutdown",
+    "Rate limiting",
+    "Observability"
+   ]
+  },
+  {
+   "term": "Load testing",
+   "meaning": "Finding the breaking point before your users do.",
+   "words": [
+    "virtual user",
+    "ramp-up",
+    "percentile",
+    "saturation",
+    "soak test"
+   ],
+   "prompt": "Write a load test for [checkout] on my service in {A}. Base the mix on real traffic, ramp up until something gives, record response times at the 50th, 95th and 99th percentile, and find the first part that runs out. Include a long run for leaks, safe test data, and pass or fail limits.",
+   "shortcut": "Raise the load slowly. The point where response time bends upwards is your real limit.",
+   "studio": "Run a short version on every release, and a long one before big events, on something close to production.",
+   "pitfall": "Testing from one laptop often measures the laptop. Check that it isn't the limit.",
+   "see": [
+    "Observability",
+    "Testing strategy",
+    "Backpressure"
+   ]
   }
  ]
 }

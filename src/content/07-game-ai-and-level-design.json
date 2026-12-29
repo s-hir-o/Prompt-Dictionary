@@ -223,6 +223,58 @@
    "shortcut": "Sit on your hands and say nothing. Their confusion is the result.",
    "studio": "Combine a few watched sessions with recorded numbers from many. One explains the other.",
    "pitfall": "Believe the problem people report, but not the solution they suggest."
+  },
+  {
+   "term": "Hierarchical task network",
+   "meaning": "Planning by breaking a big goal into smaller known steps.",
+   "words": [
+    "HTN",
+    "compound task",
+    "method",
+    "world state",
+    "replan"
+   ],
+   "prompt": "Design a hierarchical task network for [a squad that attacks, retreats and heals] in {G}. List the compound tasks, the ways to do each, their conditions and effects, and the simple actions at the bottom. Show the plan it makes in two situations, when it must plan again, and how it differs from a behaviour tree.",
+   "shortcut": "Write the plan in plain sentences first. The indents become your tasks.",
+   "studio": "Show the current plan above each character's head in test builds, with the reason other options lost.",
+   "pitfall": "Planning again every frame makes characters dither. Wait for a real change in the world.",
+   "native": {
+    "U": "StateTree or a plugin. The engine has no complete HTN",
+    "Y": "an asset, or your own",
+    "G": "your own, or an add-on",
+    "C": "your own planner, a few hundred lines"
+   },
+   "see": [
+    "Goal-oriented action planning",
+    "Behaviour tree",
+    "Utility AI"
+   ]
+  },
+  {
+   "term": "Smart objects",
+   "meaning": "Putting the knowledge of how to use a thing into the thing itself.",
+   "words": [
+    "slot",
+    "claim",
+    "affordance",
+    "animation",
+    "interaction point"
+   ],
+   "prompt": "Build a smart object system in {E} for [a tavern with chairs, a bar and a fireplace]. Each object says who can use it, where to stand, which animation plays and what need it fills. Cover reserving a place, being interrupted, two characters wanting one chair, and finding objects quickly in a crowd.",
+   "shortcut": "Add a new object and every character can use it at once. No AI code changes.",
+   "studio": "Show free, reserved and used places in different colours in the level editor.",
+   "pitfall": "A place that is reserved and never given back slowly empties the whole tavern. Add a time limit.",
+   "native": {
+    "U": "the Smart Objects plugin, with StateTree",
+    "Y": "your own component with slots",
+    "G": "your own node with markers",
+    "T": "data on each object with slots and actions"
+   },
+   "see": [
+    "Utility AI",
+    "Behaviour tree",
+    "Animation blending"
+   ]
   }
  ]
 }

@@ -1,0 +1,908 @@
+{
+ "name": "GPU optimisation",
+ "color": "#ffb27a",
+ "note": "What the graphics card really spends its time on, and the techniques engine teams use to win it back.",
+ "kind": "game",
+ "items": [
+  {
+   "term": "GPU timing queries",
+   "meaning": "Asking the GPU how long each pass really took.",
+   "words": [
+    "timestamp",
+    "GPU pass",
+    "query readback",
+    "clock speed",
+    "marker"
+   ],
+   "prompt": "Add GPU timing to every render pass in {E} using {G}. Wrap each pass in a named marker, read the timestamps [three frames later] so nothing stalls, show a live table of milliseconds per pass, and log the worst frame. Explain how to compare two builds fairly on {P}.",
+   "shortcut": "Add names to your passes first. Even with no timing code, every capture tool becomes readable.",
+   "studio": "Lock the GPU clock while testing, take the median of a few hundred frames, and store results per pass.",
+   "pitfall": "Passes can overlap on the GPU, so their times may add up to more than the frame.",
+   "native": {
+    "U": "stat gpu, ProfileGPU and the GPU track in Unreal Insights",
+    "Y": "FrameTimingManager, and GPU timings in the Profiler where the platform supports them",
+    "G": "Visual Profiler, and viewport_set_measure_render_time on RenderingServer",
+    "T": "trackTimestamp and resolveTimestampsAsync on WebGPURenderer",
+    "C": "vkCmdWriteTimestamp or glQueryCounter, read back a few frames later"
+   },
+   "see": [
+    "Performance profiling",
+    "CPU bound or GPU bound"
+   ]
+  },
+  {
+   "term": "Early-Z and depth prepass",
+   "meaning": "Rejecting hidden pixels before their expensive shader runs.",
+   "words": [
+    "depth test",
+    "depth prepass",
+    "discard",
+    "front to back",
+    "equal test"
+   ],
+   "prompt": "Reduce wasted pixel shading in [a dense forest scene] in {E}. Explain when early depth rejection works and what turns it off, compare front-to-back sorting, a partial prepass and a full prepass, and tell me which draws belong in the prepass. Show how to measure the gain on {P}.",
+   "shortcut": "Sort solid objects roughly front to back. It costs almost nothing and gives much of the gain of a full prepass.",
+   "studio": "Prepass only large blockers and cut-out plants, then draw the main pass with an equal depth test and no discard.",
+   "pitfall": "Using discard or writing depth in a pixel shader can switch early rejection off for that draw.",
+   "native": {
+    "U": "Early Z-pass in Project Settings, and the Shader Complexity and Quads view",
+    "Y": "Depth Priming Mode on the URP renderer",
+    "G": "the depth prepass setting under Rendering, Driver",
+    "T": "solid objects are already sorted front to back. Keep sortObjects on",
+    "C": "an equal depth compare in the main pass, with depth writes off"
+   },
+   "see": [
+    "Overdraw",
+    "Quad overdraw"
+   ]
+  },
+  {
+   "term": "Quad overdraw",
+   "meaning": "Shading wasted because GPUs always work on blocks of 2 x 2 pixels.",
+   "words": [
+    "2x2",
+    "tiny triangles",
+    "helper pixel",
+    "triangle size",
+    "LOD"
+   ],
+   "prompt": "My scene in {E} has [8 million triangles] and slow pixel shading even at low overdraw. Explain quad overdraw and helper pixels, show how to view it, and give me LOD distances by triangle size on screen, not by metres. Say when a visibility buffer or virtualised geometry is the better fix.",
+   "shortcut": "Turn on wireframe at normal play distance. If a mesh looks like solid colour, its triangles are too small.",
+   "studio": "Choose LODs so that triangles stay above roughly 10 pixels each, and check long thin triangles too.",
+   "pitfall": "Adding triangles to an already tiny mesh can raise pixel cost, even though no more pixels are covered.",
+   "formula": "triangle covering 1 pixel  = 4 shader runs, 25% useful\ntriangle covering 64 pixels = mostly full blocks, close to 100% useful",
+   "native": {
+    "U": "the Quad Overdraw view mode. Nanite avoids most of it by drawing small triangles its own way",
+    "Y": "mesh LODs, and the Rendering Debugger's overdraw view",
+    "G": "automatic mesh LODs, tuned with the LOD threshold",
+    "T": "LOD objects or simplified meshes from meshoptimizer",
+    "C": "RenderDoc's quad overdraw overlay"
+   },
+   "see": [
+    "Overdraw",
+    "Level of detail (LOD)",
+    "Visibility buffer"
+   ]
+  },
+  {
+   "term": "Small triangle culling",
+   "meaning": "Dropping triangles that can't show up before the rasteriser sees them.",
+   "words": [
+    "back-facing",
+    "zero area",
+    "sub-pixel",
+    "index compaction",
+    "cluster"
+   ],
+   "prompt": "Write a compute pass in {S} that culls triangles before drawing [dense static meshes]. Test for back-facing, zero-area, off-screen and between-pixel triangles, write the survivors to a compact index buffer, and draw them indirectly. Explain the order of tests and when the pass costs more than it saves.",
+   "shortcut": "Cull whole clusters first. One test then removes a hundred or so triangles together.",
+   "studio": "Run it beside other graphics work with async compute, and report how many triangles each test removed.",
+   "pitfall": "On newer GPUs and light scenes the hardware already copes. Time the frame with the pass off.",
+   "see": [
+    "Meshlets and mesh shaders",
+    "GPU-driven rendering"
+   ]
+  },
+  {
+   "term": "Potentially visible set",
+   "meaning": "Working out before release what can be seen from each part of a level.",
+   "words": [
+    "PVS",
+    "view cell",
+    "portal",
+    "bake time",
+    "line of sight"
+   ],
+   "prompt": "Design a precomputed visibility system for [an indoor shooter level] in {E}. Split the level into view cells, work out which rooms and objects each cell can see, store the result compactly, and look it up at runtime. Cover [doors that open], bake time, and when live occlusion culling is the better choice.",
+   "shortcut": "Corridors with bends are the cheapest culling there is. Plan sight lines before you write any code.",
+   "studio": "Bake on a build machine each night, and flag view cells that see far more than their neighbours.",
+   "pitfall": "Anything that moves needs its own test. A baked set only knows about the level as it was built.",
+   "native": {
+    "U": "Precomputed Visibility Volumes, mostly for mobile and fixed levels",
+    "Y": "baked occlusion culling in the Occlusion Culling window",
+    "G": "visibility notifiers and visibility ranges, plus baked occluders",
+    "T": "your own zones, switched on and off by camera position",
+    "C": "a bitset for each view cell, compressed"
+   },
+   "see": [
+    "Two-pass occlusion culling",
+    "Software occlusion culling"
+   ]
+  },
+  {
+   "term": "Software occlusion culling",
+   "meaning": "Finding hidden objects by drawing simple blockers on the CPU.",
+   "words": [
+    "occluder mesh",
+    "low-resolution depth",
+    "SIMD",
+    "conservative",
+    "bounding box"
+   ],
+   "prompt": "Add CPU occlusion culling to [a city game] in {E}. Draw a few simple occluder meshes into a small depth buffer with SIMD, test object bounds against it, and skip hidden objects before any draw call is built. Cover choosing occluders, avoiding objects that pop out wrongly, and the time budget on {P}.",
+   "shortcut": "A 256 x 128 depth image and twenty big boxes catch most of what a city hides.",
+   "studio": "Make occluders slightly smaller than the real walls, so mistakes show too much instead of too little.",
+   "pitfall": "Detailed occluder meshes eat the time you hoped to save. Use boxes and planes.",
+   "native": {
+    "U": "hardware queries and HZB are the usual path. A software option exists for mobile",
+    "Y": "baked occlusion culling tests on the CPU",
+    "G": "OccluderInstance3D, drawn on the CPU",
+    "T": "your own low-resolution pass in a worker",
+    "C": "Intel's Masked Occlusion Culling library"
+   },
+   "see": [
+    "Two-pass occlusion culling",
+    "SIMD"
+   ]
+  },
+  {
+   "term": "Draw sorting and sort keys",
+   "meaning": "Ordering draws so the GPU changes settings as rarely as possible.",
+   "words": [
+    "sort key",
+    "state change",
+    "radix sort",
+    "depth bucket",
+    "render queue"
+   ],
+   "prompt": "Design a sort key for the draw list of a renderer in {G} with [20,000 draws]. Pack pass, pipeline, material and depth into one integer, sort it fast, and explain why solid and see-through objects need different orders. Show how to count state changes before and after on {P}.",
+   "shortcut": "Order by pipeline, then material, then mesh. The costliest change goes in the highest bits.",
+   "studio": "Build keys on many threads, sort once with a radix sort, and record commands from ranges of the result.",
+   "pitfall": "See-through objects must be drawn back to front, whatever that does to your batches.",
+   "formula": "64-bit key, highest bits first:\npass 4 | see-through 1 | pipeline 16 | material 19 | depth 24",
+   "native": {
+    "U": "the mesh drawing pipeline sorts and merges cached draw commands",
+    "Y": "render queue numbers and sorting criteria in the renderer",
+    "G": "render priority on materials, and sorting offset on nodes",
+    "T": "renderOrder, setOpaqueSort and setTransparentSort",
+    "C": "one 64-bit integer for each draw"
+   },
+   "see": [
+    "Draw call batching",
+    "Radix sort"
+   ]
+  },
+  {
+   "term": "Multi-draw indirect",
+   "meaning": "One command that makes the GPU run thousands of draws from a list.",
+   "words": [
+    "indirect buffer",
+    "draw count",
+    "first instance",
+    "vertex pooling",
+    "bindless"
+   ],
+   "prompt": "Replace [5,000 separate draws] with multi-draw indirect in {G}. Show how to put all meshes into shared vertex and index buffers, fill the argument buffer from a compute shader, fetch the right transform and material for each draw, and handle a draw count known only to the GPU. Include a fallback for {P}.",
+   "shortcut": "Get every mesh into one big vertex and index buffer first. The rest falls into place after that.",
+   "studio": "Use one indirect call for each pipeline, with the count written by the culling pass.",
+   "pitfall": "Empty draws still cost time. Compact the list instead of setting the instance count to zero.",
+   "native": {
+    "U": "Nanite and GPU Scene do this for you",
+    "Y": "Graphics.RenderMeshIndirect, or the GPU Resident Drawer",
+    "G": "no direct option in the scene API. Use MultiMesh",
+    "T": "BatchedMesh, which uses multi-draw where the browser supports it",
+    "C": "vkCmdDrawIndexedIndirectCount or glMultiDrawElementsIndirectCount"
+   },
+   "see": [
+    "GPU-driven rendering",
+    "Bindless resources"
+   ]
+  },
+  {
+   "term": "Bindless resources",
+   "meaning": "Letting shaders pick any texture or buffer by its number.",
+   "words": [
+    "descriptor heap",
+    "material index",
+    "non-uniform index",
+    "texture array",
+    "residency"
+   ],
+   "prompt": "Move the material system of a renderer in {G} to bindless. Cover the global descriptor heap, a material buffer that stores texture numbers, safe reuse of freed slots, and the shader code in {S} for picking a texture by index. Explain what to do on [hardware without support].",
+   "shortcut": "With no bindless support, texture arrays grouped by size and format get you a good part of the way.",
+   "studio": "Free a slot only after every frame that might use it has finished, and point empty slots at a bright error texture.",
+   "pitfall": "Forgetting to mark an index as non-uniform shows the wrong texture on some GPUs only.",
+   "native": {
+    "U": "bindless rendering support on some platforms, off by default on others",
+    "Y": "GPU Resident Drawer for batching. No general bindless in shader code",
+    "G": "no general bindless in the shading language. Use texture arrays",
+    "T": "not part of WebGL or the WebGPU standard. Use array textures",
+    "C": "descriptor indexing in Vulkan, or bindless textures in OpenGL"
+   },
+   "see": [
+    "Multi-draw indirect",
+    "GPU-driven rendering"
+   ]
+  },
+  {
+   "term": "Visibility buffer",
+   "meaning": "Storing only which triangle each pixel sees, then shading once.",
+   "words": [
+    "triangle ID",
+    "deferred material",
+    "barycentrics",
+    "tile classification",
+    "tiny triangles"
+   ],
+   "prompt": "Explain a visibility buffer renderer and plan one in {G}. Cover writing instance and triangle numbers, rebuilding the vertex data in a compute shader in {S}, working out texture detail without neighbours, and shading by material. Compare it with a deferred renderer for [a scene of 20 million triangles] on {P}.",
+   "shortcut": "Prototype it with a single material. The geometry pass tells you straight away if it's worth going on.",
+   "studio": "Sort pixels by material into tiles, and run one compute job for each material over only its tiles.",
+   "pitfall": "Cut-out and moving vertices must be worked out twice, once to draw and once to shade.",
+   "native": {
+    "U": "Nanite works this way",
+    "C": "a 64-bit atomic image, or a 32-bit target with a hardware depth buffer"
+   },
+   "see": [
+    "Virtualised geometry",
+    "Tile classification",
+    "Quad overdraw"
+   ]
+  },
+  {
+   "term": "Render graph",
+   "meaning": "A list of passes with what each reads and writes, so the engine can plan the frame.",
+   "words": [
+    "pass culling",
+    "resource lifetime",
+    "barrier",
+    "transient texture",
+    "async compute"
+   ],
+   "prompt": "Design a render graph for a renderer in {G}. Passes declare what they read and write, unused passes are removed, barriers and texture lifetimes are worked out automatically, and [bloom and ambient occlusion] can move to async compute. Give the API, the compile step and a debug view of the graph.",
+   "shortcut": "Even a graph that only drops unused passes pays off. Debug views stop costing anything when they're off.",
+   "studio": "Make it the only way to create a render target, and draw the memory timeline in the editor.",
+   "pitfall": "Reading something a pass never declared works on your PC and flickers on somebody else's.",
+   "native": {
+    "U": "Render Dependency Graph (RDG), inspected with RDG Insights",
+    "Y": "the render graph in URP and HDRP, with the Render Graph Viewer",
+    "G": "RenderingDevice orders commands and adds barriers by itself",
+    "T": "the node-based post-processing in WebGPURenderer",
+    "C": "your own, or a small open-source frame graph"
+   },
+   "see": [
+    "GPU barriers",
+    "Transient memory aliasing"
+   ]
+  },
+  {
+   "term": "GPU barriers",
+   "meaning": "Telling the GPU to finish one job before another uses its result.",
+   "words": [
+    "resource state",
+    "flush",
+    "layout transition",
+    "split barrier",
+    "bubble"
+   ],
+   "prompt": "Review how my renderer in {G} synchronises these passes: [shadow map, G-buffer, lighting, bloom]. For each pair, give the exact barrier, say what it waits for, merge the ones that can share a call, and point out where a wait is wider than needed. Explain how to see the gaps in a GPU capture.",
+   "shortcut": "Group barriers at the start of a pass. Ten in one call cost far less than ten separate calls.",
+   "studio": "Work them out from a render graph, and run the validation layer's sync checks in automated tests.",
+   "pitfall": "A barrier that waits for everything hides bugs and leaves the GPU idle many times each frame.",
+   "native": {
+    "U": "worked out by the Render Dependency Graph",
+    "Y": "worked out by the render graph",
+    "G": "worked out by RenderingDevice",
+    "T": "handled by the browser",
+    "C": "vkCmdPipelineBarrier2 with narrow stages. In OpenGL, glMemoryBarrier with only the bits you need"
+   },
+   "see": [
+    "Render graph",
+    "Async compute"
+   ]
+  },
+  {
+   "term": "Transient memory aliasing",
+   "meaning": "Letting textures that are never needed at the same time share memory.",
+   "words": [
+    "resource lifetime",
+    "heap",
+    "placed resource",
+    "peak memory",
+    "render graph"
+   ],
+   "prompt": "Cut render target memory in a renderer in {G} at [1440p]. List each target with its first and last use, pack the ones that never overlap into the same memory, show the peak before and after, and give the barriers and clears needed when a texture takes over old memory.",
+   "shortcut": "List your targets by size, with the pass that last reads each one. The overlaps are easy to spot by eye.",
+   "studio": "Let the render graph place every short-lived texture, and fail a test when the peak grows.",
+   "pitfall": "New textures start full of old data. Clear or fully overwrite them, or you'll see ghosts of other passes.",
+   "formula": "one RGBA16F target at 2560 x 1440 = 28.1 MB\nsix of them, three alive at once  = 84 MB in place of 169 MB",
+   "native": {
+    "U": "done by the Render Dependency Graph",
+    "Y": "done by the render graph for textures it creates",
+    "C": "placed resources, or several images bound to one Vulkan memory block"
+   },
+   "see": [
+    "Render graph",
+    "Memory budget"
+   ]
+  },
+  {
+   "term": "G-buffer packing",
+   "meaning": "Fitting surface data into as few bits as possible for deferred lighting.",
+   "words": [
+    "render target",
+    "octahedral normals",
+    "bit depth",
+    "shading model ID",
+    "bandwidth"
+   ],
+   "prompt": "Design a compact G-buffer for [a third-person game] in {G} on {P}. Fit base colour, normal, roughness, metallic, ambient occlusion and a shading model number into as few targets as you can. Give the encode and decode code in {S}, the bytes per pixel, and the banding to look out for on [smooth metal].",
+   "shortcut": "Rebuild world position from depth instead of storing it. That alone removes a whole target.",
+   "studio": "Reserve a few bits for the shading model, and let skin, cloth and hair reuse the same channels for their own data.",
+   "pitfall": "Eight bits for each normal axis shows as bands on shiny surfaces. Use octahedral normals with 10 or more bits.",
+   "formula": "four RGBA8 targets + 32-bit depth = 20 bytes per pixel\nat 2560 x 1440 = 70 MB, written then read every frame",
+   "native": {
+    "U": "GBuffer Format in Project Settings",
+    "Y": "Accurate G-buffer normals on the URP renderer. Leave it off for mobile",
+    "C": "two or three 32-bit targets cover most games"
+   },
+   "see": [
+    "Deferred and forward+ rendering",
+    "Render target bandwidth"
+   ]
+  },
+  {
+   "term": "Render target bandwidth",
+   "meaning": "The cost of moving full-screen pictures in and out of GPU memory.",
+   "words": [
+    "R11G11B10",
+    "RGBA16F",
+    "lossless compression",
+    "blending",
+    "bytes per pixel"
+   ],
+   "prompt": "Audit every full-screen target in my renderer in {E} on {P}: [list of targets and formats]. For each, give bytes per pixel, how often it is read and written, a smaller format that would still look right, and the memory traffic saved each second at {F}. Rank the changes.",
+   "shortcut": "Switch HDR colour from RGBA16F to R11G11B10 if you don't need alpha. That halves its size at once.",
+   "studio": "Give each target a written reason for its format, and let the GPU's own lossless compression stay on.",
+   "pitfall": "R11G11B10 has no alpha, no negative numbers and less blue, so check smooth skies for a colour tint.",
+   "formula": "3840 x 2160, one full-screen write:\nRGBA16F = 63.3 MB   R11G11B10 = 31.6 MB   RGBA8 = 31.6 MB",
+   "native": {
+    "U": "scene colour format in the rendering settings",
+    "Y": "HDR Precision on the URP asset",
+    "G": "the Mobile renderer already uses a smaller colour format",
+    "T": "the type and format on WebGLRenderTarget",
+    "C": "B10G11R11_UFLOAT in Vulkan, R11F_G11F_B10F in OpenGL"
+   },
+   "see": [
+    "Tile-based mobile GPUs",
+    "G-buffer packing"
+   ]
+  },
+  {
+   "term": "Transient uploads with a ring buffer",
+   "meaning": "Sending changing data to the GPU without waiting for it.",
+   "words": [
+    "ring buffer",
+    "persistent mapping",
+    "frames in flight",
+    "fence",
+    "stall"
+   ],
+   "prompt": "Write a per-frame upload allocator in {G} for [object transforms and UI vertices]. Use one persistently mapped ring buffer, [three] frames in flight and a fence for each frame, with correct alignment. Cover what happens when it runs out, and how to prove the CPU never waits on it.",
+   "shortcut": "Three buffers, one for each frame in flight, is the easiest version and is often all you need.",
+   "studio": "Allocate from it on many threads with one atomic add, and log the largest frame ever seen.",
+   "pitfall": "Reading back from this memory on the CPU is extremely slow. Treat it as write-only.",
+   "native": {
+    "U": "dynamic buffers and RDG upload helpers",
+    "Y": "GraphicsBuffer with LockBufferForWrite",
+    "T": "updateRanges on buffer attributes, so only the changed part is sent",
+    "C": "persistently mapped, coherent memory in Vulkan or OpenGL 4.4"
+   },
+   "see": [
+    "Frame allocator",
+    "GPU readback"
+   ]
+  },
+  {
+   "term": "GPU readback",
+   "meaning": "Getting results from the GPU to the CPU without freezing the frame.",
+   "words": [
+    "async readback",
+    "stall",
+    "staging buffer",
+    "latency",
+    "frames in flight"
+   ],
+   "prompt": "I need [the average scene brightness and a picked object's ID] from the GPU in {E}. Show how to read them back without a stall, with a queue of requests a few frames old, and what my gameplay code should do while it waits. Include how to spot a hidden stall in a capture.",
+   "shortcut": "Ask whether the CPU needs it at all. Exposure, culling and particles can stay on the GPU from start to finish.",
+   "studio": "Shrink the data on the GPU first, then read a few bytes, not a whole texture.",
+   "pitfall": "One innocent call that reads a pixel can empty the whole pipeline and halve the frame rate.",
+   "native": {
+    "U": "FRHIGPUBufferReadback",
+    "Y": "AsyncGPUReadback",
+    "G": "texture_get_data_async and buffer_get_data_async on RenderingDevice",
+    "T": "readRenderTargetPixelsAsync",
+    "C": "copy to a staging buffer, then map it after its fence has passed"
+   },
+   "see": [
+    "Transient uploads with a ring buffer"
+   ]
+  },
+  {
+   "term": "Wave operations",
+   "meaning": "Letting neighbouring shader threads share results without going through memory.",
+   "words": [
+    "subgroup",
+    "lane",
+    "scalar",
+    "prefix sum",
+    "wave size"
+   ],
+   "prompt": "Speed up [a light culling compute shader] in {S} with wave operations. Show where a wave sum, ballot or first-lane read replaces atomics and repeated memory reads, how to loop over the different values in a wave, and how to stay correct for wave sizes from 8 to 128. Include a version without them.",
+   "shortcut": "Replace one atomic add per pixel with one per wave. On counters that alone can be a large win.",
+   "studio": "Test on each GPU maker's hardware, since wave size changes the result of careless code.",
+   "pitfall": "Assuming 64 lanes works on one card and silently breaks on the next.",
+   "native": {
+    "U": "wave intrinsics in compute shaders, behind a platform check",
+    "Y": "wave intrinsics in compute shaders, compiled with DXC",
+    "T": "subgroups in WebGPU, after checking that the feature is there",
+    "C": "GL_KHR_shader_subgroup in GLSL"
+   },
+   "see": [
+    "Compute shader",
+    "Shader divergence"
+   ]
+  },
+  {
+   "term": "Shader occupancy",
+   "meaning": "How many shader threads the GPU can keep ready at the same time.",
+   "words": [
+    "register pressure",
+    "wavefront",
+    "memory wait",
+    "live variables",
+    "shader stats"
+   ],
+   "prompt": "This shader in {S} is slow on {P} although its instruction count looks fine: [paste shader]. Explain occupancy and register pressure, find the point where the most values are alive at once, and restructure it to need fewer registers. Tell me which tool shows the number before and after.",
+   "shortcut": "Move texture reads close to where they're used. Values kept alive across a long shader are what hurt.",
+   "studio": "Track register counts for the ten most expensive shaders in the build, next to their GPU time.",
+   "pitfall": "One rare, heavy branch can reserve registers for every thread, even those that never enter it.",
+   "native": {
+    "U": "vendor tools such as Radeon GPU Analyzer and Nsight, run on the compiled shader",
+    "Y": "the compiled shader view, then a vendor tool",
+    "C": "Radeon GPU Profiler, Nsight Graphics or Xcode's shader profiler"
+   },
+   "see": [
+    "Shader optimisation",
+    "Shader divergence"
+   ]
+  },
+  {
+   "term": "Shader divergence",
+   "meaning": "Time lost when neighbouring threads take different paths.",
+   "words": [
+    "coherent branch",
+    "wave",
+    "uniform branch",
+    "flatten",
+    "permutation"
+   ],
+   "prompt": "Explain divergence using this shader in {S}: [paste shader with branches]. Say which branches are the same for a whole draw, which vary by pixel, what the GPU does in each case, and rewrite the costly one. Compare a branch, a flattened version and separate shader variants for {P}.",
+   "shortcut": "A branch on a value that is the same for the whole draw is almost free. Use it in place of a new variant.",
+   "studio": "Sort work by type before shading, so each group of threads does the same thing.",
+   "pitfall": "If even one thread in the group takes the slow path, all of them wait for it.",
+   "see": [
+    "Tile classification",
+    "Shader variants",
+    "Wave operations"
+   ]
+  },
+  {
+   "term": "Half precision in shaders",
+   "meaning": "Using 16-bit numbers where the eye can't tell.",
+   "words": [
+    "half",
+    "min16float",
+    "mediump",
+    "range",
+    "conversion"
+   ],
+   "prompt": "Go through this shader in {S} and mark what can safely use 16-bit numbers on {P}: [paste shader]. Keep positions, depth and large texture coordinates at 32 bits, avoid needless conversions, and explain which hardware really gets faster. List what to look at on screen to catch precision problems.",
+   "shortcut": "Colours, normals and light directions are safe at 16 bits. World positions almost never are.",
+   "studio": "Make it the default on mobile, and compare screenshots on a real phone, because PCs often run 32 bits anyway.",
+   "pitfall": "Mixing 16 and 32 bits on every line adds conversions that eat the gain.",
+   "formula": "16-bit float: largest value 65504\nwhole numbers are exact up to 2048\nsteps between 1 and 2 are 1/1024",
+   "native": {
+    "U": "mobile materials use half precision unless Use Full Precision is ticked",
+    "Y": "half in HLSL. Real 16-bit on phones, usually 32-bit on PC",
+    "G": "mediump and lowp in the shading language",
+    "T": "mediump in GLSL, or f16 in WGSL where the feature is there",
+    "C": "explicit 16-bit types through extensions"
+   },
+   "see": [
+    "Shader optimisation",
+    "Tile-based mobile GPUs"
+   ]
+  },
+  {
+   "term": "Texture sampling cost",
+   "meaning": "What each texture read really costs a shader.",
+   "words": [
+    "anisotropic filtering",
+    "texture cache",
+    "dependent read",
+    "mip level",
+    "channel packing"
+   ],
+   "prompt": "My shader in {S} reads [11 textures] for each pixel and is slow on {P}. Work out which reads cost the most, given filtering, format and cache use. Suggest what to pack together, what to drop at distance, what to work out instead, and a test that proves texture reads are the limit.",
+   "shortcut": "Swap every texture for a 2 x 2 one. If the frame gets much faster, texture reads were the cost.",
+   "studio": "Set anisotropic filtering by texture group. Ground needs it, most masks and props don't.",
+   "pitfall": "Textures without mipmaps jump all over memory at a distance and are slow as well as noisy.",
+   "formula": "relative cost, as a rough guide:\nbilinear 1   trilinear up to 2   anisotropic 16x up to 32",
+   "native": {
+    "U": "the material Stats panel lists samplers and lookups",
+    "Y": "anisotropic settings in Quality and on each texture",
+    "G": "anisotropic level in Project Settings, and filter modes on materials",
+    "T": "texture.anisotropy, limited by renderer.capabilities",
+    "C": "anisotropy set on the sampler object"
+   },
+   "see": [
+    "Channel packing",
+    "Texture streaming and mipmaps"
+   ]
+  },
+  {
+   "term": "Tile classification",
+   "meaning": "Sorting the screen into tiles by what they need, then running the cheapest shader on each.",
+   "words": [
+    "indirect dispatch",
+    "feature mask",
+    "8x8 tile",
+    "material tile",
+    "early out"
+   ],
+   "prompt": "Add tile classification to [deferred lighting] in {G} on {P}. Build a mask of the features each 8 x 8 tile uses, write a tile list for each shader version, and run them with indirect dispatch. Choose a sensible number of versions, and add a debug view that colours tiles by cost.",
+   "shortcut": "Start with two groups: sky and everything else. Skipping empty tiles is the easiest win of all.",
+   "studio": "Colour tiles by the shader they ran, and ask artists to fix areas where the costly one spreads.",
+   "pitfall": "Too many versions means tiny groups, and the overhead comes straight back.",
+   "native": {
+    "U": "Lumen and the Substrate materials both sort tiles by complexity",
+    "Y": "HDRP's deferred lighting does this. In URP, write your own compute pass",
+    "C": "indirect dispatch with one argument set for each version"
+   },
+   "see": [
+    "Shader divergence",
+    "Multi-draw indirect"
+   ]
+  },
+  {
+   "term": "Alpha-tested foliage",
+   "meaning": "Drawing leaves and grass cut from a texture without wrecking the frame.",
+   "words": [
+    "alpha test",
+    "alpha to coverage",
+    "depth prepass",
+    "card shape",
+    "mip coverage"
+   ],
+   "prompt": "Optimise [a jungle] made of cut-out leaf cards in {E}. Cover trimming cards to the leaf shape, a cut-out depth prepass with an equal test, smoother edges with alpha to coverage or temporal methods, shadows with fewer cards, and keeping trees full at a distance. Give the material settings and what to measure.",
+   "shortcut": "Fit the card tightly around the leaf. A few more triangles remove a great many empty pixels.",
+   "studio": "Use real geometry for near leaves where triangles are cheap, and cards only from mid distance.",
+   "pitfall": "Plain mipmaps make trees go thin and bald far away. Turn on coverage-preserving mipmaps.",
+   "native": {
+    "U": "masked materials, and Scale Mips for Alpha Coverage on the texture",
+    "Y": "Alpha Clipping, and Preserve Coverage in the texture import settings",
+    "G": "Alpha Scissor or Alpha Hash, with alpha anti-aliasing",
+    "T": "alphaTest and alphaToCoverage on the material",
+    "C": "alpha to coverage with MSAA, or a sharpened alpha"
+   },
+   "see": [
+    "Early-Z and depth prepass",
+    "Overdraw",
+    "Foliage scattering"
+   ]
+  },
+  {
+   "term": "Grass rendering at scale",
+   "meaning": "Covering a landscape in moving grass for a couple of milliseconds.",
+   "words": [
+    "blade",
+    "compute culling",
+    "density falloff",
+    "wind",
+    "clump"
+   ],
+   "prompt": "Build a grass system in {E} that covers [a 2 km field] at {F}. Place blades in a compute shader by tile, cull them, thin them out with distance, bend them with wind and the player, and draw them with one indirect call. Give the blade shader in {S} and a budget split between placing, drawing and shadows.",
+   "shortcut": "As you remove blades with distance, make the rest wider. The field keeps its fullness.",
+   "studio": "Vary height, tilt and colour by clump, not by blade. It looks natural and costs nothing extra.",
+   "pitfall": "Giving every blade a shadow often costs more than the grass itself. Fake it with darkening near the root.",
+   "native": {
+    "U": "Landscape Grass, with Nanite or instanced meshes",
+    "Y": "terrain details, or your own with RenderMeshIndirect",
+    "G": "MultiMesh in tiles, or a particle shader that places blades",
+    "T": "InstancedMesh in tiles, with wind in the vertex shader",
+    "C": "compute placement, then an indirect draw"
+   },
+   "see": [
+    "Foliage scattering",
+    "GPU-driven rendering",
+    "Vertex animation"
+   ]
+  },
+  {
+   "term": "Virtual texturing",
+   "meaning": "Loading only the small tiles of huge textures that the camera can see.",
+   "words": [
+    "page table",
+    "feedback pass",
+    "tile cache",
+    "indirection",
+    "unique detail"
+   ],
+   "prompt": "Explain virtual texturing and decide if it suits [a large terrain with unique detail] in {E}. Cover the page table, how the GPU reports the tiles it needs, tile borders for filtering, cache size on {P}, and what the player sees while a tile loads. Compare it with normal mipmap streaming.",
+   "shortcut": "For terrain, cache the blended layers in a runtime version. You stop paying for eight layers on every pixel.",
+   "studio": "Load a coarse version of everything up front, so a late tile looks soft and never blank.",
+   "pitfall": "Fast camera turns ask for hundreds of tiles together. Limit requests and take the coarse ones first.",
+   "formula": "16384 x 16384 BC7 = 256 MB, or 341 MB with mipmaps\n2000 visible tiles of 128 x 128 = about 31 MB",
+   "native": {
+    "U": "Streaming Virtual Texturing and Runtime Virtual Texturing",
+    "Y": "mipmap streaming first. Check that virtual texturing is supported in your pipeline",
+    "G": "none built in. Use mipmaps and texture arrays",
+    "T": "none built in. Tile maps by hand",
+    "C": "sparse textures, or your own page table"
+   },
+   "see": [
+    "Texture streaming and mipmaps",
+    "Sampler feedback streaming"
+   ]
+  },
+  {
+   "term": "Virtual shadow maps",
+   "meaning": "One enormous shadow map, where only the parts you can see are drawn.",
+   "words": [
+    "shadow page",
+    "page cache",
+    "invalidation",
+    "clipmap",
+    "coarse page"
+   ],
+   "prompt": "Tune virtual shadow maps for [an open forest] in {E} at {F}. Explain pages, caching and what forces pages to be drawn again, show how to find the objects that do it, and list the settings to try in order. Include what to do about [swaying trees] and a cheaper fallback for {P}.",
+   "shortcut": "Turn on the cache debug view and stand still. Anything still lighting up is redrawing shadows for nothing.",
+   "studio": "Stop far plants from moving, or from casting moving shadows, past a set distance. The cache then does its job.",
+   "pitfall": "Wind on every tree redraws most pages each frame, and the caching gain disappears.",
+   "native": {
+    "U": "on by default in new projects with Nanite. Check Shadow Cache Invalidation Behavior on each mesh",
+    "Y": "cached shadow maps in HDRP are the closest match",
+    "C": "clipmaps with page caching, or scrolling cached cascades"
+   },
+   "see": [
+    "Shadow cost",
+    "Shadow mapping",
+    "Virtual texturing"
+   ]
+  },
+  {
+   "term": "Temporal accumulation",
+   "meaning": "Spreading expensive samples over many frames and averaging them.",
+   "words": [
+    "history buffer",
+    "motion vectors",
+    "disocclusion",
+    "neighbourhood clamp",
+    "blend factor"
+   ],
+   "prompt": "Add temporal accumulation to [half-resolution ambient occlusion] in {S}. Cover reprojecting last frame with motion vectors, rejecting history by depth and normal, clamping to nearby values, choosing the blend, and hiding noise where new areas appear. Give a debug view that shows how old each pixel is.",
+   "shortcut": "Take one sample in a different place each frame. Ten frames later you have ten samples for the price of one.",
+   "studio": "Share one well-tested reprojection function between all effects, and store the age of each pixel.",
+   "pitfall": "History that is never rejected leaves smears behind moving things. Test with a fast character on a bright wall.",
+   "formula": "result = lerp(history, current, a)\nblend a = 0.1 behaves like about (2 - a) / a = 19 samples",
+   "see": [
+    "Temporal anti-aliasing",
+    "Blue noise",
+    "Temporal upscaling"
+   ]
+  },
+  {
+   "term": "Checkerboard rendering",
+   "meaning": "Shading half the pixels each frame and filling in the rest from the last one.",
+   "words": [
+    "resolve",
+    "history",
+    "motion vectors",
+    "ID buffer",
+    "half the pixels"
+   ],
+   "prompt": "Compare checkerboard rendering with temporal upscaling for [an action game] on {P} at {F}. Explain the pattern, how missing pixels are rebuilt from neighbours and the last frame, what breaks on thin or fast objects, and which one you'd pick for a new project in {E}. Give the resolve logic in {S}.",
+   "shortcut": "For a new game, try a temporal upscaler first. It does the same job with more flexibility.",
+   "studio": "Store an object number for each pixel, so the rebuild never mixes a character with the wall behind.",
+   "pitfall": "Saw-tooth edges on moving things mean the motion vectors or the rebuild are wrong. Check them before blaming the pattern.",
+   "see": [
+    "Temporal upscaling",
+    "Temporal accumulation"
+   ]
+  },
+  {
+   "term": "Lightmaps and baked probes",
+   "meaning": "Working out bounced light before release and just reading it back.",
+   "words": [
+    "lightmap UV",
+    "light probe",
+    "spherical harmonics",
+    "bake time",
+    "static light"
+   ],
+   "prompt": "Set up baked lighting for [an indoor level] in {E} on {P}. Cover which lights to bake, lightmap resolution by surface, second UVs without leaks, probes for moving characters, and how to mix in a few live lights. Give memory estimates and a checklist for dark seams and splotches.",
+   "shortcut": "Lower the lightmap resolution on ceilings and floors nobody looks at. Soft light needs few pixels.",
+   "studio": "Bake on a build machine with fast preview settings for artists, and track lightmap memory by level.",
+   "pitfall": "Moving a wall after the bake leaves its old shadow behind. Mark levels that need a new bake.",
+   "native": {
+    "U": "Lightmass on GPU or CPU, with volumetric lightmaps for moving things",
+    "Y": "baked lightmaps, with Adaptive Probe Volumes for moving things",
+    "G": "LightmapGI with probes",
+    "T": "bake in Blender and use lightMap on the material",
+    "C": "an offline path tracer and a second UV set"
+   },
+   "see": [
+    "Global illumination",
+    "High-to-low baking"
+   ]
+  },
+  {
+   "term": "GPU skinning",
+   "meaning": "Bending characters on the graphics card, once a frame instead of once a pass.",
+   "words": [
+    "skin cache",
+    "bone matrix",
+    "compute skinning",
+    "morph target",
+    "vertex pass"
+   ],
+   "prompt": "Characters are drawn in [shadow, depth, main and velocity] passes in {E}. Explain how to skin them once in compute and reuse the result, what memory it takes for [40 characters], how it helps motion vectors and ray tracing, and when plain vertex shader skinning is still better on {P}.",
+   "shortcut": "Limit distant characters to two bone weights for each vertex. The difference can't be seen.",
+   "studio": "Give the skinned vertex memory a fixed budget, and fall back to vertex shader skinning when it's full.",
+   "pitfall": "On phones with one or two passes, the extra memory traffic can make compute skinning slower.",
+   "native": {
+    "U": "the Skin Cache, needed for ray traced characters",
+    "Y": "GPU Skinning in Player Settings, with a batched option",
+    "G": "done in a compute pass in Forward+ and Mobile",
+    "T": "done in the vertex shader for every pass, so keep passes and bones low",
+    "C": "a compute pass that writes positions and normals to a buffer"
+   },
+   "see": [
+    "Animation cost",
+    "Skin weights",
+    "Vertex animation textures"
+   ]
+  },
+  {
+   "term": "Acceleration structure updates",
+   "meaning": "Keeping the ray tracing search tree correct as things move.",
+   "words": [
+    "BLAS",
+    "TLAS",
+    "refit",
+    "rebuild",
+    "compaction"
+   ],
+   "prompt": "Plan ray tracing structure updates for [30 animated characters and a static city] in {G} at {F}. Decide what is rebuilt, what is refitted and what never changes, spread rebuilds over frames, compact static meshes, and choose who gets into the scene at all. Give a time and memory budget for {P}.",
+   "shortcut": "Refit characters each frame, and rebuild one or two in turn. The cost stays flat.",
+   "studio": "Use simpler meshes for ray tracing than for the screen, and leave tiny props out entirely.",
+   "pitfall": "Refitting a mesh that has changed shape a lot leaves a sloppy tree, and every ray gets slower.",
+   "native": {
+    "U": "ray tracing proxies, fallback meshes from Nanite, and culling by distance",
+    "Y": "RayTracingAccelerationStructure, with an update mode for each renderer",
+    "C": "build flags for fast trace or fast build, with compaction for static meshes"
+   },
+   "see": [
+    "Ray and path tracing",
+    "Ray budget and denoising"
+   ]
+  },
+  {
+   "term": "Ray budget and denoising",
+   "meaning": "Tracing very few rays and cleaning up the noise afterwards.",
+   "words": [
+    "rays per pixel",
+    "denoiser",
+    "half resolution",
+    "importance sampling",
+    "roughness cutoff"
+   ],
+   "prompt": "Fit [ray-traced reflections] into [3 ms] on {P} in {E}. Decide how many rays to trace, at what resolution, on which surfaces, how long each ray may be, and what replaces rays on rough materials. Then lay out the denoiser: temporal reuse, spatial filter and guides. Show how to tune it with captures.",
+   "shortcut": "Skip rays on rough surfaces. A blurry reflection from a probe looks almost the same.",
+   "studio": "Give noise to the denoiser in the pattern it expects, and always keep depth, normals and roughness clean.",
+   "pitfall": "Judging the noisy picture tells you nothing. Judge the cleaned result, in motion.",
+   "native": {
+    "U": "Lumen quality settings, or the hardware ray tracing options",
+    "Y": "ray tracing quality in HDRP's volume settings",
+    "C": "NVIDIA Real-time Denoisers, or a vendor's machine-learning denoiser"
+   },
+   "see": [
+    "Ray and path tracing",
+    "Temporal accumulation",
+    "Reflections"
+   ]
+  },
+  {
+   "term": "Shader execution reordering",
+   "meaning": "Regrouping rays so that similar ones are shaded together.",
+   "words": [
+    "SER",
+    "hit object",
+    "coherence hint",
+    "divergence",
+    "path tracing"
+   ],
+   "prompt": "Explain shader execution reordering and add it to [a path tracer] in {G}. Show where to split tracing from shading, how to choose the grouping hint from material and distance, what to keep small across the reorder, and how to measure it. Say what happens on GPUs that accept the call but don't regroup.",
+   "shortcut": "Try it on the second bounce first. That's where rays scatter most and grouping helps most.",
+   "studio": "Keep it behind a switch, and measure on each GPU family, since the gain varies from large to none.",
+   "pitfall": "Every value carried across the reorder must be saved and loaded. A heavy payload can cancel the gain.",
+   "native": {
+    "U": "used by the engine's own ray tracing where the hardware supports it",
+    "C": "Shader Model 6.9 with DXR 1.2, or Vulkan's ray tracing invocation reorder extension"
+   },
+   "see": [
+    "Shader divergence",
+    "Ray and path tracing"
+   ]
+  },
+  {
+   "term": "Opacity micromaps",
+   "meaning": "Tiny see-through maps that spare rays from testing leaf textures.",
+   "words": [
+    "any-hit shader",
+    "micro-triangle",
+    "opaque state",
+    "foliage",
+    "DXR 1.2"
+   ],
+   "prompt": "Speed up ray tracing through [dense tree leaves] in {G} using opacity micromaps. Explain how each triangle is divided into solid, clear and unsure parts, how to build the maps from the leaf texture offline, what detail level to choose, the memory they need, and the fallback on older GPUs.",
+   "shortcut": "Mark everything that is truly solid as opaque first. Many scenes run costly tests on walls by mistake.",
+   "studio": "Build the maps with the assets, and check them against the texture in a debug view.",
+   "pitfall": "Leaves that scroll or change their texture no longer match the map, and get wrong shadows.",
+   "native": {
+    "C": "DXR 1.2, or VK_EXT_opacity_micromap in Vulkan, with NVIDIA's OMM SDK for baking"
+   },
+   "see": [
+    "Alpha-tested foliage",
+    "Ray and path tracing"
+   ]
+  },
+  {
+   "term": "Lookup textures",
+   "meaning": "Storing a hard calculation in a small texture and reading the answer.",
+   "words": [
+    "LUT",
+    "colour grading",
+    "BRDF table",
+    "precision",
+    "texture cache"
+   ],
+   "prompt": "Decide which parts of this shader in {S} should become a lookup texture: [paste shader]. For each, give the size, format, how to map inputs so detail goes where it's needed, and the error against the real formula. Say where working it out live is now faster on {P}.",
+   "shortcut": "Fold colour grading, tone mapping and tint into one small 3D table. The whole look costs one read.",
+   "studio": "Generate tables in code at build time, so nobody edits them by hand and they always match the formula.",
+   "pitfall": "Reading the exact edge of a table picks up half a pixel of error. Scale and shift the coordinates.",
+   "formula": "coordinate = value * (size - 1) / size + 0.5 / size",
+   "native": {
+    "U": "colour grading is already combined into one table",
+    "Y": "the grading LUT size on the URP asset",
+    "G": "colour correction textures in the Environment",
+    "T": "LUTPass, or Data3DTexture in your own shader",
+    "C": "a 32 x 32 x 32 3D texture for grading"
+   },
+   "see": [
+    "Exposure and bloom",
+    "Shader optimisation"
+   ]
+  }
+ ]
+}

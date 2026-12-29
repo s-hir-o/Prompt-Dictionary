@@ -293,6 +293,45 @@
    "shortcut": "Move one shared thing and fade the rest.",
    "studio": "Load the next page before the click so the animation never waits for data.",
    "pitfall": "A pretty transition that blocks clicks makes the whole site feel slow."
+  },
+  {
+   "term": "Optimistic updates",
+   "meaning": "Showing the result at once and undoing it if the server says no.",
+   "words": [
+    "rollback",
+    "pending state",
+    "conflict",
+    "retry",
+    "cache update"
+   ],
+   "prompt": "Add optimistic updates to [a like button and a task list] in {U}. Update the screen at once, send the request, bring back the old state if it fails, and explain it to the user kindly. Handle quick repeated clicks, answers that arrive out of order, and a page refresh halfway through.",
+   "shortcut": "Use it for actions that nearly always succeed and are easy to undo.",
+   "studio": "Mark unsaved items quietly, and keep what the user typed when a save fails.",
+   "pitfall": "Never do this for payments or deletions that can't be undone. Wait for the real answer.",
+   "see": [
+    "State management",
+    "Loading and empty states",
+    "Idempotency"
+   ]
+  },
+  {
+   "term": "Hydration",
+   "meaning": "Bringing a page that arrived as plain HTML to life in the browser.",
+   "words": [
+    "server rendering",
+    "mismatch",
+    "islands",
+    "bundle size",
+    "interactive"
+   ],
+   "prompt": "Explain hydration in {U} and review [a product page that looks ready but ignores clicks for two seconds]. Find which parts need code in the browser at all, load the rest later or never, fix mismatches between server and browser, and show how to measure when the page truly responds.",
+   "shortcut": "Dates, random numbers and screen size are behind most mismatches. Set them after the page starts.",
+   "studio": "Track the script size of each page in the build, and make every large library explain itself.",
+   "pitfall": "A page that looks finished but doesn't respond feels worse than one that shows it's still loading.",
+   "see": [
+    "Rendering strategy",
+    "Core Web Vitals"
+   ]
   }
  ]
 }
