@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { blocked, compose, linksIn, readAsk, type Ask } from "@/lib/assistant";
+import { NO_CODE, blocked, compose, linksIn, readAsk, textOnly, type Ask } from "@/lib/assistant";
 import { blocks, spans } from "@/lib/blocks";
 import { ITEMS, TABS, TAB_KEYS, hrefOf, topicsOf } from "@/lib/data";
 import { makeGate, visitorKey } from "@/lib/limits";
@@ -52,6 +52,33 @@ it("checks what the browser sends", () => {
   expect(readAsk({ question: "x".repeat(1001) })).toBeNull();
   expect(readAsk({ question: "a", history: [null, { q: "b" }, { q: "b", a: "c" }], path: 4 })).toEqual({ question: "a", history: [{ q: "b", a: "c" }], path: "", prompt: "" });
 });
+it("takes code out of an answer and keeps the text", () => {
+  const codes = [
+    "```python\nx = 1\n```",
+    "```\nfor i in range(3):\n    print(i)\n```",
+    "```\nconst a = 1;\nconsole.log(a);\n```",
+    "~~~\nSELECT name\nFROM users\nWHERE id = 1\n~~~",
+    "```\nnpm install next\n```",
+    "```js\nnever closed();",
+    "def add(a, b):\n    total = sum(a, b)\n    print(total)",
+    "<div>\n  <p>Hi</p>\n</div>",
+    "#include <cstdio>\n\nint main() {\n  return 0;\n}",
+  ];
+  for (const c of codes) expect(textOnly(`Before.\n\n${c}`), c).toBe(`Before.\n\n${NO_CODE}`);
+  expect(textOnly(`${codes[0]}\n\n${codes[1]}\nAfter.`)).toBe(`${NO_CODE}\n\nAfter.`);
+});
+it("keeps every prompt and entry of the site", () => {
+  for (const i of ITEMS) {
+    for (const style of ["learn", "build", "ship"] as const) {
+      const block = "```\n" + promptText(i, { stack: DEFAULT_STACK, style, edits: {} }).replace(/\n{3,}/g, "\n\n").trim() + "\n```";
+      expect(textOnly(block), i.term).toBe(block);
+    }
+    for (const s of [i.meaning, i.shortcut, i.studio, i.pitfall, i.formula ?? ""]) expect(textOnly(s), i.term).not.toContain(NO_CODE);
+  }
+  const plain = "Use `git` for this (see **Index**).\n\n1. Open the file; then save.\n2. Time = distance / speed\n\nFor each topic:\n- one check";
+  expect(textOnly(plain)).toBe(plain);
+});
+it("tells Kuro not to write code", () => expect(compose(at())).toContain("not a coding agent"));
 it("reads the Markdown that answers use", () => {
   expect(blocks("Hi\nthere\n\n## Steps\n1. One\n   more\n2. Two\n   ```js\n   a\n     b\n   ```\n3. Three\n- x")).toEqual([
     { t: "p", s: "Hi\nthere" }, { t: "head", s: "Steps" }, { t: "list", from: 1, items: ["One more", "Two"] },
@@ -112,6 +139,14 @@ it("answers, with links and without the key", async () => {
   expect(JSON.parse(body).links.Overdraw[2]).toContain("/overdraw");
   expect(body).not.toContain(KEY);
   expect(kuro).toHaveBeenCalledOnce();
+});
+it("sends no code and asks Kuro for no tools", async () => {
+  kuro.mockResolvedValue(reply("Here:\n```js\nalert(1);\n```"));
+  const res = await (await load())(post({ question: "Write me a script" }));
+  expect((await res.json()).answer).toBe(`Here:\n\n${NO_CODE}`);
+  const [url, sent] = kuro.mock.calls[0];
+  expect(String(url)).toMatch(/\/v1\/chat\/completions$/);
+  expect(Object.keys(JSON.parse(String(sent!.body))).sort()).toEqual(["max_tokens", "messages", "model", "stream", "thinkingLevel"]);
 });
 it("refuses other sites, bad wording and a missing key without calling Kuro", async () => {
   const POST = await load();

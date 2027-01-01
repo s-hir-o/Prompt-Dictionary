@@ -1,4 +1,4 @@
-import { blocked, compose, linksIn, readAsk } from "@/lib/assistant";
+import { blocked, compose, linksIn, readAsk, textOnly } from "@/lib/assistant";
 import { makeGate, visitorKey } from "@/lib/limits";
 
 const gate = makeGate(process.env);
@@ -100,8 +100,9 @@ async function answer(request: Request) {
       return say(502, "The assistant can't answer right now. Try again later.");
     }
     const choice = data?.choices?.[0];
-    const answer = choice?.message?.content;
-    if (choice?.finish_reason === "content_filter" || typeof answer !== "string" || !answer.trim())
+    const raw = choice?.message?.content;
+    const answer = typeof raw === "string" ? textOnly(raw) : "";
+    if (choice?.finish_reason === "content_filter" || !answer)
       return say(502, "Kuro held back that answer. Try asking in another way.");
     return Response.json({ answer, links: linksIn(answer, ask.path), cut: choice.finish_reason === "length" }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {

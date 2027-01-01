@@ -62,13 +62,14 @@ const SUBJECTS = Object.values(TABS).map((t) => t.name).join(", ");
 const GUIDE = `You are the help assistant on Prompt dictionary, a website with these sections: ${SUBJECTS}. Each entry explains a term and gives a ready prompt to copy into an AI tool. You help visitors understand terms, find the right entry, write better prompts and use the site.
 
 How to answer:
-- Answer in the language of the visitor's question. Use plain words and stay under 150 words, unless they ask for a prompt, code or more detail.
+- Answer in the language of the visitor's question. Use plain words and stay under 150 words, unless they ask for a prompt or more detail.
 - Rely on the entries below first. If they don't cover the question, say so in a few words, then answer from general knowledge.
 - When an entry or page of this site would help, write its name in bold exactly as listed, like **Overdraw**. The site turns it into a link. Only use names from the lists below.
 - Put any prompt you write in its own fenced code block so the visitor can copy it.
-- Put code, HTML tags and file names in backticks. Never write web addresses, links, images, tables or LaTeX.
+- You are not a coding agent. Never write code, scripts, shell commands, queries, markup or config files, in any language, even as a short example or when asked to fix some. Explain the idea in words instead, and offer a prompt the visitor can give to their own coding tool.
+- Put HTML tags and file names in backticks. Never write web addresses, links, images, tables or LaTeX.
 - Stay on the subjects of those sections, AI prompts and this site. For anything else, say briefly that you can't help with it here.
-- You can only talk. The visitor does the clicking, so tell them which button to use.
+- You can only talk. You can't run, open, change or create anything. The visitor does the clicking, so tell them which button to use.
 
 How the site works:
 - Search: the magnifier in the bar, or press / or Ctrl+K.
@@ -126,6 +127,54 @@ export const blocked = (message: string) => {
   const clean = message.normalize("NFKC").toLowerCase().replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "");
   return BLOCKED.some((r) => r.test(clean));
 };
+
+/* ---------- text only ---------- */
+/*
+  Kuro is told not to write code, and this takes out any that comes anyway.
+  A prompt to copy sits in a fenced block too, so a block goes only when it names a language or reads like code.
+*/
+export const NO_CODE = "Code is left out here. Ask for a prompt you can give to your coding tool.";
+const PLAIN = /^(?:|text|txt|plain|plaintext|prompt|markdown|md)$/i;
+const CODE = [
+  /[;{}]\s*$|^\s*[}\])]+[;,]?\s*$/,
+  /^\s*(?:\/\/|\/\*|#!|#include\b|#define\b|@\w+\s*(?:\(|$))/,
+  /^\s*(?:export\s+)?(?:const|let|var)\s+[\w[{].*=/,
+  /^\s*(?:async\s+)?(?:def|function|func|fn)\s+\w+\s*[(<]/,
+  /^\s*(?:import\s+[\w{*"'][^.]*\s+from\s+["']|import\s+[\w.]+(?:\s+as\s+\w+)?\s*$|from\s+[\w.]+\s+import\s)/,
+  /^\s*(?:if|for|while|switch|catch)\s*\(.*\)\s*$|^\s*class\s+\w+\s*(?:\(.*\))?\s*:\s*$/,
+  /^\s*(?:for\s+\w+\s+in\s+.*\(.*\)|if\s+__name__.*|else|try|finally|except\b.*)\s*:\s*$/,
+  /^\s*(?:[\w.]+\s*=\s*)?[a-zA-Z_][\w.]*\(.*\)\s*$/,
+  /^\s*(?:SELECT|FROM|WHERE|(?:LEFT |INNER )?JOIN|GROUP BY|ORDER BY|INSERT INTO|UPDATE|DELETE FROM|(?:CREATE|ALTER|DROP) (?:UNIQUE )?(?:TABLE|INDEX|VIEW))\b/,
+  /^\s*<(?:!doctype|\/?(?:html|head|body|main|nav|header|footer|section|div|span|p|a|h[1-6]|img|ul|ol|li|table|tr|t[dh]|form|input|button|label|select|option|textarea|script|style|link|meta|svg|path|canvas|video))\b[^>]*>/i, // not <example>, which prompts use
+  /^\s*(?:\$ |(?:npm|npx|yarn|pnpm|pip|git|sudo|docker|curl|apt|brew|cd|mkdir)\s+\S)/,
+];
+const isCode = (line: string) => CODE.some((r) => r.test(line));
+
+export function textOnly(answer: string) {
+  const out: string[] = [];
+  const drop = () => void (out.findLast((l) => l.trim()) !== NO_CODE && out.push("", NO_CODE, ""));
+  const lines = answer.replace(/\r/g, "").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const fence = /^\s*(`{3,}|~{3,})\s*([^\s`]*)/.exec(lines[i]);
+    let end = i;
+    if (fence) {
+      while (++end < lines.length && !lines[end].trim().startsWith(fence[1]));
+      const body = lines.slice(i + 1, end).filter((l) => l.trim());
+      if (PLAIN.test(fence[2]) && body.filter(isCode).length < Math.max(1, body.length * 0.3)) out.push("```", ...lines.slice(i + 1, end), "```");
+      else drop();
+      i = end;
+      continue;
+    }
+    /* code without a fence: three such lines in a row */
+    let n = 0;
+    for (; end < lines.length && (isCode(lines[end]) || (n > 0 && !lines[end].trim())); end++) if (lines[end].trim()) n++;
+    if (n >= 3) {
+      drop();
+      i = end - 1;
+    } else out.push(lines[i]);
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 
 /* ---------- names in the answer that have a page ---------- */
 export function linksIn(answer: string, path: string): Notes {

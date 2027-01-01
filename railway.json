@@ -1,0 +1,11 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "buildCommand": "env SITE_SERVER=1 SITE_URL=https://s-hir-o.github.io/Prompt-Dictionary npm run build"
+  },
+  "deploy": {
+    "startCommand": "env SITE_SERVER=1 ASSISTANT_SITE=https://s-hir-o.github.io npm start",
+    "healthcheckPath": "/about/",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
